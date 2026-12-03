@@ -41,7 +41,7 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 ### M2–M5
 - [ ] (placeholders)
 - [ ] M3: labels inside the trace and record SVGs render at 12 px or more at every width — the audit WARNs on phones ("READING", "OPEN" at 9.6 px), because a fixed viewBox scales its text with the container. Done when `ui-audit.mjs` shows no text-size WARN
-- [ ] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss
+- [x] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss (5acc5a2, 2026-12-04: production serves the weekend of 30 Nov from prerender; four states covered by test/share-card.test.tsx)
 
 ## Cut list
 - Holidays and overnight sessions: v1 covers Fri close → Mon open only — D-002

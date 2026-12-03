@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-04 00:45 UTC at 2473445 (this handoff commit follows it)_
+_Last verified: 2026-12-04 00:58 UTC at 5acc5a2 (this handoff commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** link preview from real data (PLAN, M2–M5 list): render /opengraph-image from the latest weekend's reading and miss, so the first thing a judge sees in a shared link is the claim on real numbers
+**Next action:** M2 prep before Sunday: the refusal shown live (stale or thin pool) and Solana beyond reads (D-pending in PLAN). Agree the M2 items with the user first; the M1 items left wait on Sunday's and Monday's runs
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -13,8 +13,9 @@ _Last verified: 2026-12-04 00:45 UTC at 2473445 (this handoff commit follows it)
 | Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | local run into the production store; record renders from it | E-006 |
 | Instrument states server-render correctly: graded, taken-not-graded (Sunday night), refused | `test/instrument.test.tsx` on real fixture readings | 9555646 |
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
+| Link preview drawn from the latest weekend (instrument in miniature, attribution), prerendered and revalidated with the `weekends` tag; graded, taken, refused and empty states render | production og:image fetched and inspected; test/share-card.test.tsx, 2026-12-04 | 5acc5a2 |
 | Offbell's own mark (D-011): icon.svg, favicon.ico, apple-icon in production; logo in the nav and on the 404 page | curl of the three icon URLs + head links, 2026-12-04 | f418b87 |
-| Gate: lint (0 warnings), typecheck, 42 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 2473445 |
+| Gate: lint (0 warnings), typecheck, 46 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 2473445 |
 | Sunday capture and Monday grade jobs deployed and scheduled behind CRON_SECRET (verified 2026-12-03, unchanged since) | E-004 | E-004 |
 | Devnet memo of a stored reading's fingerprint matches an independent recompute (2026-12-03) | E-005 | E-005 |
 
@@ -29,7 +30,6 @@ _Last verified: 2026-12-04 00:45 UTC at 2473445 (this handoff commit follows it)
 
 ## Broken or unverified
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
-- The link preview image is still the starter layout, and its light text sits on the light casing grey since the theme colour changed, so it is unreadable from the code (next action)
 - Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument appears ~2.8–3.0 s after navigation on a cold, unthrottled load
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
