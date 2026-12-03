@@ -1,0 +1,13 @@
+# Evidence
+Every public claim, and the proof behind it. Proofs are append-only. Claims are re-checked
+against live state before anything is published.
+
+## Claims
+| # | Claim (verbatim) | Appears in | Proof | Status | Checked |
+|---|---|---|---|---|---|
+| C-1 | Solana's weekend price for US stocks, and how far it has missed Monday's open. | src/lib/site.json (h1, title, link preview); later README, repo description, form, video close | — (needs the live page showing both, from real data) | unverified | 2026-12-03 |
+
+## Proofs
+| # | Date | Claim | Proof | Commit |
+|---|---|---|---|---|
+| E-001 | 2026-12-03 | Spike: the onchain xStock price over a weekend carries a measurable but modest signal about Monday's open | `docs/evidence/E-001-weekend-spike.md` (results + method + re-run command) | (this commit) |

@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -43,3 +44,7 @@ next-env.d.ts
 # Strategy, research, film and audits stay private
 /internal/
 /ui-audit/
+
+# spike outputs and candle caches
+/cache_*.json
+/out-*.json
