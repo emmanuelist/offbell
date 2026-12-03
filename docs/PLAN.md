@@ -19,12 +19,20 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 - [x] GitHub repo created (private until submission, user's call 2026-12-03) and CI green on the first push — E-002
 - [x] Hello-world deployed to Vercel production — https://offbell.vercel.app, audit no FAIL lines (E-003). Still to do: open it once on a real phone on cellular
 - [x] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — `git ls-files .env.example` lists it (d2f6c8d)
-- [ ] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — done when a DECISIONS entry links the screenshots
+- [x] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — D-006 (2026-12-03)
 - [x] Analyst API key received — pro-api `/ping`, pool OHLCV and `/rwas/list` return 200 (docs/CONTEXT.md, 2026-12-03)
 - [ ] Nigeria eligibility asked in the builders Telegram — done when the answer is recorded in DECISIONS. Owner: the user.
 
 ### M1 · Walking skeleton
-- [ ] (placeholder: detailed items written when M0 closes)
+- [ ] `DATA_CONTRACTS.md`: the reading, the grade and the record as typed shapes, with source endpoint per field — done before any route returns data
+- [ ] Coingecko data layer (server-only, cached, 429-aware) for pool OHLCV, pool info and trades — done when unit tests pass on captured real responses, including 429 and empty-candle paths
+- [ ] Sunday capture job deployed (reading + provenance stored, durable) — done when the job runs in production before Sun 6 Dec 22:00 UTC and the 6 Dec reading is on the live page with its read time. **Critical: only two Sundays left (6 and 13 Dec)**
+- [ ] Monday grading — done when Mon 7 Dec's open grades the 6 Dec reading on the live page
+- [ ] Homepage on real data per D-006, server-rendered last state, ≥4 tickers — done when the deployed page shows it at 375 and 1440
+- [ ] Record from real history (≥20 weekends per ticker), refusals shown with reason — done when the record renders on the deployed page
+
+### Post-hackathon roadmap (D-007, not in the window)
+Alerts · all xStocks and other issuers · holidays and overnight sessions · pool confidence score · embeddable widget and paid API
 
 ### M2–M5
 - [ ] (placeholders)
