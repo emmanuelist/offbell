@@ -117,8 +117,8 @@
 
   /* Nav */
   .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
-  .brand::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-miss); }
+  .brand { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
+  .brand .mark { width: 1.75rem; height: 1.75rem; flex: none; }
   .nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .nav ul a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 0.5rem; font-weight: 600; font-size: var(--text-small); text-decoration: none; }
   .nav ul a:hover { background: oklch(0.2 0.01 95 / 0.06); }

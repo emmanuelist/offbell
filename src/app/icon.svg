@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Offbell: Friday's close and Monday's open as two bells, the Sunday reading in amber between them. -->
+  <rect width="32" height="32" rx="7" fill="#100f0c"/>
+  <rect x="6" y="8" width="3" height="16" rx="1.5" fill="#f2efe0"/>
+  <rect x="23" y="8" width="3" height="16" rx="1.5" fill="#f2efe0"/>
+  <circle cx="16" cy="13.5" r="4" fill="#fcb442"/>
+</svg>

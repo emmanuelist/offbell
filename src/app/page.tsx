@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Instrument } from '@/components/instrument';
+import { Logo } from '@/components/logo';
 import { RecordSwarm } from '@/components/record-swarm';
 import { TickerProvider } from '@/components/ticker-context';
 import { WeekBar } from '@/components/week-bar';
@@ -38,7 +39,7 @@ export default async function Home() {
     <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'}>
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <Link className="brand" href="/">offbell</Link>
+          <Link className="brand" href="/" aria-label="Offbell, home"><Logo /></Link>
           <ul>
             <li><a href="#record">Record</a></li>
             <li><a href="#method">Method</a></li>

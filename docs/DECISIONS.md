@@ -59,3 +59,9 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Decision:** `vercel.json` schedules call `POST /api/jobs/capture` (Sun 22:05, 22:35, 23:05, 23:35 UTC) and `POST /api/jobs/grade` (Mon 15:00, 15:30, 16:00, 16:30 UTC). Vercel sends `Authorization: Bearer $CRON_SECRET`; anything else gets 401. Extra slots are the retries (path targets are never retried); the jobs are idempotent and refuse to capture after Monday's open. Hobby adds up to 15 minutes of jitter, which can't move the price: it comes from candles before 22:00.
 **Alternatives:** A function target (undocumented for Next.js; revisit if the docs add it); Vercel Queues for retries (more moving parts than four slots).
 **Evidence:** test/jobs.test.ts (idempotency, retry of a failed memo, too-early and too-late guards).
+
+## D-011 · The mark: two bells and the reading between them · 2026-12-04 · accepted
+**Context:** The site still used Next.js's default favicon, and the nav's mark was a red dot, which spent miss red on decoration (D-006 gives red one job: the gap to the open).
+**Decision:** The mark is the instrument's screen with Friday's close and Monday's open as two light bells and the Sunday reading as an amber dot between them, raised off centre. It is `src/app/icon.svg` (favicon), `favicon.ico` (16 px hand-hinted, 32, 48), `apple-icon.png` (180, full bleed), and `src/components/logo.tsx` (mark + wordmark, coloured from tokens) in the nav and on the 404 page. Red stays reserved for the miss.
+**Alternatives:** "Reading and miss" (amber dot, red bar: reads as a generic bar chart at large sizes); "Trace" (a zigzag ending in the reading: a stock-ticker cliché that smears at 16 px). Compared at 16, 24, 32, 64 and 180 px on light and dark tab bars.
+**Evidence:** `internal/design/brand/marks.png`, `nav-375.png`, `nav-1440.png`, `404-375.png` (gitignored).
