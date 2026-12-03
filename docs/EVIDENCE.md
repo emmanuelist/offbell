@@ -11,3 +11,4 @@ against live state before anything is published.
 | # | Date | Claim | Proof | Commit |
 |---|---|---|---|---|
 | E-001 | 2026-12-03 | Spike: the onchain xStock price over a weekend carries a measurable but modest signal about Monday's open | `docs/evidence/E-001-weekend-spike.md` (results + method + re-run command) | (this commit) |
+| E-002 | 2026-12-03 | CI gate green on the first push: lint (0 warnings), typecheck, test, build, gitleaks over full history | [CI run 47126462659](https://github.com/emmanuelist/offbell/actions/runs/47126462659) (private repo until submission) | d2f6c8d |

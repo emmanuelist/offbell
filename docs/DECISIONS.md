@@ -24,3 +24,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Decision:** Next.js 16.5.0 App Router with Cache Components, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.3, Vitest 5.1.2, Node 26, deployed on Vercel. Coingecko calls are server-side only, cached.
 **Alternatives:** A static site calling the API (allowed by the rules) would put the key in the client or need a proxy anyway.
 **Consequences:** One deployable; server-rendered first screen for judges, AI screens and link previews.
+
+## D-005 · Repo private until submission · 2026-12-03 · accepted
+**Decision:** github.com/emmanuelist/offbell is private now and goes public around 13–14 Dec, before the form is submitted (the rules require a public repo).
+**Alternatives:** Public from day one (build in public is encouraged by the organizers), rejected for now so other entrants can't see the idea early.
+**Consequences:** Commit messages are written as public from the first commit anyway. Re-check the history (gitleaks, commit text) before flipping visibility.

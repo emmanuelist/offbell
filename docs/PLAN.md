@@ -16,9 +16,9 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 ### M0 · Rigged
 - [x] D-001 build choice recorded — done when docs/DECISIONS.md has it (2026-12-03)
 - [x] Riskiest dependency spiked — done when E-001 holds the weekend-gap results and the command to re-run them (2026-12-03)
-- [ ] GitHub repo created (visibility: user's call) and CI green on the first push — done when the CI run link is in EVIDENCE
+- [x] GitHub repo created (private until submission, user's call 2026-12-03) and CI green on the first push — E-002
 - [ ] Hello-world deployed to Vercel production — done when the production URL loads on a phone and `ui-audit.mjs` on it shows no FAIL lines
-- [ ] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — done when `git ls-files .env.example` lists it
+- [x] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — `git ls-files .env.example` lists it (d2f6c8d)
 - [ ] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — done when a DECISIONS entry links the screenshots
 - [ ] Analyst API key received — done when one pro-api call returns 200 (status code only recorded in CONTEXT). Owner: the user. Chase on 2026-12-05 if not arrived.
 - [ ] Nigeria eligibility asked in the builders Telegram — done when the answer is recorded in DECISIONS. Owner: the user.
