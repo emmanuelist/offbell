@@ -1,0 +1,84 @@
+// The record: every graded weekend per stock, placed by how far Sunday's price missed the open.
+// Server-rendered; three fixed-width variants, the CSS shows the one that fits.
+import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
+import { bps, direction, fmtShortDate, int, MINUS, mondayIso } from '@/lib/format';
+import type { TickerRecord } from '@/lib/record';
+
+const LIM = 500;
+
+function Variant({ W, record, latest, mode, className }: { W: number; record: Record<Ticker, TickerRecord>; latest: string | null; mode: 'n' | 'm' | 'w'; className: string }) {
+  const narrow = mode === 'n';
+  const left = narrow ? 8 : 64, right = narrow ? 8 : mode === 'm' ? 150 : 200, rowH = narrow ? 80 : 62, top = 26, head = narrow ? 24 : 0;
+  const rows = DISPLAY_ORDER.filter((t) => record[t].graded.length > 0);
+  const H = top + rows.length * rowH + 30;
+  const x = (v: number) => left + ((Math.max(-LIM, Math.min(LIM, v)) + LIM) / (2 * LIM)) * (W - left - right);
+  const fs = narrow ? 11 : 12;
+  return (
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Every graded weekend's miss, by stock. Left of zero, Sunday read low; right, it read high.">
+      {[-500, -250, 0, 250, 500].map((v) => (
+        <g key={v}>
+          <line x1={x(v)} x2={x(v)} y1={top - 6} y2={H - 24} stroke="var(--color-glow)" strokeOpacity={v === 0 ? 0.5 : 0.12} strokeDasharray={v ? '2 4' : undefined} />
+          <text x={x(v)} y={H - 6} textAnchor={narrow && v === -500 ? 'start' : narrow && v === 500 ? 'end' : 'middle'} fontSize={fs} fill="var(--color-glow-dim)">
+            {v === 0 ? '0 bps' : `${v > 0 ? '+' : MINUS}${Math.abs(v)}`}
+          </text>
+        </g>
+      ))}
+      <text x={x(-LIM)} y={12} fontSize={fs} fill="var(--color-glow-dim)">← SUNDAY READ LOW</text>
+      <text x={x(LIM)} y={12} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)">SUNDAY READ HIGH →</text>
+      {rows.map((t, i) => {
+        const R = record[t];
+        const y0 = top + i * rowH, cy = y0 + head + (rowH - head) / 2;
+        const placed: [number, number][] = [];
+        const step = narrow ? 7 : 8, rad = narrow ? 3.25 : 4.25;
+        const ordered = [...R.graded.filter((g) => g.monday !== latest), ...R.graded.filter((g) => g.monday === latest)];
+        return (
+          <g key={t}>
+            {narrow ? (
+              <>
+                <text x={left} y={y0 + 14} fontSize={13} fontWeight={700} fill="var(--color-glow)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">{t}</text>
+                <text x={W - right} y={y0 + 14} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">
+                  {R.closer} of {R.graded.length} closer · median {int(R.medianMissBps ?? 0)} bps
+                </text>
+              </>
+            ) : (
+              <>
+                <text x={0} y={cy + 5} fontSize={15} fontWeight={700} fill="var(--color-glow)">{t}</text>
+                <text x={W - right + 18} y={cy - 2} fontSize={13} fill="var(--color-glow)"><tspan fontWeight={700}>{R.closer} of {R.graded.length}</tspan> closer</text>
+                <text x={W - right + 18} y={cy + 15} fontSize={12} fill="var(--color-glow-dim)">median miss {int(R.medianMissBps ?? 0)} bps</text>
+              </>
+            )}
+            {ordered.map((g) => {
+              const cx = x(g.missBps), last = g.monday === latest, off = Math.abs(g.missBps) > LIM;
+              let dy = 0, k = 0;
+              while (placed.some((p) => Math.hypot(p[0] - cx, p[1] - dy) < rad * 2.2) && k < 6) {
+                k++;
+                dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step;
+              }
+              placed.push([cx, dy]);
+              const tip = `${t}, weekend of ${fmtShortDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.capture === 'live' ? ', captured live' : ''}`;
+              if (off) {
+                const s = g.missBps < 0 ? -1 : 1;
+                return <path key={g.monday} d={`M${cx + s * 2} ${cy + dy - 6} l${s * 9} 6 l${-s * 9} 6z`} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'}><title>{`${tip} (off the scale)`}</title></path>;
+              }
+              return (
+                <circle key={g.monday} cx={cx} cy={cy + dy} r={last ? rad + 2 : rad} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'} fillOpacity={last ? 1 : 0.72}>
+                  <title>{tip}</title>
+                </circle>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function RecordSwarm({ record, latest }: { record: Record<Ticker, TickerRecord>; latest: string | null }) {
+  return (
+    <div className="swarm">
+      <Variant W={340} record={record} latest={latest} mode="n" className="v-n" />
+      <Variant W={720} record={record} latest={latest} mode="m" className="v-m" />
+      <Variant W={1140} record={record} latest={latest} mode="w" className="v-w" />
+    </div>
+  );
+}

@@ -44,3 +44,17 @@ export async function listMondays(): Promise<string[]> {
   } while (cursor);
   return out.sort();
 }
+
+/** Reads many weekends, a few at a time (dozens of parallel connections time out). Missing ones are dropped. */
+export async function readMany(mondays: string[], store: WeekendStore = blobStore, concurrency = 6): Promise<WeekendDoc[]> {
+  const out: (WeekendDoc | null)[] = new Array(mondays.length).fill(null);
+  let next = 0;
+  async function worker() {
+    while (next < mondays.length) {
+      const i = next++;
+      out[i] = await store.read(mondays[i]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, mondays.length) }, worker));
+  return out.filter((d): d is WeekendDoc => d != null);
+}

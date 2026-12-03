@@ -1,0 +1,114 @@
+{
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?interval=1d&period1=1795651200&period2=1796083200",
+  "capturedAt": "2026-12-03T22:36:18.972Z",
+  "status": 200,
+  "body": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "QQQ",
+            "exchangeName": "NGM",
+            "fullExchangeName": "NasdaqGM",
+            "instrumentType": "ETF",
+            "firstTradeDate": 921076200,
+            "regularMarketTime": 1796331600,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 672.16,
+            "regularMarketChangePercent": 0.886,
+            "fulldayPrice": 672.95,
+            "fulldayChange": 6.69,
+            "fulldayChangePercent": 1.004,
+            "fiftyTwoWeekHigh": 762.86,
+            "fiftyTwoWeekLow": 555.6,
+            "regularMarketDayHigh": 675.47,
+            "regularMarketDayLow": 663.42,
+            "regularMarketVolume": 38002096,
+            "longName": "Invesco QQQ Trust",
+            "shortName": "Invesco QQQ Trust, Series 1",
+            "chartPreviousClose": 633.93,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "end": 1796308200,
+                "start": 1796288400,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "end": 1796331600,
+                "start": 1796308200,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "end": 1796346000,
+                "start": 1796331600,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1795789800,
+            1796049000
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "close": [
+                  650.989990234375,
+                  658.1500244140625
+                ],
+                "high": [
+                  651.3400268554688,
+                  661.760009765625
+                ],
+                "volume": [
+                  35503700,
+                  50402600
+                ],
+                "open": [
+                  645.719970703125,
+                  655.7899780273438
+                ],
+                "low": [
+                  636.719970703125,
+                  653.3900146484375
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  650.989990234375,
+                  658.1500244140625
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  }
+}

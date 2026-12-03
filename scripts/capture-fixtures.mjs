@@ -43,6 +43,9 @@ for (const [name, path] of CALLS) {
 const YAHOO = [
   ['yahoo-tsla-2026-11-30', 'TSLA', '2026-11-26T00:00:00Z', '2026-12-01T00:00:00Z'],
   ['yahoo-aapl-2026-06-29', 'AAPL', '2026-06-25T00:00:00Z', '2026-06-30T00:00:00Z'],
+  ...['NVDA', 'SPY', 'QQQ'].map((s) => [`yahoo-${s.toLowerCase()}-2026-11-30`, s, '2026-11-26T00:00:00Z', '2026-12-01T00:00:00Z']),
+  // Memorial Day: Monday 25 May 2026 has no session, so that weekend is skipped as a holiday.
+  ['yahoo-spy-2026-05-25', 'SPY', '2026-05-21T00:00:00Z', '2026-05-28T00:00:00Z'],
 ];
 const YOUT = new URL('../test/fixtures/yahoo/', import.meta.url);
 await mkdir(YOUT, { recursive: true });

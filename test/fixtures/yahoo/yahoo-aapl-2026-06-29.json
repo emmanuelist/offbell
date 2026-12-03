@@ -1,6 +1,6 @@
 {
   "source": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&period1=1782345600&period2=1782777600",
-  "capturedAt": "2026-12-03T21:58:15.047Z",
+  "capturedAt": "2026-12-03T22:36:17.528Z",
   "status": 200,
   "body": {
     "chart": {
@@ -20,14 +20,14 @@
             "exchangeTimezoneName": "America/New_York",
             "regularMarketPrice": 346.85,
             "regularMarketChangePercent": -1.168,
-            "fulldayPrice": 346.6,
-            "fulldayChange": -4.35,
-            "fulldayChangePercent": -1.239,
+            "fulldayPrice": 346.814,
+            "fulldayChange": -4.136,
+            "fulldayChangePercent": -1.178,
             "fiftyTwoWeekHigh": 360.83,
             "fiftyTwoWeekLow": 243.42,
             "regularMarketDayHigh": 349.45,
             "regularMarketDayLow": 343.72,
-            "regularMarketVolume": 32887463,
+            "regularMarketVolume": 33063171,
             "longName": "Apple Inc.",
             "shortName": "Apple Inc.",
             "chartPreviousClose": 293.08,
@@ -35,20 +35,20 @@
             "currentTradingPeriod": {
               "pre": {
                 "timezone": "EST",
-                "end": 1796308200,
                 "start": 1796288400,
+                "end": 1796308200,
                 "gmtoffset": -18000
               },
               "regular": {
                 "timezone": "EST",
-                "end": 1796331600,
                 "start": 1796308200,
+                "end": 1796331600,
                 "gmtoffset": -18000
               },
               "post": {
                 "timezone": "EST",
-                "end": 1796346000,
                 "start": 1796331600,
+                "end": 1796346000,
                 "gmtoffset": -18000
               }
             },
@@ -76,37 +76,37 @@
           "indicators": {
             "quote": [
               {
-                "high": [
-                  288.79998779296875,
-                  285.95001220703125,
-                  288.3699951171875
-                ],
                 "low": [
                   273.75,
                   274.2099914550781,
                   279.8500061035156
                 ],
-                "open": [
-                  287.3999938964844,
-                  275,
-                  286.7300109863281
+                "high": [
+                  288.79998779296875,
+                  285.95001220703125,
+                  288.3699951171875
+                ],
+                "volume": [
+                  107013700,
+                  261775500,
+                  66427000
                 ],
                 "close": [
                   275.1499938964844,
                   283.7799987792969,
                   281.739990234375
                 ],
-                "volume": [
-                  107013700,
-                  261775500,
-                  66427000
+                "open": [
+                  287.3999938964844,
+                  275,
+                  286.7300109863281
                 ]
               }
             ],
             "adjclose": [
               {
                 "adjclose": [
-                  274.70416259765625,
+                  274.7041931152344,
                   283.3201904296875,
                   281.28350830078125
                 ]

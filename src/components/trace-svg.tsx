@@ -1,0 +1,100 @@
+// One weekend on the instrument: the hourly Solana trace from Friday's close to Monday's open (or to now),
+// the Sunday reading in amber, and the red gap to Monday's open. Drawn at a fixed width per variant so
+// labels stay legible; the CSS shows the variant that fits the container.
+import type { Trace } from '@/lib/view';
+
+export interface TraceInput {
+  trace: Trace | null;
+  friClose: number;
+  friCloseAt: string;
+  monOpenAt: string;
+  readingAt: string;
+  impliedBps: number | null; // null when refused
+  actualBps: number | null; // null until graded
+  nowIso: string;
+  label: string;
+}
+
+const dayShort = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' });
+const dayLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' });
+
+function Variant({ W, H, small, d, className }: { W: number; H: number; small: boolean; d: TraceInput; className: string }) {
+  const t0 = Date.parse(d.friCloseAt) / 1000;
+  const t1 = Date.parse(d.monOpenAt) / 1000;
+  const tr = Date.parse(d.readingAt) / 1000;
+  const tEnd = d.actualBps != null ? t1 : Math.min(t1, Date.parse(d.nowIso) / 1000);
+  const pts = (d.trace ?? []).map(([t, px]) => [t, (px / d.friClose - 1) * 1e4] as const).filter(([t]) => t >= t0 && t <= t1);
+  const pl = 4, pr = small ? 44 : 64, pt = 18, pb = 28;
+  const ys = [0, ...pts.map((p) => p[1]), ...(d.impliedBps != null ? [d.impliedBps] : []), ...(d.actualBps != null ? [d.actualBps] : [])];
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  const pad = Math.max(40, (hi - lo) * 0.18);
+  lo -= pad; hi += pad;
+  const X = (t: number) => pl + ((t - t0) / (t1 - t0)) * (W - pl - pr);
+  const Y = (b: number) => pt + (1 - (b - lo) / (hi - lo)) * (H - pt - pb);
+  const path = (arr: readonly (readonly [number, number])[]) => arr.map(([t, b], i) => `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(b).toFixed(1)}`).join(' ');
+  const before = pts.filter(([t]) => t <= tr);
+  const after = pts.filter(([t]) => t >= tr);
+  const days: number[] = [];
+  for (let t = Math.ceil(t0 / 86400) * 86400; t < t1; t += 86400) days.push(t);
+  const xe = W - pr;
+  const taken = d.impliedBps != null && Date.parse(d.nowIso) >= Date.parse(d.readingAt);
+  const fs = small ? 11 : 12;
+
+  return (
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={d.label}>
+      {days.map((t) => (
+        <g key={t}>
+          <line x1={X(t)} x2={X(t)} y1={pt} y2={H - pb} stroke="var(--color-screen-grid)" strokeDasharray="2 5" />
+          <text x={X(t) + 5} y={H - 9} fontSize={fs} fill="var(--color-glow-dim)" letterSpacing="1">
+            {(small ? dayShort : dayLong).format(new Date(t * 1000)).toUpperCase()}
+          </text>
+        </g>
+      ))}
+      <line x1={pl} x2={xe} y1={Y(0)} y2={Y(0)} stroke="var(--color-glow-dim)" strokeOpacity={0.5} />
+      <text x={xe + 8} y={Y(0) + 4} fontSize={fs} fill="var(--color-glow-dim)">FRI</text>
+      {pts.length > 1 && (
+        <>
+          <path className="draw" d={path(before)} fill="none" stroke="var(--color-glow)" strokeWidth={2} strokeLinejoin="round" pathLength={1} />
+          {after.length > 1 && <path className="late" d={path(after)} fill="none" stroke="var(--color-glow-dim)" strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="4 4" />}
+        </>
+      )}
+      {taken && (
+        <>
+          <line x1={X(tr)} x2={X(tr)} y1={pt} y2={H - pb} stroke="var(--color-reading)" strokeOpacity={0.7} />
+          <circle cx={X(tr)} cy={Y(d.impliedBps!)} r={small ? 5 : 6} fill="var(--color-reading)" />
+          <text x={X(tr) - 7} y={pt + 11} textAnchor="end" fontSize={fs} fill="var(--color-reading)" letterSpacing="1">READING</text>
+        </>
+      )}
+      {!taken && tEnd < t1 && (
+        <line x1={X(tEnd)} x2={X(tEnd)} y1={pt} y2={H - pb} stroke="var(--color-miss)" strokeOpacity={0.8} />
+      )}
+      {d.actualBps != null && (
+        <>
+          {taken && (
+            <>
+              <line className="late" x1={X(tr)} x2={xe} y1={Y(d.impliedBps!)} y2={Y(d.impliedBps!)} stroke="var(--color-reading)" strokeOpacity={0.45} strokeDasharray="1 4" />
+              <line className="late" x1={xe} x2={xe} y1={Y(d.impliedBps!)} y2={Y(d.actualBps)} stroke="var(--color-miss)" strokeWidth={small ? 4 : 5} strokeLinecap="round" />
+            </>
+          )}
+          <circle cx={xe} cy={Y(d.actualBps)} r={small ? 6 : 7} fill="var(--color-screen)" stroke="var(--color-glow)" strokeWidth={2.5} />
+          <text x={xe + 9} y={Y(d.actualBps) + 4} fontSize={fs} fill="var(--color-glow)">OPEN</text>
+        </>
+      )}
+      {pts.length <= 1 && (
+        <text x={(W - pr) / 2} y={H / 2} textAnchor="middle" fontSize={fs + 1} fill="var(--color-glow-dim)">
+          Hourly trace unavailable. The readings above are unaffected.
+        </text>
+      )}
+    </svg>
+  );
+}
+
+export function TraceSvg(d: TraceInput) {
+  return (
+    <>
+      <Variant W={330} H={230} small d={d} className="v-n" />
+      <Variant W={680} H={280} small={false} d={d} className="v-m" />
+      <Variant W={1060} H={300} small={false} d={d} className="v-w" />
+    </>
+  );
+}

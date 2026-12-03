@@ -30,13 +30,17 @@ the call with its status.
 | AAPL | `XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp` | `CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y` |
 
 Source of truth in code: `src/lib/coverage.ts`. Pools are the deepest USDC pool on 2026-12-03 (CONTEXT).
+Each ticker's history starts with the first weekend after its pool was created (`pool_created_at`):
+AAPLx 2025-06-27, TSLAx and SPYx 2026-02-11, NVDAx and QQQx 2026-05-01. A weekend before that has no
+reading for the ticker at all, which is not a refusal.
 
 ## Time
 
 - A **weekend** is keyed by the Monday whose open it is graded against: `2026-12-07`.
-- **Friday close** is 16:00 New York time, or 13:00 on an early-close day (2026-11-27 is the only one inside the record).
+- **Friday close** is 16:00 New York time, or 13:00 on an early-close day: the Fridays after Thanksgiving inside the record, 2025-11-28 and 2026-11-27 (checked against Yahoo hourly bars).
 - **Monday open** is 09:30 New York time. A weekend whose Monday or Friday is a market holiday is
-  skipped in v1 (D-002).
+  skipped in v1 (D-002). A holiday is detected from the data: SPY has no daily bar on that Friday or
+  Monday.
 - **Reading time** is Sunday 22:00 UTC: the price is the close of the hourly candle that opens at
   21:00 UTC. That is never after US equity futures reopen (22:00 UTC in US summer, 23:00 UTC in
   winter). D-009 records this.
@@ -124,6 +128,11 @@ JavaScript prints them. The memo text is `offbell:v1:{monday}:{fingerprint}`. Gr
 the memo and are not part of the fingerprint, so a reading cannot be edited after Monday's open
 without its fingerprint no longer matching the devnet memo.
 
+**Trace** (not stored): the instrument draws each weekend's hourly closes from Friday's close to
+Monday's open, read at render time from the OHLCV call with `before_timestamp` = Monday's open,
+`limit=80`, and cached (a finished weekend never changes). If the call fails, the instrument shows
+the readings without the trace and says so.
+
 **Record** (computed from all `WeekendDoc`s, not stored): per ticker, the graded count, `closer`
 count, median `abs(missBps)`, the refused weekends with reasons, the first and last graded Monday,
 and how many weekends were captured live versus recomputed. Every figure on screen shows its sample
@@ -135,7 +144,7 @@ size and date range (AGENTS rule 5).
 |---|---|---|---|
 | Sunday capture | Sun 22:05, retry 22:20 and 22:40 | Friday closes, then for each ticker: candles, last trade, pool depth → `WeekendDoc` → Blob → devnet memo → Blob again with `proof` | skips when `weekends/{monday}.json` already has `fingerprint` |
 | Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → Blob | skips when `grades` is set |
-| Backfill (manual) | once | recomputes past weekends from candles and Yahoo, `capture: 'recomputed'`, no memo | overwrites only `recomputed` docs |
+| Backfill (manual) | `POST /api/jobs/backfill?from=&to=` | recomputes past weekends from the same calls the live job makes (candles, trades in range; no pool depth, which has no history) plus Yahoo, `capture: 'recomputed'`, graded at once, no memo | never overwrites a `live` doc |
 
 Jobs authenticate with `CRON_SECRET`; anything else gets 401.
 

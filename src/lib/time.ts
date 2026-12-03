@@ -3,7 +3,7 @@
 const DAY = 86_400_000;
 
 // Early closes (13:00 New York) that fall inside the record. Add a date only after checking the exchange calendar.
-const EARLY_CLOSE: Record<string, [number, number]> = { '2026-11-27': [13, 0] };
+const EARLY_CLOSE: Record<string, [number, number]> = { '2025-11-28': [13, 0], '2026-11-27': [13, 0] };
 
 const ymd = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const dayMs = (date: string) => Date.parse(`${date}T00:00:00Z`);

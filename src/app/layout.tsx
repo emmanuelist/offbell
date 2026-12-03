@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Doto, Instrument_Sans } from "next/font/google";
 import site from "@/lib/site.json";
 import "./globals.css";
+
+// Instrument Sans (OFL) for everything read as text, with its width axis for condensed labels.
+// Doto (OFL) only for the instrument's numerals: a dot-matrix readout (D-006).
+const instrument = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-instrument", display: "swap" });
+const doto = Doto({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-doto", display: "swap" });
 
 // Absolute URLs for the link-preview image: production, each Vercel preview, and locally.
 const host =
@@ -10,7 +16,7 @@ const origin = host ? `https://${host}` : `http://localhost:${process.env.PORT ?
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: `${site.name} · ${site.thesis}`,
-  description: site.thesis,
+  description: site.lede,
   openGraph: { title: site.name, description: site.thesis, type: "website" },
   twitter: { card: "summary_large_image", title: site.name, description: site.thesis },
 };
@@ -19,7 +25,7 @@ export const viewport: Viewport = { themeColor: site.themeColor };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${instrument.variable} ${doto.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

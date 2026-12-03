@@ -1,6 +1,6 @@
 {
   "source": "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?interval=1d&period1=1795651200&period2=1796083200",
-  "capturedAt": "2026-12-03T21:58:14.557Z",
+  "capturedAt": "2026-12-03T22:36:16.867Z",
   "status": 200,
   "body": {
     "chart": {
@@ -20,14 +20,14 @@
             "exchangeTimezoneName": "America/New_York",
             "regularMarketPrice": 424.76,
             "regularMarketChangePercent": 0.04,
-            "fulldayPrice": 424.51,
-            "fulldayChange": -0.08,
-            "fulldayChangePercent": -0.019,
+            "fulldayPrice": 423.958,
+            "fulldayChange": -0.632,
+            "fulldayChangePercent": -0.149,
             "fiftyTwoWeekHigh": 498.83,
             "fiftyTwoWeekLow": 297.38,
             "regularMarketDayHigh": 430.495,
             "regularMarketDayLow": 418.08,
-            "regularMarketVolume": 23434829,
+            "regularMarketVolume": 24072209,
             "longName": "Tesla, Inc.",
             "shortName": "Tesla, Inc.",
             "chartPreviousClose": 380.14,
@@ -75,25 +75,25 @@
           "indicators": {
             "quote": [
               {
-                "open": [
-                  391.3399963378906,
-                  415.0199890136719
-                ],
                 "high": [
                   401.17999267578125,
                   417
+                ],
+                "open": [
+                  391.3399963378906,
+                  415.0199890136719
                 ],
                 "volume": [
                   26634600,
                   46547300
                 ],
-                "close": [
-                  400,
-                  413.7300109863281
-                ],
                 "low": [
                   384.6600036621094,
                   404.1099853515625
+                ],
+                "close": [
+                  400,
+                  413.7300109863281
                 ]
               }
             ],

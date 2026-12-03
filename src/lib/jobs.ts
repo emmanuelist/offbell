@@ -2,7 +2,7 @@
 // run skips work already stored. Sources are injected so tests run on captured responses.
 import 'server-only';
 import { type CgDeps, getHourlyCandles, getPool, getTradesInRange } from './coingecko';
-import { COVERAGE, TICKERS } from './coverage';
+import { COVERAGE, POOL_CREATED, TICKERS } from './coverage';
 import { canonicalJson, memoText, sha256Hex } from './fingerprint';
 import { grade } from './maths';
 import { LOOKBACK_HOURS, takeReading, unavailable } from './reading';
@@ -138,4 +138,87 @@ export async function runGrade(monday: string, store: WeekendStore, deps: JobDep
   const graded = { ...doc, grades, gradedAt: iso(now) };
   await store.write(graded);
   return { status: 'graded', monday, doc: graded };
+}
+
+export type BackfillOutcome = { monday: string; status: 'written' | 'holiday' | 'live-kept' | 'no-tickers'; readings?: number };
+
+/**
+ * Recomputes past weekends from the same calls the live job makes, minus pool depth (which has no
+ * history), and grades them at once. Never overwrites a live capture.
+ */
+export async function backfillWeekends(mondays: string[], store: WeekendStore, deps: JobDeps = {}): Promise<BackfillOutcome[]> {
+  if (!mondays.length) return [];
+  const now = deps.now ?? (() => new Date());
+  const from = day(fridayOf(mondays[0]), 0);
+  const to = day(mondays[mondays.length - 1], 1);
+  const bars = Object.fromEntries(
+    await Promise.all(TICKERS.map(async (t) => [t, await getDailyBars(t, from, to, deps.fetch)] as const)),
+  ) as Record<(typeof TICKERS)[number], Awaited<ReturnType<typeof getDailyBars>>>;
+
+  const out: BackfillOutcome[] = [];
+  for (const monday of mondays) {
+    const friday = fridayOf(monday);
+    if (!barOn(bars.SPY, friday) || !barOn(bars.SPY, monday)) {
+      out.push({ monday, status: 'holiday' });
+      continue;
+    }
+    const existing = await store.read(monday);
+    if (existing?.capture === 'live') {
+      out.push({ monday, status: 'live-kept' });
+      continue;
+    }
+
+    const at = readingAt(monday);
+    const windowStart = new Date(Date.parse(at) - LOOKBACK_HOURS * 3_600_000).toISOString();
+    const lastSecond = new Date(Date.parse(at) - 1000).toISOString();
+    const readings: Reading[] = [];
+    const grades: Grade[] = [];
+    for (const ticker of TICKERS) {
+      if (!poolExisted(ticker, monday)) continue;
+      const poolRef = COVERAGE[ticker];
+      const fri = barOn(bars[ticker], friday)?.close;
+      const mon = barOn(bars[ticker], monday)?.open;
+      if (fri == null || mon == null) continue;
+      const friClose = { price: fri, at: fridayCloseAt(monday), source: 'yahoo' as const };
+      let reading: Reading;
+      try {
+        const [ohlcv, trades] = await Promise.all([
+          getHourlyCandles(poolRef.pool, at, LOOKBACK_HOURS, deps.cg),
+          getTradesInRange(poolRef.pool, windowStart, lastSecond, 10, deps.cg),
+        ]);
+        reading = takeReading({ ticker, poolRef, friClose, readingAt: at, candles: ohlcv.data.attributes.ohlcv_list, trades, pool: null });
+      } catch (e) {
+        reading = unavailable({ ticker, poolRef, friClose }, msg(e));
+      }
+      readings.push(reading);
+      const g = grade(fri, mon, reading.status === 'taken' ? reading.price! : null);
+      grades.push({ ticker, monOpen: { price: mon, at: mondayOpenAt(monday), source: 'yahoo' }, ...g });
+    }
+    if (!readings.length) {
+      out.push({ monday, status: 'no-tickers' });
+      continue;
+    }
+    const stamp = iso(now());
+    const doc: WeekendDoc = {
+      version: 1, monday, capture: 'recomputed', readAt: stamp, readingAt: at, readings,
+      fingerprint: null, proof: null, grades, gradedAt: stamp,
+    };
+    await store.write({ ...doc, fingerprint: fingerprintOf(doc) });
+    out.push({ monday, status: 'written', readings: readings.length });
+  }
+  return out;
+}
+
+/** A weekend counts for a ticker only if its pool existed a full day before Friday's close. */
+export function poolExisted(ticker: (typeof TICKERS)[number], monday: string): boolean {
+  return Date.parse(fridayCloseAt(monday)) >= Date.parse(POOL_CREATED[ticker]) + 86_400_000;
+}
+
+/** Every Monday from `from` to `to`, inclusive. */
+export function mondaysBetween(from: string, to: string): string[] {
+  const out: string[] = [];
+  for (let t = Date.parse(`${from}T00:00:00Z`); t <= Date.parse(`${to}T00:00:00Z`); t += 7 * 86_400_000) {
+    out.push(new Date(t).toISOString().slice(0, 10));
+  }
+  return out;
 }

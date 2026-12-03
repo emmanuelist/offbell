@@ -1,0 +1,170 @@
+'use client';
+// The signature component (D-006): one weekend on a dark screen set into a grey casing. Friday's close,
+// Sunday's reading and Monday's open as readouts; the trace between them; the miss in red; five keys to
+// change stock; and a plate saying where every number came from.
+import { DISPLAY_ORDER } from '@/lib/coverage';
+import {
+  bps, compactUsd, devnetTx, direction, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, geckoPool, int, pctFromBps, shortAddr, solscanTx, usd,
+} from '@/lib/format';
+import type { Featured } from '@/lib/view';
+import { DotNum } from './dot-num';
+import { useTicker } from './ticker-context';
+import { TraceSvg } from './trace-svg';
+import { useNow } from './use-now';
+
+const nyHour = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false });
+
+export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string }) {
+  const { ticker, setTicker } = useTicker();
+  const now = useNow(renderedAt);
+  const row = f.rows.find((r) => r.ticker === ticker) ?? f.rows[0];
+  const r = row.reading;
+  const g = row.grade;
+  const taken = r.status === 'taken';
+  const closedHours = (Date.parse(f.monOpenAt) - Date.parse(f.friCloseAt)) / 3.6e6;
+  const early = nyHour.format(new Date(f.friCloseAt)) === '13';
+  const candleEnd = r.candleAt ? new Date(Date.parse(r.candleAt) + 3_600_000).toISOString() : null;
+
+  return (
+    <section className="device" id="instrument" aria-label="Weekend instrument">
+      <div className="screen">
+        <div className="sbar">
+          <span>
+            {f.graded ? 'Weekend of' : 'This weekend'} · closed {closedHours.toFixed(1)} h · {fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)}
+          </span>
+          <span className="live">{row.ticker}x · {row.name}</span>
+        </div>
+
+        <div className="reads">
+          <div className="r fri">
+            <span className="lbl">Friday close</span>
+            <b><DotNum>{usd(r.friClose.price)}</DotNum></b>
+            <small>{fmtNy(f.friCloseAt)}{early ? ' (early close)' : ''}</small>
+          </div>
+          <div className="r sun">
+            <span className="lbl">Sunday reading</span>
+            {taken ? (
+              <>
+                <b><DotNum>{pctFromBps(r.impliedBps!)}</DotNum></b>
+                <small>{usd(r.price!)} · Sun {fmtUtc(f.readingAt)}</small>
+              </>
+            ) : (
+              <>
+                <b className="refused">REFUSED</b>
+                <small>{r.refusal?.reason === 'stale' ? 'Too few trades before 22:00 UTC' : r.refusal?.reason === 'thin' ? 'Pool too thin' : 'Source unavailable'}</small>
+              </>
+            )}
+          </div>
+          <div className={`r${g ? '' : ' pending'}`}>
+            <span className="lbl">Monday open</span>
+            {g ? (
+              <>
+                <b><DotNum>{pctFromBps(g.actualBps)}</DotNum></b>
+                <small>{usd(g.monOpen.price)} · {fmtNy(f.monOpenAt)}</small>
+              </>
+            ) : (
+              <>
+                <b><DotNum>9:30</DotNum></b>
+                <small>Opens {fmtNy(f.monOpenAt)}</small>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="trace">
+          <TraceSvg
+            trace={row.trace}
+            friClose={r.friClose.price}
+            friCloseAt={f.friCloseAt}
+            monOpenAt={f.monOpenAt}
+            readingAt={f.readingAt}
+            impliedBps={taken ? r.impliedBps! : null}
+            actualBps={g ? g.actualBps : null}
+            nowIso={now}
+            label={`${row.name} on Solana from Friday's close to Monday's open, against Friday's close, with the Sunday reading${g ? ' and the gap to the open' : ''}`}
+          />
+        </div>
+
+        <div className="missrow" aria-live="polite">
+          {g && g.missBps != null ? (
+            <>
+              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small>bps missed</small></div>
+              <p>
+                Sunday {direction(g.missBps)} ({bps(g.missBps)}). Friday&rsquo;s close missed by {int(Math.abs(g.fridayMissBps))} bps, so Sunday was{' '}
+                {g.closer ? 'closer' : 'further off'}. After the reading the trace dims: it shows what traded later, which the reading couldn&rsquo;t know.
+              </p>
+            </>
+          ) : !taken ? (
+            <>
+              <div className="big wait">No reading</div>
+              <p>{r.refusal?.detail} A refused weekend is never graded or counted.</p>
+            </>
+          ) : (
+            <>
+              <div className="big wait">Graded at the open</div>
+              <p>The reading is in. At 9:30 New York on Monday, the official open grades it, and the miss appears here.</p>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="keys" role="group" aria-label="Choose a stock">
+        {DISPLAY_ORDER.filter((t) => f.rows.some((x) => x.ticker === t)).map((t) => (
+          <button key={t} type="button" className="key" aria-pressed={t === row.ticker} onClick={() => setTicker(t)}>
+            <i aria-hidden="true" />
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <dl className="plate">
+        <div>
+          <dt className="lbl">Pool</dt>
+          <dd><b><a href={geckoPool(row.pool)} target="_blank" rel="noreferrer">{shortAddr(row.pool)}</a> · {row.dex}</b></dd>
+        </div>
+        <div>
+          <dt className="lbl">Depth when read</dt>
+          <dd><b>{r.depthUsd != null ? compactUsd(r.depthUsd) : f.capture === 'recomputed' ? 'Not recorded (recomputed)' : 'Unknown'}</b></dd>
+        </div>
+        <div>
+          <dt className="lbl">Traded in the reading hour</dt>
+          <dd><b>{taken && candleEnd ? `${compactUsd(r.candleVolumeUsd!)}, to ${fmtUtc(candleEnd)}` : 'Under $200'}</b></dd>
+        </div>
+        <div>
+          <dt className="lbl">Last trade before the reading</dt>
+          <dd>
+            <b>
+              {r.lastTrade ? (
+                <a href={solscanTx(r.lastTrade.txHash)} target="_blank" rel="noreferrer">
+                  {fmtUtc(r.lastTrade.at)}, {fmtShortDate(r.lastTrade.at)}
+                </a>
+              ) : (
+                'None in the 8 hours before'
+              )}
+            </b>
+          </dd>
+        </div>
+        <div className="proof">
+          <dt className="lbl">Published before the open</dt>
+          <dd>
+            <b>
+              {f.proof ? (
+                <a href={devnetTx(f.proof.signature)} target="_blank" rel="noreferrer">
+                  Devnet memo, {fmtShortDate(f.proof.blockTime)} {fmtUtc(f.proof.blockTime)}
+                </a>
+              ) : f.capture === 'recomputed' ? (
+                'No: recomputed from candles'
+              ) : (
+                'Memo pending'
+              )}
+            </b>
+          </dd>
+        </div>
+        <div>
+          <dt className="lbl">Record</dt>
+          <dd><b>Closer than Friday&rsquo;s close {row.record.closer} of {row.record.graded}</b></dd>
+        </div>
+      </dl>
+    </section>
+  );
+}

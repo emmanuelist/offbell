@@ -1,0 +1,114 @@
+{
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&period1=1795651200&period2=1796083200",
+  "capturedAt": "2026-12-03T22:36:18.008Z",
+  "status": 200,
+  "body": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "NVDA",
+            "exchangeName": "NMS",
+            "fullExchangeName": "NasdaqGS",
+            "instrumentType": "EQUITY",
+            "firstTradeDate": 917015400,
+            "regularMarketTime": 1796331600,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 150.57,
+            "regularMarketChangePercent": -0.758,
+            "fulldayPrice": 150.975,
+            "fulldayChange": -0.745,
+            "fulldayChangePercent": -0.491,
+            "fiftyTwoWeekHigh": 243.37,
+            "fiftyTwoWeekLow": 124.5,
+            "regularMarketDayHigh": 152.33,
+            "regularMarketDayLow": 146.1,
+            "regularMarketVolume": 262985282,
+            "longName": "NVIDIA Corporation",
+            "shortName": "NVIDIA Corporation",
+            "chartPreviousClose": 149.3,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "end": 1796308200,
+                "start": 1796288400,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "end": 1796331600,
+                "start": 1796308200,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "end": 1796346000,
+                "start": 1796331600,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1795789800,
+            1796049000
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "volume": [
+                  185759600,
+                  282858200
+                ],
+                "open": [
+                  151.89999389648438,
+                  147.32000732421875
+                ],
+                "high": [
+                  151.97999572753906,
+                  153.47000122070312
+                ],
+                "low": [
+                  145.38999938964844,
+                  146.8800048828125
+                ],
+                "close": [
+                  150.49000549316406,
+                  152.5500030517578
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  150.24986267089844,
+                  152.30657958984375
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  }
+}

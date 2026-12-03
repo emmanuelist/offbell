@@ -29,7 +29,6 @@ export async function cgGet<T>(path: string, deps: CgDeps = {}): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     const res = await doFetch(CG_BASE + path, {
       headers: { 'x-cg-pro-api-key': key, accept: 'application/json' },
-      cache: 'no-store',
     });
     if (res.ok) return (await res.json()) as T;
     if (res.status === 429 && attempt < BACKOFF_MS.length) {

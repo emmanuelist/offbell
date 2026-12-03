@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { BACKOFF_MS, cgGet, CoinGeckoError } from '../src/lib/coingecko';
 import { COVERAGE } from '../src/lib/coverage';
-import { fingerprintOf, runCapture, runGrade, takeLiveReadings } from '../src/lib/jobs';
+import { backfillWeekends, fingerprintOf, mondaysBetween, poolExisted, runCapture, runGrade, takeLiveReadings } from '../src/lib/jobs';
 import type { WeekendStore } from '../src/lib/store';
 import type { Proof, WeekendDoc } from '../src/lib/types';
 import { fixture, fixtureFetch } from './load';
@@ -130,5 +130,66 @@ describe('cgGet', () => {
   it('gives up after three retries with the status', async () => {
     const always429 = (async () => new Response('', { status: 429 })) as typeof fetch;
     await expect(cgGet('/x', { fetch: always429, apiKey: 'k', sleep: async () => {} })).rejects.toEqual(new CoinGeckoError(429, '/x'));
+  });
+});
+
+describe('backfillWeekends', () => {
+  const allYahoo = fixtureFetch({
+    [`${TSLA}/ohlcv`]: fixture('coingecko/ohlcv-tsla-2026-11-29'),
+    [`${TSLA}/trades`]: fixture('coingecko/trades-tsla-2026-11-29'),
+    'chart/TSLA': fixture('yahoo/yahoo-tsla-2026-11-30'),
+    'chart/NVDA': fixture('yahoo/yahoo-nvda-2026-11-30'),
+    'chart/SPY': fixture('yahoo/yahoo-spy-2026-11-30'),
+    'chart/QQQ': fixture('yahoo/yahoo-qqq-2026-11-30'),
+    'chart/AAPL': fixture('yahoo/yahoo-aapl-2026-06-29'),
+  });
+  const bdeps = { cg: { fetch: allYahoo, apiKey: 'test', sleep: async () => {} }, fetch: allYahoo, now: () => new Date('2026-12-03T22:00:00Z') };
+
+  it('recomputes and grades a past weekend, labelled recomputed, with no proof', async () => {
+    const store = memoryStore();
+    const [out] = await backfillWeekends([MONDAY], store, bdeps);
+    expect(out.status).toBe('written');
+    const doc = store.docs.get(MONDAY)!;
+    expect(doc.capture).toBe('recomputed');
+    expect(doc.proof).toBeNull();
+    const t = doc.readings.find((r) => r.ticker === 'TSLA')!;
+    expect(t.price).toBeCloseTo(403.77, 2);
+    expect(t.depthUsd).toBeNull(); // depth has no history
+    expect(t.lastTrade?.at).toBe('2026-11-29T21:59:27Z');
+    expect(doc.grades!.find((g) => g.ticker === 'TSLA')!.missBps!).toBeCloseTo(-271.1, 1);
+    // NVDA, SPY, QQQ have Yahoo bars but no CoinGecko fixtures: refused as unavailable, never dropped.
+    expect(doc.readings.find((r) => r.ticker === 'NVDA')!.refusal?.reason).toBe('unavailable');
+    // AAPL's captured bars don't cover 27–30 Nov, so it has no reading that weekend.
+    expect(doc.readings.find((r) => r.ticker === 'AAPL')).toBeUndefined();
+  });
+
+  it('skips a holiday weekend: SPY has no session on Memorial Day, Mon 25 May 2026', async () => {
+    const store = memoryStore();
+    const f = fixtureFetch({ 'chart/SPY': fixture('yahoo/yahoo-spy-2026-05-25'), 'chart/': fixture('yahoo/yahoo-tsla-2026-11-30') });
+    const [out] = await backfillWeekends(['2026-05-25'], store, { ...bdeps, fetch: f });
+    expect(out.status).toBe('holiday');
+    expect(store.writes).toBe(0);
+  });
+
+  it('never overwrites a live capture', async () => {
+    const store = memoryStore();
+    await runCapture(MONDAY, store, recordingProve([]), deps('2026-11-29T22:15:00Z'));
+    const before = store.docs.get(MONDAY);
+    const [out] = await backfillWeekends([MONDAY], store, bdeps);
+    expect(out.status).toBe('live-kept');
+    expect(store.docs.get(MONDAY)).toEqual(before);
+  });
+
+  it('counts a ticker only from the first weekend after its pool was created', () => {
+    expect(poolExisted('NVDA', '2026-04-27')).toBe(false); // pool created Fri 1 May 00:00 UTC
+    expect(poolExisted('NVDA', '2026-05-04')).toBe(false); // only 20 h before that Friday's close
+    expect(poolExisted('NVDA', '2026-05-11')).toBe(true);
+    expect(poolExisted('TSLA', '2026-02-16')).toBe(true); // created Wed 11 Feb
+    expect(poolExisted('AAPL', '2025-06-30')).toBe(false); // created Fri 27 Jun 2025, 14:22 UTC
+    expect(poolExisted('AAPL', '2025-07-07')).toBe(true);
+  });
+
+  it('lists the Mondays in a range', () => {
+    expect(mondaysBetween('2026-11-02', '2026-11-30')).toEqual(['2026-11-02', '2026-11-09', '2026-11-16', '2026-11-23', '2026-11-30']);
   });
 });

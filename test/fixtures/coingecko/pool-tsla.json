@@ -1,86 +1,86 @@
 {
   "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-  "capturedAt": "2026-12-03T21:58:08.442Z",
+  "capturedAt": "2026-12-03T22:36:10.399Z",
   "status": 200,
   "body": {
     "data": {
       "id": "solana_8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
       "type": "pool",
       "attributes": {
-        "base_token_price_usd": "424.18823212446333006152623435967066966947665",
-        "base_token_price_native_currency": "6.11736570288353",
-        "quote_token_price_usd": "1.0002688564082574170647750556235189625057629",
-        "quote_token_price_native_currency": "0.0144320477730779",
-        "base_token_price_quote_token": "423.8737148788",
-        "quote_token_price_base_token": "0.002359193233",
+        "base_token_price_usd": "424.31052405080908660334130141117684362815623",
+        "base_token_price_native_currency": "6.00785297819175",
+        "quote_token_price_usd": "0.99967346264780434975984968434621402147350719",
+        "quote_token_price_native_currency": "0.0141838788141817",
+        "base_token_price_quote_token": "423.5691137029",
+        "quote_token_price_base_token": "0.0023608898",
         "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
         "name": "TSLAx / USDC",
         "pool_name": "TSLAx / USDC",
         "pool_fee_percentage": null,
         "pool_created_at": "2026-02-11T11:43:11Z",
-        "fdv_usd": "97407502.8447922",
-        "market_cap_usd": "70484882.7899724",
+        "fdv_usd": "97443569.2945948",
+        "market_cap_usd": "70510980.7952953",
         "price_change_percentage": {
-          "m5": "-0.117",
-          "m15": "0.191",
-          "m30": "0.361",
-          "h1": "0.126",
-          "h6": "-0.098",
-          "h24": "-0.157"
+          "m5": "0.011",
+          "m15": "0.198",
+          "m30": "0.207",
+          "h1": "-0.223",
+          "h6": "-0.252",
+          "h24": "-0.233"
         },
         "transactions": {
           "m5": {
-            "buys": 13,
-            "sells": 26,
-            "buyers": 12,
-            "sellers": 13,
-            "unique_traders": 17
+            "buys": 1389,
+            "sells": 1522,
+            "buyers": 700,
+            "sellers": 703,
+            "unique_traders": 801
           },
           "m15": {
-            "buys": 39,
-            "sells": 96,
-            "buyers": 34,
-            "sellers": 63,
-            "unique_traders": 68
+            "buys": 1402,
+            "sells": 1575,
+            "buyers": 703,
+            "sellers": 713,
+            "unique_traders": 811
           },
           "m30": {
-            "buys": 166,
-            "sells": 220,
-            "buyers": 108,
-            "sellers": 144,
-            "unique_traders": 165
+            "buys": 1411,
+            "sells": 1602,
+            "buyers": 709,
+            "sellers": 726,
+            "unique_traders": 826
           },
           "h1": {
-            "buys": 596,
-            "sells": 730,
-            "buyers": 318,
-            "sellers": 341,
-            "unique_traders": 397
+            "buys": 1550,
+            "sells": 1820,
+            "buyers": 799,
+            "sellers": 829,
+            "unique_traders": 943
           },
           "h6": {
-            "buys": 1391,
-            "sells": 1595,
-            "buyers": 419,
-            "sellers": 418,
-            "unique_traders": 542
+            "buys": 2693,
+            "sells": 3121,
+            "buyers": 1062,
+            "sellers": 1062,
+            "unique_traders": 1258
           },
           "h24": {
-            "buys": 3524,
-            "sells": 4170,
-            "buyers": 571,
-            "sellers": 756,
-            "unique_traders": 937
+            "buys": 4945,
+            "sells": 5817,
+            "buyers": 1222,
+            "sellers": 1395,
+            "unique_traders": 1658
           }
         },
         "volume_usd": {
-          "m5": "3712.2791412054",
-          "m15": "12027.0764319476",
-          "m30": "32287.4680185006",
-          "h1": "159285.927363716",
-          "h6": "506517.416545348",
-          "h24": "1405822.53811293"
+          "m5": "199258.04744884",
+          "m15": "207617.66901378",
+          "m30": "213089.825234566",
+          "h1": "246644.266838593",
+          "h6": "667465.576583648",
+          "h24": "1625450.83878963"
         },
-        "reserve_in_usd": "2053941.7083",
+        "reserve_in_usd": "2074943.8042",
         "locked_liquidity_percentage": null
       },
       "relationships": {

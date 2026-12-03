@@ -1,32 +1,32 @@
 {
   "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
-  "capturedAt": "2026-12-03T21:58:09.044Z",
+  "capturedAt": "2026-12-03T22:36:11.004Z",
   "status": 200,
   "body": {
     "data": {
       "id": "solana_CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
       "type": "pool",
       "attributes": {
-        "base_token_price_usd": "348.9859501419615613525091153034284884132832",
-        "base_token_price_native_currency": "5.0173280662628",
-        "quote_token_price_usd": "1.00520461577265136111042968952125782457790696",
-        "quote_token_price_native_currency": "0.0143970225214531",
-        "base_token_price_quote_token": "348.497618781",
-        "quote_token_price_base_token": "0.002869460065",
+        "base_token_price_usd": "348.787932272531975202715238184",
+        "base_token_price_native_currency": "4.94938185905064",
+        "quote_token_price_usd": "1.004636431670498406287002008603",
+        "quote_token_price_native_currency": "0.0142078824621185",
+        "base_token_price_quote_token": "348.354645546",
+        "quote_token_price_base_token": "0.002870637762",
         "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
         "name": "AAPLx / USDC",
         "pool_name": "AAPLx / USDC",
         "pool_fee_percentage": null,
         "pool_created_at": "2025-06-27T14:22:00Z",
-        "fdv_usd": "53660149.6177582",
-        "market_cap_usd": "12647794.9002355",
+        "fdv_usd": "53629702.3504684",
+        "market_cap_usd": "12640618.4239361",
         "price_change_percentage": {
           "m5": "0",
           "m15": "0",
-          "m30": "0",
-          "h1": "0.17",
-          "h6": "0.975",
-          "h24": "-0.878"
+          "m30": "0.383",
+          "h1": "-0.057",
+          "h6": "0.64",
+          "h24": "-1.202"
         },
         "transactions": {
           "m5": {
@@ -45,42 +45,42 @@
           },
           "m30": {
             "buys": 0,
-            "sells": 1,
+            "sells": 3,
             "buyers": 0,
-            "sellers": 1,
-            "unique_traders": 1
+            "sellers": 3,
+            "unique_traders": 3
           },
           "h1": {
-            "buys": 13,
-            "sells": 3,
-            "buyers": 6,
-            "sellers": 3,
-            "unique_traders": 9
+            "buys": 0,
+            "sells": 4,
+            "buyers": 0,
+            "sellers": 4,
+            "unique_traders": 4
           },
           "h6": {
-            "buys": 60,
-            "sells": 30,
-            "buyers": 9,
-            "sellers": 26,
-            "unique_traders": 35
+            "buys": 29,
+            "sells": 31,
+            "buyers": 7,
+            "sellers": 27,
+            "unique_traders": 34
           },
           "h24": {
-            "buys": 358,
-            "sells": 586,
+            "buys": 357,
+            "sells": 588,
             "buyers": 138,
-            "sellers": 298,
-            "unique_traders": 316
+            "sellers": 299,
+            "unique_traders": 317
           }
         },
         "volume_usd": {
           "m5": "0.0",
-          "m15": "0.4298948528",
-          "m30": "0.4298948528",
-          "h1": "5438.3410702609",
-          "h6": "13624.0596967303",
-          "h24": "124703.508801276"
+          "m15": "21.7366383332",
+          "m30": "21.7737428878",
+          "h1": "22.2036377406",
+          "h6": "9385.7853584409",
+          "h24": "124718.949033709"
         },
-        "reserve_in_usd": "309999.254",
+        "reserve_in_usd": "311186.4125",
         "locked_liquidity_percentage": null
       },
       "relationships": {

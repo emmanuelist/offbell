@@ -1,6 +1,6 @@
 {
   "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF/trades/range?from=1795960800&to=1795989599&per_page=10",
-  "capturedAt": "2026-12-03T21:58:10.945Z",
+  "capturedAt": "2026-12-03T22:36:13.126Z",
   "status": 200,
   "body": {
     "data": [
@@ -216,7 +216,7 @@
       }
     ],
     "meta": {
-      "next_cursor": "eyJidCI6IjIwMjYtMTEtMjlUMjE6NTQ6NDkuMDAwMDAwMDAwWiIsImJuIjo0NzU1MTcwMTMsInR4IjoiMzIyRHJ3SkxlaDhEd0pBUWltSEpSb3pOa3lyYjhyTkxGTGdaYTVGQmVUU3JrRUpVQlFSY0V6U3p6bnNlMldwSnJUamdKMjQ4Q0VDRWp2c2hqOENpbk11cyIsImxpIjozNSwid2YiOjE3OTU5NjA4MDAsImZwIjoiM2Y1MTQ1NGEwYzY2NGI1NGEwOWJhOWE0NThmZmUxZjhiOWU0ZmFmM2E3MjMwZWU0ZjAwNTZhNjk3ODFjNzJiNCIsImlhdCI6MTc5NjMzNTA5MX0"
+      "next_cursor": "eyJidCI6IjIwMjYtMTEtMjlUMjE6NTQ6NDkuMDAwMDAwMDAwWiIsImJuIjo0NzU1MTcwMTMsInR4IjoiMzIyRHJ3SkxlaDhEd0pBUWltSEpSb3pOa3lyYjhyTkxGTGdaYTVGQmVUU3JrRUpVQlFSY0V6U3p6bnNlMldwSnJUamdKMjQ4Q0VDRWp2c2hqOENpbk11cyIsImxpIjozNSwid2YiOjE3OTU5NjA4MDAsImZwIjoiM2Y1MTQ1NGEwYzY2NGI1NGEwOWJhOWE0NThmZmUxZjhiOWU0ZmFmM2E3MjMwZWU0ZjAwNTZhNjk3ODFjNzJiNCIsImlhdCI6MTc5NjMzNzM3M30"
     }
   }
 }

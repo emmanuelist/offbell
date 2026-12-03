@@ -31,7 +31,7 @@ export function parseDailyBars(body: ChartBody): DailyBar[] {
 /** Daily bars for a US ticker whose sessions open between two instants. */
 export async function getDailyBars(symbol: string, fromIso: string, toIso: string, doFetch: typeof fetch = fetch): Promise<DailyBar[]> {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&period1=${toUnix(fromIso)}&period2=${toUnix(toIso)}`;
-  const res = await doFetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh) offbell/0.1', accept: 'application/json' }, cache: 'no-store' });
+  const res = await doFetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh) offbell/0.1', accept: 'application/json' } });
   if (!res.ok) throw new YahooError(`Yahoo ${res.status} for ${symbol}`);
   return parseDailyBars((await res.json()) as ChartBody);
 }

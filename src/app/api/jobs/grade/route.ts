@@ -1,4 +1,5 @@
 // Monday grade (DATA_CONTRACTS "Jobs"): runs from Mon 15:00 UTC, retried by later schedule slots.
+import { revalidateTag } from 'next/cache';
 import { runGrade } from '@/lib/jobs';
 import { authorized, mondayParam, scheduledAt } from '@/lib/job-route';
 import { blobStore } from '@/lib/store';
@@ -17,6 +18,7 @@ export async function POST(request: Request) {
     grades: 'doc' in out ? (out.doc.grades ?? []).map((g) => ({ ticker: g.ticker, missBps: g.missBps, band: g.band })) : [],
     missing: 'missing' in out ? out.missing : [],
   };
+  if ('doc' in out) revalidateTag('weekends', 'max');
   console.log(JSON.stringify(summary));
   return Response.json(summary, { status: out.status === 'not-yet' ? 503 : 200 });
 }
