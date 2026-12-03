@@ -13,6 +13,7 @@ _Last verified: 2026-12-04 00:45 UTC at 2473445 (this handoff commit follows it)
 | Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | local run into the production store; record renders from it | E-006 |
 | Instrument states server-render correctly: graded, taken-not-graded (Sunday night), refused | `test/instrument.test.tsx` on real fixture readings | 9555646 |
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
+| Offbell's own mark (D-011): icon.svg, favicon.ico, apple-icon in production; logo in the nav and on the 404 page | curl of the three icon URLs + head links, 2026-12-04 | f418b87 |
 | Gate: lint (0 warnings), typecheck, 42 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 2473445 |
 | Sunday capture and Monday grade jobs deployed and scheduled behind CRON_SECRET (verified 2026-12-03, unchanged since) | E-004 | E-004 |
 | Devnet memo of a stored reading's fingerprint matches an independent recompute (2026-12-03) | E-005 | E-005 |
@@ -28,7 +29,7 @@ _Last verified: 2026-12-04 00:45 UTC at 2473445 (this handoff commit follows it)
 
 ## Broken or unverified
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
-- The link preview image is still the starter layout (next action)
+- The link preview image is still the starter layout, and its light text sits on the light casing grey since the theme colour changed, so it is unreadable from the code (next action)
 - Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument appears ~2.8–3.0 s after navigation on a cold, unthrottled load
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
