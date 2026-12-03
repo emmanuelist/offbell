@@ -4,7 +4,7 @@ _Last verified: 2026-12-03 14:25 UTC at the foundation commit_
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M0 · Rigged (checkpoint 2026-12-04 19:47 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
 **Next action:** deploy the hello-world to Vercel production (needs the user's go-ahead: it creates a public URL), then the design direction (M0 work items in docs/PLAN.md)
-**Blocked on:** Coingecko Analyst key (form submitted 2026-12-03, email not yet received; the free GeckoTerminal API covers M0–M1 meanwhile)
+**Blocked on:** nothing (Coingecko Analyst key verified 2026-12-03)
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |

@@ -20,7 +20,7 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 - [ ] Hello-world deployed to Vercel production — done when the production URL loads on a phone and `ui-audit.mjs` on it shows no FAIL lines
 - [x] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — `git ls-files .env.example` lists it (d2f6c8d)
 - [ ] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — done when a DECISIONS entry links the screenshots
-- [ ] Analyst API key received — done when one pro-api call returns 200 (status code only recorded in CONTEXT). Owner: the user. Chase on 2026-12-05 if not arrived.
+- [x] Analyst API key received — pro-api `/ping`, pool OHLCV and `/rwas/list` return 200 (docs/CONTEXT.md, 2026-12-03)
 - [ ] Nigeria eligibility asked in the builders Telegram — done when the answer is recorded in DECISIONS. Owner: the user.
 
 ### M1 · Walking skeleton
