@@ -1,0 +1,145 @@
+# Data contracts
+
+The seam between the sources and the screen. Every value Offbell shows is one of the fields below, and
+every field names where it comes from. Code in `src/lib` implements these shapes; a change here comes
+first, then the code. Endpoint facts were checked against the CoinGecko reference on 2026-12-03 and
+against captured responses in `test/fixtures/coingecko/`.
+
+## Sources
+
+| Source | Call (exact) | Fields read | Plan / limit |
+|---|---|---|---|
+| CoinGecko pool data | `GET /onchain/networks/solana/pools/{pool}` | `data.attributes.reserve_in_usd`, `base_token_price_usd`, `volume_usd.h24`, `name` | all plans |
+| CoinGecko pool OHLCV | `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour?aggregate=1&currency=usd&limit=8&before_timestamp={sun 21:59:59}` | `data.attributes.ohlcv_list[]` = `[t, o, h, l, c, v]`, newest first, `t` = candle **open** (unix s); hours with no swaps are skipped | max 6 months per call; Analyst reaches back to 2021 by paging `before_timestamp` |
+| CoinGecko pool trades in a range | `GET /onchain/networks/solana/pools/{pool}/trades/range?from={unix}&to={unix}&per_page=10` | `data[].attributes`: `block_timestamp`, `tx_hash`, `from_token_address`, `price_from_in_usd`, `price_to_in_usd`, `volume_in_usd`, `kind`; newest first; anomalous trades excluded by default | **Analyst and above**; window ≤ 30 days, both ends inclusive |
+| Reference prices (Yahoo chart, unofficial) | `GET https://query1.finance.yahoo.com/v8/finance/chart/{SYM}?interval=1d&range=1mo` | `timestamp[]` (session open, UTC), `indicators.quote[0].open[]`, `.close[]` | terms and limits unverified (STATE) |
+| Solana devnet | Memo program transaction | signature, slot, block time | free faucet funds only (AGENTS rule 9) |
+
+All CoinGecko calls go to `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key` header,
+server-side only. A 429 is retried with backoff (1 s, 2 s, 4 s, then fail); any other non-200 fails
+the call with its status.
+
+## Coverage
+
+| Ticker | xStock mint | Pool (Raydium CLMM, USDC) |
+|---|---|---|
+| TSLA | `XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB` | `8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF` |
+| NVDA | `Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh` | `49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6` |
+| SPY | `XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W` | `6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE` |
+| QQQ | `Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ` | `GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG` |
+| AAPL | `XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp` | `CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y` |
+
+Source of truth in code: `src/lib/coverage.ts`. Pools are the deepest USDC pool on 2026-12-03 (CONTEXT).
+
+## Time
+
+- A **weekend** is keyed by the Monday whose open it is graded against: `2026-12-07`.
+- **Friday close** is 16:00 New York time, or 13:00 on an early-close day (2026-11-27 is the only one inside the record).
+- **Monday open** is 09:30 New York time. A weekend whose Monday or Friday is a market holiday is
+  skipped in v1 (D-002).
+- **Reading time** is Sunday 22:00 UTC: the price is the close of the hourly candle that opens at
+  21:00 UTC. That is never after US equity futures reopen (22:00 UTC in US summer, 23:00 UTC in
+  winter). D-009 records this.
+- All instants are ISO 8601 strings in UTC (`2026-12-06T22:00:00Z`). Display converts, and always
+  names the zone.
+
+## The reading rule
+
+1. Take the hourly candles that open from Sunday 14:00 to 21:00 UTC (8 hours).
+2. The reading is the close of the **newest candle with at least $200 of volume**.
+3. Refuse when there is none: `reason: "stale"`.
+4. Refuse when the pool's depth at read time is under $100,000: `reason: "thin"` (live captures only;
+   depth was not recorded for past weekends).
+5. Refuse when the calls fail after retries: `reason: "unavailable"`, with the HTTP status.
+
+A refusal is shown on screen with its reason, never as a price (AGENTS rule 4).
+
+## The maths
+
+Inputs are raw USD numbers. Nothing is computed from a formatted string.
+
+| Field | Formula |
+|---|---|
+| `impliedBps` | `(sunday / friClose − 1) × 10 000` |
+| `actualBps` | `(monOpen / friClose − 1) × 10 000` |
+| `missBps` | `(sunday / monOpen − 1) × 10 000` (signed; negative = read low) |
+| `fridayMissBps` | `(friClose / monOpen − 1) × 10 000` |
+| `closer` | `abs(missBps) < abs(fridayMissBps)` |
+| `band` | `mark` if `abs(missBps) < 25`, `near` if `< 100`, else `wide` |
+
+Store unrounded numbers; round once, at display.
+
+## Shapes
+
+```ts
+type Iso = string;           // UTC instant
+type Ticker = 'TSLA' | 'NVDA' | 'SPY' | 'QQQ' | 'AAPL';
+
+interface PoolRef { pool: string; mint: string; dex: string; name: string }
+
+interface Reading {
+  ticker: Ticker;
+  poolRef: PoolRef;
+  friClose: { price: number; at: Iso; source: 'yahoo' };
+  status: 'taken' | 'refused';
+  // when status = 'taken'
+  price?: number;              // candle close, USD
+  candleAt?: Iso;              // candle open; the price is as of candleAt + 1 h
+  candleVolumeUsd?: number;
+  impliedBps?: number;
+  // when status = 'refused'
+  refusal?: { reason: 'stale' | 'thin' | 'unavailable'; detail: string };
+  // provenance at read time (live captures only; null on recomputed weekends)
+  lastTrade: { at: Iso; priceUsd: number; volumeUsd: number; txHash: string } | null;
+  depthUsd: number | null;     // reserve_in_usd when read
+  volume24hUsd: number | null;
+}
+
+interface Grade {
+  ticker: Ticker;
+  monOpen: { price: number; at: Iso; source: 'yahoo' };
+  actualBps: number;
+  missBps: number | null;      // null when the reading was refused
+  fridayMissBps: number;
+  closer: boolean | null;
+  band: 'mark' | 'near' | 'wide' | null;
+}
+
+interface WeekendDoc {         // one per weekend: Blob `weekends/{monday}.json`
+  version: 1;
+  monday: string;              // YYYY-MM-DD
+  capture: 'live' | 'recomputed';
+  readAt: Iso;                 // when the job ran (live), or when it was recomputed
+  readingAt: Iso;              // Sunday 22:00 UTC
+  readings: Reading[];
+  fingerprint: string | null;  // sha256 hex of canonical({version, monday, capture, readAt, readingAt, readings})
+  proof: { network: 'devnet'; signature: string; memo: string; slot: number; blockTime: Iso } | null;
+  grades: Grade[] | null;      // added Monday after the open
+  gradedAt: Iso | null;
+}
+```
+
+**Canonical JSON** for the fingerprint: keys sorted at every depth, no whitespace, numbers as
+JavaScript prints them. The memo text is `offbell:v1:{monday}:{fingerprint}`. Grades are added after
+the memo and are not part of the fingerprint, so a reading cannot be edited after Monday's open
+without its fingerprint no longer matching the devnet memo.
+
+**Record** (computed from all `WeekendDoc`s, not stored): per ticker, the graded count, `closer`
+count, median `abs(missBps)`, the refused weekends with reasons, the first and last graded Monday,
+and how many weekends were captured live versus recomputed. Every figure on screen shows its sample
+size and date range (AGENTS rule 5).
+
+## Jobs
+
+| Job | When (UTC) | Does | Idempotent by |
+|---|---|---|---|
+| Sunday capture | Sun 22:05, retry 22:20 and 22:40 | Friday closes, then for each ticker: candles, last trade, pool depth → `WeekendDoc` → Blob → devnet memo → Blob again with `proof` | skips when `weekends/{monday}.json` already has `fingerprint` |
+| Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → Blob | skips when `grades` is set |
+| Backfill (manual) | once | recomputes past weekends from candles and Yahoo, `capture: 'recomputed'`, no memo | overwrites only `recomputed` docs |
+
+Jobs authenticate with `CRON_SECRET`; anything else gets 401.
+
+## Attribution
+
+Every surface showing a price, depth, candle or trade carries "Data by CoinGecko API". Readings,
+misses, bands, refusals and the record are Offbell's computations and are labelled as ours.

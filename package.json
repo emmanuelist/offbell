@@ -9,12 +9,18 @@
     "lint": "eslint --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "gate": "npm run lint && npm run typecheck && npm test && npm run build"
+    "gate": "npm run lint && npm run typecheck && npm test && npm run build",
+    "test:live": "LIVE=1 vitest run test/live"
   },
   "dependencies": {
+    "@solana-program/memo": "0.16.0",
+    "@solana/kit": "8.6.0",
+    "@vercel/blob": "2.9.0",
+    "@vercel/schedules": "0.0.3",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -48,3 +48,4 @@ next-env.d.ts
 # spike outputs and candle caches
 /cache_*.json
 /out-*.json
+/.playwright-mcp/

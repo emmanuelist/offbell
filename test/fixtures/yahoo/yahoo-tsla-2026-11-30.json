@@ -1,0 +1,114 @@
+{
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?interval=1d&period1=1795651200&period2=1796083200",
+  "capturedAt": "2026-12-03T21:58:14.557Z",
+  "status": 200,
+  "body": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "TSLA",
+            "exchangeName": "NMS",
+            "fullExchangeName": "NasdaqGS",
+            "instrumentType": "EQUITY",
+            "firstTradeDate": 1277818200,
+            "regularMarketTime": 1796331600,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 424.76,
+            "regularMarketChangePercent": 0.04,
+            "fulldayPrice": 424.51,
+            "fulldayChange": -0.08,
+            "fulldayChangePercent": -0.019,
+            "fiftyTwoWeekHigh": 498.83,
+            "fiftyTwoWeekLow": 297.38,
+            "regularMarketDayHigh": 430.495,
+            "regularMarketDayLow": 418.08,
+            "regularMarketVolume": 23434829,
+            "longName": "Tesla, Inc.",
+            "shortName": "Tesla, Inc.",
+            "chartPreviousClose": 380.14,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "end": 1796308200,
+                "start": 1796288400,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "end": 1796331600,
+                "start": 1796308200,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "end": 1796346000,
+                "start": 1796331600,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1795789800,
+            1796049000
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "open": [
+                  391.3399963378906,
+                  415.0199890136719
+                ],
+                "high": [
+                  401.17999267578125,
+                  417
+                ],
+                "volume": [
+                  26634600,
+                  46547300
+                ],
+                "close": [
+                  400,
+                  413.7300109863281
+                ],
+                "low": [
+                  384.6600036621094,
+                  404.1099853515625
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  400,
+                  413.7300109863281
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  }
+}

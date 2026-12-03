@@ -1,0 +1,28 @@
+{
+  "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF/ohlcv/hour?aggregate=1&limit=12&currency=usd&before_timestamp=1769983199",
+  "capturedAt": "2026-12-03T21:58:12.274Z",
+  "status": 200,
+  "body": {
+    "data": {
+      "id": "7e305c69-3cf1-40f9-a4bc-089df8aeb286",
+      "type": "ohlcv_request_response",
+      "attributes": {
+        "ohlcv_list": []
+      }
+    },
+    "meta": {
+      "base": {
+        "name": "Tesla xStock",
+        "symbol": "TSLAx",
+        "coingecko_coin_id": "tesla-xstock",
+        "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+      },
+      "quote": {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "coingecko_coin_id": "usd-coin",
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+    }
+  }
+}

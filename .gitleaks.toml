@@ -1,0 +1,11 @@
+# Default rules, plus one narrow exception: public Solana token mint addresses in captured
+# CoinGecko trade responses look like generic API keys to the default ruleset.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Solana mint addresses in captured CoinGecko trade fixtures"
+condition = "AND"
+paths = ['''^test/fixtures/coingecko/[^/]+\.json$''']
+regexTarget = "line"
+regexes = ['''"(from|to)_token_address": "[1-9A-HJ-NP-Za-km-z]{32,44}"''']

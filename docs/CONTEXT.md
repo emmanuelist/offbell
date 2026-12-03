@@ -7,7 +7,8 @@ touching an integration.
 | Name | Kind | ID | Endpoint (env var) | Console / explorer | Verified |
 |---|---|---|---|---|---|
 | Solana mainnet | chain (read-only, D-001: no real funds) | network id `solana` in Coingecko onchain paths | public RPC (TBD, `SOLANA_RPC_URL`) | https://solscan.io | network id from the Long Tail kit KIT.md, 2026-12-03 |
-| Solana devnet | chain (anything that signs) | — | TBD | — | unverified |
+| Solana devnet | chain (anything that signs) | memo signer `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs` | `https://api.devnet.solana.com` (`SOLANA_DEVNET_RPC_URL` optional), seed in `DEVNET_SIGNER_SEED` | https://explorer.solana.com/?cluster=devnet | address generated 2026-12-03; balance 0 until funded from https://faucet.solana.com |
+| Vercel Blob | private store `offbell-weekends` (store_ZOTKq4GW74pkkmgo, iad1), connected to all environments | `weekends/{monday}.json`; rehearsals under `rehearsal/` | `BLOB_READ_WRITE_TOKEN` (set by the connection) | Vercel dashboard → Storage | write and read-back of a real reading, 2026-12-03 |
 | Vercel | hosting | project `offbell` (prj_Ch23IdZoqg4NxWc4mBQW3tkD4I3Y), Hobby plan, git-connected to emmanuelist/offbell | `COINGECKO_API_KEY` (sensitive, production + preview) | https://vercel.com/emmanuel-pauls-projects/offbell | deployed 2026-12-03 (E-003) |
 
 ## SDKs and APIs
@@ -16,6 +17,10 @@ touching an integration.
 | Coingecko pro API | — (HTTP) | Base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`. Key arrives by email (Analyst plan, free until 2026-12-31) | key verified 2026-12-03: `/ping` 200, pool `ohlcv/hour` 200, `/rwas/list` 200 (status codes only; the key lives in `.env`, gitignored) |
 | GeckoTerminal public API (Coingecko onchain, no key) | — (HTTP) | `GET https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/hour?aggregate=1&limit=1000&currency=usd&before_timestamp={unix}` → `data.attributes.ohlcv_list[]` of `[t, o, h, l, c, v]`, newest first; `GET …/search/pools?query={sym}&network=solana`; `GET …/networks/solana/tokens/{mint}/info` | called 2026-12-03 (E-001) |
 | Coingecko endpoints that need the key | — | `/rwas/list`, `/rwas/{id}`, `/rwas/{id}/tickers`, `/rwas/{id}/market_chart` (plan: "Varies"); `/onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}` (All plans; Analyst adds history back to 2021) | `/rwas/list` and pool `ohlcv/hour` + `ohlcv/day` returned 200 on 2026-12-03; `/rwas/{id}` reference-price fields not yet read |
+| Coingecko onchain calls the jobs make | — | `GET /onchain/networks/solana/pools/{pool}` (`reserve_in_usd`, `volume_usd.h24`); `GET …/pools/{pool}/ohlcv/hour?aggregate=1&currency=usd&limit=8&before_timestamp={unix}` (returns candles up to and including the one containing the timestamp); `GET …/pools/{pool}/trades/range?from={unix}&to={unix}&per_page=10` (newest first, anomalous trades excluded by default, **Analyst and above**, window ≤ 30 days, both ends inclusive) | reference read 2026-12-03 (docs.coingecko.com/reference/pool-address, pool-ohlcv-contract-address, pool-trades-contract-address-range); captured responses in test/fixtures/coingecko |
+| `@vercel/blob` | 2.9.0 | `put(path, body, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType })`; `get(path, { access: 'private', useCache: false })` → `{ statusCode: 200, stream }` or null; `list({ prefix, cursor })` | installed types, 2026-12-03 |
+| `@solana/kit` + `@solana-program/memo` | 8.6.0 + 0.16.0 | `createKeyPairSignerFromPrivateKeyBytes`, `createSolanaRpc(devnet(url))`, `pipe(createTransactionMessage({version:0}), setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash, appendTransactionMessageInstruction(getAddMemoInstruction({ memo })))`, `signTransactionMessageWithSigners`, `getBase64EncodedWireTransaction`, `rpc.sendTransaction`, `getSignatureStatuses`, `getBlockTime` | installed types + typecheck, 2026-12-03; first real memo not yet sent |
+| `@vercel/schedules` | 0.0.3 | installed for types only; jobs use path targets (D-010) | installed types, 2026-12-03 |
 | Yahoo chart API (reference prices, unofficial) | — | `GET https://query1.finance.yahoo.com/v8/finance/chart/{SYM}?interval=1d&range=1y` with a browser User-Agent → `chart.result[0].timestamp[]` (session open time, UTC) and `indicators.quote[0].open/close[]` | called 2026-12-03 (E-001). Stooq refused bots (JS challenge) |
 
 ## Tokens and pools (Solana mainnet)
@@ -33,15 +38,25 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 - Yahoo daily bars are stamped at the session open (13:30 or 14:30 UTC depending on US daylight saving), while GeckoTerminal hourly candles start on the hour. Align with `floor(open / 3600) * 3600 − 3600` for the last full hour before the open; matching exact timestamps returns zero rows (E-001, first run).
 - xStocks trade through US holidays and weekends with real volume: TSLAx did $637k in the 4-hour Sunday bucket starting 2026-11-29 16:00 UTC. Thin names (AAPLx) go hours with little volume, so every reading needs its last-trade age.
 - The pre-open hour overlaps US pre-market trading, so it looks far more accurate than the Sunday reading (E-001 variant A vs B). Don't quote variant A numbers as the product's accuracy.
-- One pro-api `ohlcv/day?limit=1000` call on the TSLAx pool returned 183 candles, oldest 2026-06-04, though the pool was created 2026-02-11. Unverified whether paging with `before_timestamp` reaches further back on Analyst; check before promising history to the June 2025 xStocks launch. (2026-12-03)
+- Pool OHLCV returns at most a 6-month range per call (reference, 2026-12-03): that's why one `ohlcv/day?limit=1000` call returned 183 candles. Page back with `before_timestamp` = oldest timestamp − 1; Analyst reaches back to Sept 2021, limited by when the pool was first tracked.
+- Trades in a range come newest first and one busy Sunday hour has more than 300 tiny trades (TSLAx 21:18–21:59 filled a 300-trade page), so ask for `per_page=10` to get the last trade.
+- The candle close and the last trade's price agree to the cent (TSLAx 29 Nov: $403.767 vs $403.767), so the reading cites a real Solana transaction hash.
 - Coingecko wallet balances return only the top 50 holdings by value (kit KIT.md); not needed for Offbell, noted for any wallet feature.
 
 - Vercel CLI uploads the local folder and ignores .gitignore: `.vercelignore` keeps `.env*`, `internal/` and tool folders out (2026-12-03).
 - Vercel Hobby keeps runtime logs only about 30 minutes: `vercel logs --since 1h` fails with 400; omit `--since` (2026-12-03).
 - `vercel link` writes a `VERCEL_OIDC_TOKEN` into `.env.local` (gitignored by `.env*`).
+- `vercel env pull` (and `vercel blob create-store`) **overwrite `.env.local`** and never pull back Secret-type values. Keep `DEVNET_SIGNER_SEED` and `CRON_SECRET` in `.env`, not `.env.local` (2026-12-03).
+- The devnet RPC faucet is closed: `requestAirdrop` answers 410 "Request test SOL at https://faucet.solana.com" (2026-12-03). Funding the signer needs a person at that page.
+- Vercel Schedules on Hobby: jitter is always 15 minutes, at most one run per 15 minutes per schedule, 5,000 runs per billing period. Path targets get `Authorization: Bearer $CRON_SECRET` and `ce-vssscheduledat`; they're never retried (docs, 2026-12-03).
+- `server-only` throws when imported outside a React Server build, so `vitest.config.mts` aliases it to its empty module.
 
 ## Environment
 | Var | Purpose | Where to get it |
 |---|---|---|
 | `COINGECKO_API_KEY` | Coingecko pro API (Analyst plan) | Emailed after the access form, https://tally.so/r/4arjxO |
 | `SOLANA_RPC_URL` | Solana mainnet reads | public RPC or a free provider tier |
+| `BLOB_READ_WRITE_TOKEN` | private Blob store | set by connecting the store (`vercel blob create-store … --yes`) |
+| `DEVNET_SIGNER_SEED` | 32-byte hex seed of the devnet memo signer (Secret in Vercel production) | generated locally; never committed |
+| `CRON_SECRET` | schedules' bearer token (Secret in Vercel production) | random, ≥16 chars |
+| `SOLANA_DEVNET_RPC_URL` | optional devnet RPC override | defaults to `https://api.devnet.solana.com` |

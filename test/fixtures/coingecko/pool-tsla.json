@@ -1,0 +1,108 @@
+{
+  "source": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+  "capturedAt": "2026-12-03T21:58:08.442Z",
+  "status": 200,
+  "body": {
+    "data": {
+      "id": "solana_8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "424.18823212446333006152623435967066966947665",
+        "base_token_price_native_currency": "6.11736570288353",
+        "quote_token_price_usd": "1.0002688564082574170647750556235189625057629",
+        "quote_token_price_native_currency": "0.0144320477730779",
+        "base_token_price_quote_token": "423.8737148788",
+        "quote_token_price_base_token": "0.002359193233",
+        "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "name": "TSLAx / USDC",
+        "pool_name": "TSLAx / USDC",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-02-11T11:43:11Z",
+        "fdv_usd": "97407502.8447922",
+        "market_cap_usd": "70484882.7899724",
+        "price_change_percentage": {
+          "m5": "-0.117",
+          "m15": "0.191",
+          "m30": "0.361",
+          "h1": "0.126",
+          "h6": "-0.098",
+          "h24": "-0.157"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 13,
+            "sells": 26,
+            "buyers": 12,
+            "sellers": 13,
+            "unique_traders": 17
+          },
+          "m15": {
+            "buys": 39,
+            "sells": 96,
+            "buyers": 34,
+            "sellers": 63,
+            "unique_traders": 68
+          },
+          "m30": {
+            "buys": 166,
+            "sells": 220,
+            "buyers": 108,
+            "sellers": 144,
+            "unique_traders": 165
+          },
+          "h1": {
+            "buys": 596,
+            "sells": 730,
+            "buyers": 318,
+            "sellers": 341,
+            "unique_traders": 397
+          },
+          "h6": {
+            "buys": 1391,
+            "sells": 1595,
+            "buyers": 419,
+            "sellers": 418,
+            "unique_traders": 542
+          },
+          "h24": {
+            "buys": 3524,
+            "sells": 4170,
+            "buyers": 571,
+            "sellers": 756,
+            "unique_traders": 937
+          }
+        },
+        "volume_usd": {
+          "m5": "3712.2791412054",
+          "m15": "12027.0764319476",
+          "m30": "32287.4680185006",
+          "h1": "159285.927363716",
+          "h6": "506517.416545348",
+          "h24": "1405822.53811293"
+        },
+        "reserve_in_usd": "2053941.7083",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium-clmm",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  }
+}
