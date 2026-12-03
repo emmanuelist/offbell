@@ -50,6 +50,12 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 - The devnet RPC faucet is closed: `requestAirdrop` answers 410 "Request test SOL at https://faucet.solana.com" (2026-12-03). Funding the signer needs a person at that page.
 - Vercel Schedules on Hobby: jitter is always 15 minutes, at most one run per 15 minutes per schedule, 5,000 runs per billing period. Path targets get `Authorization: Bearer $CRON_SECRET` and `ce-vssscheduledat`; they're never retried (docs, 2026-12-03).
 - `server-only` throws when imported outside a React Server build, so `vitest.config.mts` aliases it to its empty module.
+- Vercel Blob: 66 parallel `get` calls hit ConnectTimeout; `readMany` in `src/lib/store.ts` reads at most six at a time (2026-12-03).
+- `vercel ls` prints its table on **stderr**, and under Claude Code its first line is a hint, not the header: match the first row containing `vercel.app` (`vercel ls offbell 2>&1 | grep -m1 vercel.app`), never a fixed line number (2026-12-04).
+- next/font's automatic fallback (`adjustFontFallback`) is tuned for regular text only. With Instrument Sans' bold and condensed styles it reflowed the page on swap (CLS 0.31 on tablet), so the app sets `adjustFontFallback: false` and its own `InstrumentFallback` faces in `globals.css`, measured per weight and width (2026-12-04).
+- `ch` is the width of the current font's 0: Instrument Sans' is 0.666 em, the Arial fallback's 0.562 em. A `max-width` in `ch` changes when the font swaps, so widths are in `em` (2026-12-04).
+- `renderToString` puts `<!-- -->` between interpolated text nodes; strip them before asserting on visible text (test/instrument.test.tsx).
+- Yahoo's daily bars can show real, extreme gaps: NVDA closed at $125.53 on Fri 20 Nov 2026 and opened at $167.04 on Mon 23 Nov; NVDAx onchain agrees (≈$125.60 at Friday's close, $168 in the hour of Monday's open). Cross-check an outlier against the pool before calling it a data error (E-006).
 
 ## Environment
 | Var | Purpose | Where to get it |

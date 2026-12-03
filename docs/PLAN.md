@@ -25,19 +25,23 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 
 ### M1 · Walking skeleton
 - [x] `DATA_CONTRACTS.md`: the reading, the grade and the record as typed shapes, with source endpoint per field — done before any route returns data (2026-12-03, D-009)
-- [ ] Coingecko data layer (server-only, cached, 429-aware) for pool OHLCV, pool info and trades — done when unit tests pass on captured real responses, including 429 and empty-candle paths
-  - 2026-12-03: `src/lib/{coingecko,reading,jobs,yahoo,store,proof}.ts`, 26 unit tests on captured responses (stale, empty, thin, 429, failed sources, failed memo) plus a live run of all five readings for 30 Nov. Left: render-time caching, which lands with the homepage item
+- [x] Coingecko data layer (server-only, cached, 429-aware) for pool OHLCV, pool info and trades — done when unit tests pass on captured real responses, including 429 and empty-candle paths
+  - 2026-12-03: `src/lib/{coingecko,reading,jobs,yahoo,store,proof}.ts`, 26 unit tests on captured responses (stale, empty, thin, 429, failed sources, failed memo) plus a live run of all five readings for 30 Nov.
+  - 2026-12-04: render-time caching (`src/lib/page-data.ts`, `'use cache'` + `weekends` tag revalidated by the jobs); 42 tests (9555646)
 - [ ] Sunday capture job deployed (reading + provenance stored, durable) — done when the job runs in production before Sun 6 Dec 22:00 UTC and the 6 Dec reading is on the live page with its read time. **Critical: only two Sundays left (6 and 13 Dec)**
-  - 2026-12-03: job, schedules (D-010) and private Blob store built; devnet signer created but **unfunded** (faucet needs the user); first real memo pending
+  - 2026-12-03: job, schedules (D-010) and private Blob store built; devnet signer created
+  - 2026-12-03: signer funded (5 devnet SOL via faucet.solana.com); first real memo verified end to end (E-005). Left: the scheduled run on Sun 6 Dec 22:05 UTC
 - [ ] Monday grading — done when Mon 7 Dec's open grades the 6 Dec reading on the live page
-- [ ] Homepage on real data per D-006, server-rendered last state, ≥4 tickers — done when the deployed page shows it at 375 and 1440
-- [ ] Record from real history (≥20 weekends per ticker), refusals shown with reason — done when the record renders on the deployed page
+- [x] Homepage on real data per D-006, server-rendered last state, ≥4 tickers — done when the deployed page shows it at 375 and 1440 (E-006, 2026-12-04)
+- [x] Record from real history (≥20 weekends per ticker), refusals shown with reason — done when the record renders on the deployed page (E-006: 26–58 graded weekends per ticker via the backfill job, 2026-12-04)
 
 ### Post-hackathon roadmap (D-007, not in the window)
 Alerts · all xStocks and other issuers · holidays and overnight sessions · pool confidence score · embeddable widget and paid API
 
 ### M2–M5
 - [ ] (placeholders)
+- [ ] M3: labels inside the trace and record SVGs render at 12 px or more at every width — the audit WARNs on phones ("READING", "OPEN" at 9.6 px), because a fixed viewBox scales its text with the container. Done when `ui-audit.mjs` shows no text-size WARN
+- [ ] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss
 
 ## Cut list
 - Holidays and overnight sessions: v1 covers Fri close → Mon open only — D-002
