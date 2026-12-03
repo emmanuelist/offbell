@@ -8,7 +8,7 @@ touching an integration.
 |---|---|---|---|---|---|
 | Solana mainnet | chain (read-only, D-001: no real funds) | network id `solana` in Coingecko onchain paths | public RPC (TBD, `SOLANA_RPC_URL`) | https://solscan.io | network id from the Long Tail kit KIT.md, 2026-12-03 |
 | Solana devnet | chain (anything that signs) | — | TBD | — | unverified |
-| Vercel | hosting | project not created yet | — | — | unverified |
+| Vercel | hosting | project `offbell` (prj_Ch23IdZoqg4NxWc4mBQW3tkD4I3Y), Hobby plan, git-connected to emmanuelist/offbell | `COINGECKO_API_KEY` (sensitive, production + preview) | https://vercel.com/emmanuel-pauls-projects/offbell | deployed 2026-12-03 (E-003) |
 
 ## SDKs and APIs
 | Package / API | Pinned version | Calls we use (exact) | Verified in |
@@ -35,6 +35,10 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 - The pre-open hour overlaps US pre-market trading, so it looks far more accurate than the Sunday reading (E-001 variant A vs B). Don't quote variant A numbers as the product's accuracy.
 - One pro-api `ohlcv/day?limit=1000` call on the TSLAx pool returned 183 candles, oldest 2026-06-04, though the pool was created 2026-02-11. Unverified whether paging with `before_timestamp` reaches further back on Analyst; check before promising history to the June 2025 xStocks launch. (2026-12-03)
 - Coingecko wallet balances return only the top 50 holdings by value (kit KIT.md); not needed for Offbell, noted for any wallet feature.
+
+- Vercel CLI uploads the local folder and ignores .gitignore: `.vercelignore` keeps `.env*`, `internal/` and tool folders out (2026-12-03).
+- Vercel Hobby keeps runtime logs only about 30 minutes: `vercel logs --since 1h` fails with 400; omit `--since` (2026-12-03).
+- `vercel link` writes a `VERCEL_OIDC_TOKEN` into `.env.local` (gitignored by `.env*`).
 
 ## Environment
 | Var | Purpose | Where to get it |

@@ -17,7 +17,7 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 - [x] D-001 build choice recorded — done when docs/DECISIONS.md has it (2026-12-03)
 - [x] Riskiest dependency spiked — done when E-001 holds the weekend-gap results and the command to re-run them (2026-12-03)
 - [x] GitHub repo created (private until submission, user's call 2026-12-03) and CI green on the first push — E-002
-- [ ] Hello-world deployed to Vercel production — done when the production URL loads on a phone and `ui-audit.mjs` on it shows no FAIL lines
+- [x] Hello-world deployed to Vercel production — https://offbell.vercel.app, audit no FAIL lines (E-003). Still to do: open it once on a real phone on cellular
 - [x] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — `git ls-files .env.example` lists it (d2f6c8d)
 - [ ] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — done when a DECISIONS entry links the screenshots
 - [x] Analyst API key received — pro-api `/ping`, pool OHLCV and `/rwas/list` return 200 (docs/CONTEXT.md, 2026-12-03)

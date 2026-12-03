@@ -3,7 +3,7 @@ _Last verified: 2026-12-03 14:25 UTC at the foundation commit_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M0 · Rigged (checkpoint 2026-12-04 19:47 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** deploy the hello-world to Vercel production (needs the user's go-ahead: it creates a public URL), then the design direction (M0 work items in docs/PLAN.md)
+**Next action:** design direction: capture references into internal/design/bar/, three concepts from the product's world, choose by screenshot (M0, due 2026-12-04 19:47 UTC)
 **Blocked on:** nothing (Coingecko Analyst key verified 2026-12-03)
 
 ## Works (verified this session)
@@ -11,12 +11,14 @@ _Last verified: 2026-12-03 14:25 UTC at the foundation commit_
 |---|---|---|
 | Starter app builds, serves, and passes the first-screen audit with no FAIL lines (one WARN: default typeface) | start.sh self-test, 2026-12-03 | internal/design/audit/rig/ (gitignored) |
 | Weekend spike reproduces from `scripts/spike/` | re-ran both variants from cached candles | E-001 |
+| Production deploy: 200, thesis in HTML, preview image, audit no FAIL | curl + ui-audit.mjs + vercel logs, 2026-12-03 | E-003 |
 | Gate: lint, typecheck, test, build | `npm run gate` locally and in CI, 2026-12-03 | E-002 |
 
 ## Deployed
 | What | Network or environment | Address / URL | Last checked |
 |---|---|---|---|
 | Source (private) | GitHub | https://github.com/emmanuelist/offbell | 2026-12-03 |
+| Hello-world | Vercel production (project `offbell`, git-connected: pushes to main deploy) | https://offbell.vercel.app | 2026-12-03 (E-003) |
 
 ## Broken or unverified
 - The page still shows the starter's placeholder signature component (`readLastState()` returns null, "not wired to a source yet")
