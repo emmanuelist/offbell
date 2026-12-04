@@ -1,5 +1,5 @@
 # State
-_Last verified: 2026-12-04 01:38 UTC at 66e3011 (this commit follows it)_
+_Last verified: 2026-12-04 13:30 UTC at 10741a9 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
@@ -10,12 +10,13 @@ _Last verified: 2026-12-04 01:38 UTC at 66e3011 (this commit follows it)_
 | Capability | Verified by | Evidence |
 |---|---|---|
 | Homepage on real data in production: D-006 instrument for the weekend of 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
-| Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | local run into the production store; record renders from it | E-006 |
+| Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | rebuilt into Redis 2026-12-04 (3 calls, 65 written, 8 holidays) | E-008 |
 | Instrument states server-render correctly: graded, taken-not-graded (Sunday night), refused | `test/instrument.test.tsx` on real fixture readings | 9555646 |
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
 | Link preview drawn from the latest weekend (instrument in miniature, attribution), prerendered and revalidated with the `weekends` tag; graded, taken, refused and empty states render | production og:image fetched and inspected; test/share-card.test.tsx, 2026-12-04 | 5acc5a2 |
 | Offbell's own mark (D-011): icon.svg, favicon.ico, apple-icon in production; logo in the nav and on the 404 page | curl of the three icon URLs + head links, 2026-12-04 | f418b87 |
-| Gate: lint (0 warnings), typecheck, 66 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 66e3011 |
+| Gate: lint (0 warnings), typecheck, 72 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 66e3011 |
+| Weekend store on Upstash Redis (D-014): every weekend read in two commands; 65 weekends rebuilt, record identical to E-006; production reads from it; rehearsal write/read-back on the real database | E-008, 2026-12-04 | 10741a9 |
 | Weekend pages `/weekend/{monday}`: all 65 stored weekends 200 in production, each with its own share card; summary, pager, instrument, table, how-it-was-recorded block; homepage links in | 65-of-65 production check, ui-audit 53 PASS 0 FAIL, `test/weekend-page.test.ts`, 2026-12-04 | E-007 |
 | Tradable size at capture (D-012/D-013): $1k/$10k/$100k Jupiter quotes as bps against the pool price, inside the fingerprinted reading; plate row with "Quotes powered by Jupiter (Metis)"; only costBps stored | `test/size.test.ts`, `test/instrument.test.tsx` on captured quotes; live quotes for all five via `npm run test:live`, 2026-12-04; deployed (6678902 Ready, capture answers 401 unauthenticated) | fa5c71a |
 | Sunday capture and Monday grade jobs deployed and scheduled behind CRON_SECRET (verified 2026-12-03, unchanged since) | E-004 | E-004 |
@@ -27,7 +28,7 @@ _Last verified: 2026-12-04 01:38 UTC at 66e3011 (this commit follows it)_
 | Source (private) | GitHub | https://github.com/emmanuelist/offbell | 2026-12-04 |
 | App + job routes | Vercel production (pushes to main deploy) | https://offbell.vercel.app · `/api/jobs/{capture,grade,backfill}` (POST, bearer) · deployment dpl_AKBFAityeCoDPNmy1gzXWM2pB9En | 2026-12-04 |
 | Schedules | Vercel production | `sunday-capture`, `monday-grade` (D-010) | 2026-12-03 |
-| Weekend store | Vercel Blob, private | `offbell-weekends`, 65 documents under `weekends/` | 2026-12-04 |
+| Weekend store | Upstash Redis via Vercel Marketplace, free (D-014) | resource `offbell` (iad1), 65 weekends under `weekends:`; the old Blob store `offbell-weekends` is paused and unused | 2026-12-04 |
 | Memo signer | Solana devnet | `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs` (5 devnet SOL, faucet) | 2026-12-03 |
 
 ## Broken or unverified
