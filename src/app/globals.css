@@ -272,7 +272,7 @@
   .pchecks b { display: block; font-weight: 600; }
   .pdetail { display: block; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); }
   .hrow { display: grid; margin-top: 0.375rem; }
-  .pverdict { margin: 0; width: 100%; padding: 0.625rem 0.75rem; border-radius: 0.375rem; border-left: 3px solid; font-weight: 600; }
+  .pverdict { margin: 0; width: 100%; padding: 0.625rem 0.75rem; border-radius: 0.375rem; border: 1px solid; font-weight: 600; }
   .pverdict.pass { border-color: var(--color-pass-ink); background: oklch(0.78 0.15 150 / 0.16); }
   .pverdict.fail { border-color: var(--color-miss-ink); background: oklch(0.65 0.21 30 / 0.1); }
   .ptamper { margin: 0; font-size: var(--text-small); font-weight: 600; color: var(--color-miss-ink); }
