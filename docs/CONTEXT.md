@@ -74,8 +74,9 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 | Var | Purpose | Where to get it |
 |---|---|---|
 | `COINGECKO_API_KEY` | Coingecko pro API (Analyst plan) | Emailed after the access form, https://tally.so/r/4arjxO |
-| `SOLANA_RPC_URL` | Solana mainnet reads | public RPC or a free provider tier |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL`, `KV_REST_API_TOKEN`) | weekend store (D-014) | set by connecting the Upstash database to the project; `vercel env pull` brings them to `.env.local` |
 | `DEVNET_SIGNER_SEED` | 32-byte hex seed of the devnet memo signer (Secret in Vercel production) | generated locally; never committed |
 | `CRON_SECRET` | schedules' bearer token (Secret in Vercel production) | random, ≥16 chars |
 | `SOLANA_DEVNET_RPC_URL` | optional devnet RPC override | defaults to `https://api.devnet.solana.com` |
+
+Mainnet is read through CoinGecko and Jupiter only; no mainnet RPC variable is used (removed from `.env.example` 2026-12-04, with the unused Blob token).
