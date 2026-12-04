@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-04 18:10 UTC at e295128 (this commit follows it)_
+_Last verified: 2026-12-04 18:25 UTC at 0daab77 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** every buildable M1/M2 item and the M3 chart-label item are done; the rest waits on Sun 6 Dec 22:05 UTC (capture, size, memo, proof check) and Mon 7 Dec 15:00 UTC (grade). Before then, with the user's go-ahead: the rest of the M3 UI pass (impeccable critique/polish, motion). After 7 Dec: re-check the README (C-10 expires)
+**Next action:** the M3 UI pass (impeccable critique/polish, motion). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -20,12 +20,12 @@ _Last verified: 2026-12-04 18:10 UTC at e295128 (this commit follows it)_
 | Public feed `/weekends.json`: all 65 weekends as stored, credits, fingerprint recipe, CORS open; checked field by field against DATA_CONTRACTS | production feed passes `test/live/feed.live.test.ts`; `test/feed.test.ts`, 2026-12-04 | E-012 |
 | Chart labels ≥ 12 px at every width: trace and record drawn at six widths, one shown per container range; 12.0–18.3 px from 320 to 1920 in production, no text-size WARN in the audit (home, weekend, TSLA all 0 FAIL) | production measurement + ui-audit, 2026-12-04 | E-013 |
 | README proof section: thesis, live links, proof table, four read-only checks (CoinGecko candle match, fingerprint recompute, feed, tests with no keys), CoinGecko and Solana use, architecture, run steps, limits; `.env.example` matches the code | every check run against production with verbatim output; claims C-2…C-10 verified | E-014 |
-| Gate: lint (0 warnings), typecheck, 111 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | c3c51c0 |
+| Gate: lint (0 warnings), typecheck, 116 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 0daab77 |
 | Proof check in the browser on weekends with a memo (four checks, tamper button) and public `/weekend/{monday}/data.json`; fingerprints recompute independently from it | E-009, 2026-12-04; 84 tests | b3601f7 |
 | Weekend store on Upstash Redis (D-014): every weekend read in two commands; 65 weekends rebuilt, record identical to E-006; production reads from it; rehearsal write/read-back on the real database | E-008, 2026-12-04 | 10741a9 |
 | Weekend pages `/weekend/{monday}`: all 65 stored weekends 200 in production, each with its own share card; summary, pager, instrument, table, how-it-was-recorded block; homepage links in | 65-of-65 production check, ui-audit 53 PASS 0 FAIL, `test/weekend-page.test.ts`, 2026-12-04 | E-007 |
 | Tradable size at capture (D-012/D-013): $1k/$10k/$100k Jupiter quotes as bps against the pool price, inside the fingerprinted reading; plate row with "Quotes powered by Jupiter (Metis)"; only costBps stored | `test/size.test.ts`, `test/instrument.test.tsx` on captured quotes; live quotes for all five via `npm run test:live`, 2026-12-04; deployed (6678902 Ready, capture answers 401 unauthenticated) | fa5c71a |
-| Sunday capture and Monday grade jobs deployed and scheduled behind CRON_SECRET (verified 2026-12-03, unchanged since) | E-004 | E-004 |
+| Sunday readiness: schedules active; capture/grade 401 without bearer, `too-early` with it, scheduler header resolves to 2026-12-07; preflight in production passes (signer = expected H1B8…DBs, 4.999985 devnet SOL, store 65, CoinGecko key); full rehearsal on the deployed commit incl. a finalized devnet memo | production calls + `LIVE=1 REHEARSE_MEMO=1` live suite, 2026-12-04 | E-015 |
 | Devnet memo of a stored reading's fingerprint matches an independent recompute (2026-12-03) | E-005 | E-005 |
 
 ## Deployed
