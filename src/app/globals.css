@@ -434,7 +434,7 @@
   a.rule { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a.rule:hover { text-decoration-style: solid; }
   /* Labels: 44 px to tap, without moving anything (the negative margin gives the height back) */
-  a.rule.lbl, a.rule.pad { display: inline-flex; align-items: center; min-width: 2.75rem; padding-block: 0.95rem; margin-block: -0.95rem; }
+  a.rule.lbl, a.rule.pad { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-block: 0.95rem; margin-block: -0.95rem; }
 }
 @layer components {
   .method > p.mfull { margin-top: 1rem; }
