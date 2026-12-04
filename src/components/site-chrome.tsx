@@ -36,7 +36,7 @@ export function SiteFoot({ readAt, jupiter = false }: { readAt: string; jupiter?
         )}
       </p>
       <p>
-        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and corrections are <b><Link href="/method#sources">Offbell&rsquo;s own measurement</Link></b>, not CoinGecko&rsquo;s. Weekend store read{' '}
+        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and corrections are <Link href="/method#sources"><b>Offbell&rsquo;s own measurement</b></Link>, not CoinGecko&rsquo;s. Weekend store read{' '}
         {fmtShortDate(readAt)}, {fmtUtc(readAt)}.
       </p>
     </footer>

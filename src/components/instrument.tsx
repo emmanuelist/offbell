@@ -90,7 +90,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
         <div className="missrow" aria-live="polite">
           {g && g.missBps != null ? (
             <>
-              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small><RuleLink to="miss">bps missed</RuleLink></small></div>
+              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small><RuleLink to="miss" className="pad">bps missed</RuleLink></small></div>
               <p>
                 Sunday {direction(g.missBps)} ({bps(g.missBps)}). Friday&rsquo;s close missed by {int(Math.abs(g.fridayMissBps))} bps, so Sunday was{' '}
                 <RuleLink to="closer">{g.closer ? 'closer' : 'further off'}</RuleLink>. After the reading the trace dims: it shows what traded later, which the reading couldn&rsquo;t know.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { Instrument } from '@/components/instrument';
 import { RecordSwarm } from '@/components/record-swarm';
 import { SiteFoot, SiteNav } from '@/components/site-chrome';
@@ -86,16 +87,16 @@ export default async function Home() {
                       <p key={reason}>
                         {REASON_TEXT[reason]}{' '}
                         {DISPLAY_ORDER.filter((t) => rs.some((r) => r.t === t)).map((t, i) => (
-                          <span key={t}>
+                          <Fragment key={t}>
                             {i ? '; ' : ''}
                             <b>{t}</b>{' '}
                             {rs.filter((r) => r.t === t).map((r, j) => (
-                              <span key={r.monday}>
+                              <Fragment key={r.monday}>
                                 {j ? ', ' : ''}
                                 <Link href={`/weekend/${r.monday}`}>{fmtShortDate(mondayIso(r.monday))}</Link>
-                              </span>
+                              </Fragment>
                             ))}
-                          </span>
+                          </Fragment>
                         ))}
                         .
                       </p>
