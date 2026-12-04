@@ -2,7 +2,7 @@
 // CoinGecko. Cached so the first screen is prerendered; the jobs revalidate the `weekends` tag.
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
-import { getHourlyCandles } from './coingecko';
+import { getHourlyCandles, getPool } from './coingecko';
 import { weekendStore } from './store';
 import { fridayCloseAt, mondayOpenAt } from './time';
 import type { WeekendDoc } from './types';
@@ -57,4 +57,26 @@ export async function loadTrace(pool: string, monday: string): Promise<Trace | n
 export async function loadTraces(doc: WeekendDoc, only?: string[]): Promise<Record<string, Trace | null>> {
   const rs = doc.readings.filter((r) => !only || only.includes(r.ticker));
   return Object.fromEntries(await Promise.all(rs.map(async (r) => [r.ticker, await loadTrace(r.poolRef.pool, doc.monday)] as const)));
+}
+
+export interface PoolNow {
+  depthUsd: number | null;
+  volume24hUsd: number | null;
+  readAt: string;
+  error: string | null;
+}
+
+const num = (s: string | null | undefined) => (s == null || s === '' || !Number.isFinite(Number(s)) ? null : Number(s));
+
+/** The pool's depth and 24-hour volume now, from CoinGecko, with when it was read. Kept for minutes, not hours. */
+export async function loadPoolNow(pool: string): Promise<PoolNow> {
+  'use cache';
+  cacheLife('minutes');
+  const readAt = new Date().toISOString();
+  try {
+    const a = (await getPool(pool)).data.attributes;
+    return { depthUsd: num(a.reserve_in_usd), volume24hUsd: num(a.volume_usd.h24), readAt, error: null };
+  } catch (e) {
+    return { depthUsd: null, volume24hUsd: null, readAt, error: e instanceof Error ? e.message : String(e) };
+  }
 }

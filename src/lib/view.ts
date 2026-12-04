@@ -1,5 +1,6 @@
 // What the homepage hands its client components: one weekend, five rows, all plain data.
 import { COVERAGE, DISPLAY_ORDER, NAMES, type Ticker } from './coverage';
+import { MIN_CANDLE_VOLUME_USD, MIN_DEPTH_USD } from './reading';
 import type { TickerRecord } from './record';
 import { fridayCloseAt, mondayOpenAt } from './time';
 import type { Grade, Proof, Reading, WeekendDoc } from './types';
@@ -82,3 +83,13 @@ export function neighbours(mondays: string[], monday: string): { earlier: string
   const i = sorted.indexOf(monday);
   return { earlier: i > 0 ? sorted[i - 1] : null, later: i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null };
 }
+
+/** Why a reading is refused, in the words every page uses. */
+export const REASON_TEXT = {
+  stale: `The pool had under $${MIN_CANDLE_VOLUME_USD} of trades in every hour of the eight before 22:00 UTC: too thin to trust.`,
+  thin: `The pool held under $${MIN_DEPTH_USD.toLocaleString('en-US')} of liquidity when read.`,
+  unavailable: 'A source failed when the reading was due.',
+} as const;
+
+/** The same reasons in a few words, for a table cell. */
+export const REASON_SHORT = { stale: 'pool too quiet', thin: 'pool too thin', unavailable: 'source failed' } as const;

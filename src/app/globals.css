@@ -305,3 +305,75 @@
   .plate .sizerow b span { white-space: nowrap; }
   .plate .sizerow small { display: block; margin-top: 0.25rem; font-size: var(--text-small); color: var(--color-text-muted); }
 }
+
+/* Stock page: the switcher keys, the readouts, the miss chart, every weekend, and the pool */
+@layer components {
+  .skeys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; }
+  @media (min-width: 48rem) { .skeys ul { display: flex; gap: 0.5rem; } }
+  a.key { text-decoration: none; color: var(--color-text); }
+  .key[aria-current="page"] i { background: var(--color-miss); }
+
+  .sreads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 0.75rem; margin-block: 1rem 1.25rem; }
+  .sreads .r:first-child { grid-column: 1 / -1; }
+  @media (min-width: 48rem) { .sreads { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sreads .r:first-child { grid-column: auto; } }
+  .sreads .of { font-weight: 600; font-size: 0.5em; color: var(--color-glow-dim); letter-spacing: 0; }
+
+  .mchart { container-type: inline-size; margin: 0; }
+  .mc-area { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem; gap: 0.5rem; }
+  .mc-plot { position: relative; height: clamp(11rem, 8rem + 12vw, 16rem); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); border-block: 1px solid var(--color-screen-grid); }
+  .mc-g, .mc-zero { position: absolute; inset-inline: 0; height: 0; border-top: 1px dashed var(--color-screen-grid); pointer-events: none; }
+  .mc-zero { top: 50%; border-top: 1px solid var(--color-glow-dim); opacity: 0.7; }
+  .mc-col { position: relative; }
+  .mc-col:hover { background: oklch(1 0 0 / 0.06); }
+  .mc-col i { position: absolute; display: block; }
+  .mc-col .fb { inset-inline: 0; max-width: 0.75rem; margin-inline: auto; background: var(--color-glow); opacity: 0.32; }
+  .mc-col .sd, .mc-col .rf, .mc-col .pd { left: 50%; width: clamp(4px, 100% + 2px, 0.625rem); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+  .mc-col .sd { background: var(--color-miss); }
+  .mc-col .sd.off { border-radius: 0; width: clamp(6px, 100% + 4px, 0.75rem); }
+  .mc-col .sd.off.up { top: 0; transform: translate(-50%, 0); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .mc-col .sd.off.dn { top: 100%; transform: translate(-50%, -100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .mc-col .rf { top: 50%; box-shadow: inset 0 0 0 1.5px var(--color-glow-dim); background: var(--color-screen); }
+  .mc-col .pd { top: 50%; box-shadow: inset 0 0 0 1.5px var(--color-reading); background: var(--color-screen); }
+  .mc-y { position: relative; font-size: var(--text-label); line-height: 1; color: var(--color-glow-dim); }
+  .mc-y span { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; }
+  .mc-y span:first-child { transform: none; }
+  .mc-y span:last-child { transform: translateY(-100%); }
+  .mc-x { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); margin-right: 3.75rem; height: 1.5rem; padding-top: 0.375rem; font-size: var(--text-label); line-height: 1.2; color: var(--color-glow-dim); }
+  .mc-x > span { white-space: nowrap; overflow: visible; border-left: 1px solid var(--color-screen-grid); padding-left: 0.25rem; }
+  @container (max-width: 40rem) { .mc-x > span:not(.q), .mc-x .yr { display: none; } }
+  .mc-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.875rem; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-glow-dim); }
+  .mc-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .mc-key i { flex: none; display: inline-block; }
+  .k-sd { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-miss); }
+  .k-fb { width: 0.5rem; height: 1rem; background: var(--color-glow); opacity: 0.32; }
+  .k-rf, .k-pd { width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-glow-dim); }
+  .k-pd { box-shadow: inset 0 0 0 1.5px var(--color-reading); }
+  .k-gap { width: 1rem; height: 0; border-top: 1px dashed var(--color-glow-dim); }
+
+  .stable { border-top: 2px solid var(--color-text); }
+  .shead, .srow { display: grid; grid-template-columns: 6.5rem repeat(2, minmax(0, 1fr)) 3.25rem; gap: 0.5rem; align-items: center; }
+  @media (min-width: 40rem) {
+    .shead, .srow { grid-template-columns: 8rem repeat(2, minmax(0, 1fr)) 4rem 7.5rem; }
+    .stable.depth :is(.shead, .srow) { grid-template-columns: 8rem repeat(2, minmax(0, 1fr)) 4rem 7.5rem 5rem; }
+  }
+  .shead { padding: 0.625rem 0.5rem; border-bottom: 1px solid var(--color-divider); }
+  .shead span:not(:first-child) { text-align: right; }
+  .stable .wide { display: none; }
+  @media (min-width: 40rem) { .stable .wide { display: block; } .stable .chip.wide { display: inline-block; } }
+  .srow { padding: 0.75rem 0.5rem; min-height: 2.75rem; border-bottom: 1px solid var(--color-divider); text-decoration: none; color: var(--color-text); }
+  .srow:hover { background: oklch(0.2 0.01 95 / 0.04); }
+  .srow .s { font-weight: 600; display: flex; align-items: baseline; gap: 0.375rem; white-space: nowrap; }
+  .srow .s small { font-weight: 600; font-size: var(--text-label); font-stretch: 80%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-reading-ink); }
+  .srow .n { text-align: right; font-weight: 500; }
+  .srow .n.miss { color: var(--color-miss-ink); }
+  .srow .n.fri, .srow .n.muted { color: var(--color-text-muted); }
+  .srow .n.won { font-weight: 700; }
+  .srow .n.fri.won { color: var(--color-text); }
+  .chip[data-band="pending"] { color: var(--color-text-muted); }
+
+  .kept a.hash { display: block; margin-top: 0.25rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .method .tnote + .tnote { margin-top: 0.5rem; }
+  @media (min-width: 64rem) { .stock-side { position: sticky; top: 1.5rem; align-self: start; } }
+  .stocknav { display: grid; gap: 0.5rem; margin-top: 1rem; }
+  .stocknav p { margin: 0; }
+}

@@ -2,22 +2,16 @@ import Link from 'next/link';
 import { Instrument } from '@/components/instrument';
 import { RecordSwarm } from '@/components/record-swarm';
 import { SiteFoot, SiteNav } from '@/components/site-chrome';
+import { StockKeys } from '@/components/stock-keys';
 import { TickerProvider } from '@/components/ticker-context';
 import { WeekBar } from '@/components/week-bar';
 import { BandNote, WeekendTable } from '@/components/weekend-table';
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
 import { bps, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, mondayIso, usd } from '@/lib/format';
 import { loadTrace, loadWeekends } from '@/lib/page-data';
-import { MIN_CANDLE_VOLUME_USD, MIN_DEPTH_USD } from '@/lib/reading';
 import { buildRecord } from '@/lib/record';
 import site from '@/lib/site.json';
-import { featuredFrom, type Trace } from '@/lib/view';
-
-const REASON_TEXT = {
-  stale: `The pool had under $${MIN_CANDLE_VOLUME_USD} of trades in every hour of the eight before 22:00 UTC: too thin to trust.`,
-  thin: `The pool held under $${MIN_DEPTH_USD.toLocaleString('en-US')} of liquidity when read.`,
-  unavailable: 'A source failed when the reading was due.',
-} as const;
+import { featuredFrom, REASON_TEXT, type Trace } from '@/lib/view';
 
 export default async function Home() {
   const { docs, readAt, error } = await loadWeekends();
@@ -154,6 +148,10 @@ export default async function Home() {
                   ? `${live} weekend${live === 1 ? '' : 's'} captured live with a devnet fingerprint; the rest are recomputed from the same CoinGecko candles and labelled so.`
                   : 'All of these are recomputed from CoinGecko candles. Live capture, with a devnet fingerprint published before the open, starts with the next Sunday reading.'}
               </p>
+            </div>
+            <div className="stocknav">
+              <p className="lbl">Every weekend, one stock at a time</p>
+              <StockKeys label="Every weekend, by stock" />
             </div>
           </section>
         )}
