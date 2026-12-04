@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-04 13:55 UTC at b3601f7 (this commit follows it)_
+_Last verified: 2026-12-04 17:10 UTC at 259e063 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** stock page `/stock/[ticker]` (PLAN M2): every graded and refused weekend for one stock, the miss over time, pool and depth; done for all five at 375 and 1440
+**Next action:** method page (PLAN M2): the reading rule, the maths, refusals, sources and their limits; done when every number on the homepage links to its rule
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -15,7 +15,8 @@ _Last verified: 2026-12-04 13:55 UTC at b3601f7 (this commit follows it)_
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
 | Link preview drawn from the latest weekend (instrument in miniature, attribution), prerendered and revalidated with the `weekends` tag; graded, taken, refused and empty states render | production og:image fetched and inspected; test/share-card.test.tsx, 2026-12-04 | 5acc5a2 |
 | Offbell's own mark (D-011): icon.svg, favicon.ico, apple-icon in production; logo in the nav and on the 404 page | curl of the three icon URLs + head links, 2026-12-04 | f418b87 |
-| Gate: lint (0 warnings), typecheck, 84 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 66e3011 |
+| Stock pages `/stock/{tsla,nvda,qqq,spy,aapl}`: closer-than-Friday count with n and range, median Sunday vs Friday miss, chart and table of every weekend incl. refusals, pool with depth read live from CoinGecko, own share card; homepage record links to all five | all five 200 in production, 375/1440 screenshots, ui-audit 0 FAIL on TSLA and AAPL, `test/stock.test.ts`, 2026-12-04 | E-010 |
+| Gate: lint (0 warnings), typecheck, 93 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 259e063 |
 | Proof check in the browser on weekends with a memo (four checks, tamper button) and public `/weekend/{monday}/data.json`; fingerprints recompute independently from it | E-009, 2026-12-04; 84 tests | b3601f7 |
 | Weekend store on Upstash Redis (D-014): every weekend read in two commands; 65 weekends rebuilt, record identical to E-006; production reads from it; rehearsal write/read-back on the real database | E-008, 2026-12-04 | 10741a9 |
 | Weekend pages `/weekend/{monday}`: all 65 stored weekends 200 in production, each with its own share card; summary, pager, instrument, table, how-it-was-recorded block; homepage links in | 65-of-65 production check, ui-audit 53 PASS 0 FAIL, `test/weekend-page.test.ts`, 2026-12-04 | E-007 |
@@ -36,8 +37,8 @@ _Last verified: 2026-12-04 13:55 UTC at b3601f7 (this commit follows it)_
 - No production weekend has a devnet memo yet, so the proof check button appears first on the 6 Dec weekend; its full pass (memo before the open) is unverified until then
 - Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
-- Unknown weekend URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT)
-- Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument appears ~2.8–3.0 s after navigation on a cold, unthrottled load
+- Unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT)
+- Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument, and the stock chart, appear ~2.6–3.2 s after navigation on a cold, unthrottled load
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
 - Not yet opened on a real phone over cellular (user)
