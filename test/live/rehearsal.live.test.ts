@@ -6,13 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { memoText } from '../../src/lib/fingerprint';
 import { fingerprintOf, takeLiveReadings } from '../../src/lib/jobs';
 import { writeMemo } from '../../src/lib/proof';
-import { blobStoreAt } from '../../src/lib/store';
+import { kvStoreAt } from '../../src/lib/store';
 
 for (const f of ['.env', '.env.local']) if (existsSync(f)) process.loadEnvFile(f);
 
 describe('rehearsal: read, store, prove', () => {
   it('stores a real reading in private Blob and reads it back unchanged', async () => {
-    const store = blobStoreAt('rehearsal/');
+    const store = kvStoreAt('rehearsal');
     const doc = await takeLiveReadings('2026-11-30');
     await store.write(doc);
     const back = await store.read('2026-11-30');
@@ -21,7 +21,7 @@ describe('rehearsal: read, store, prove', () => {
   }, 60_000);
 
   it.skipIf(process.env.REHEARSE_MEMO !== '1')('writes the fingerprint to devnet as a memo', async () => {
-    const store = blobStoreAt('rehearsal/');
+    const store = kvStoreAt('rehearsal');
     const doc = (await store.read('2026-11-30'))!;
     const proof = await writeMemo(`rehearsal:${memoText(doc.monday, doc.fingerprint!)}`);
     console.log(JSON.stringify(proof));

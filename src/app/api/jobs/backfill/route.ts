@@ -3,7 +3,7 @@
 import { revalidateTag } from 'next/cache';
 import { backfillWeekends, mondaysBetween } from '@/lib/jobs';
 import { authorized } from '@/lib/job-route';
-import { blobStore } from '@/lib/store';
+import { weekendStore } from '@/lib/store';
 import { isMonday, latestMonday } from '@/lib/time';
 
 export const maxDuration = 300;
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   // Only weekends already graded by the open: never the one in progress.
   const mondays = mondaysBetween(from, to).filter((m) => m <= latestMonday(new Date()) && Date.parse(`${m}T16:00:00Z`) < Date.now());
   if (mondays.length > 26) return Response.json({ error: 'at most 26 weekends per call' }, { status: 400 });
-  const results = await backfillWeekends(mondays, blobStore);
+  const results = await backfillWeekends(mondays, weekendStore);
   revalidateTag('weekends', 'max');
   console.log(JSON.stringify({ job: 'backfill', from, to, results }));
   return Response.json({ job: 'backfill', from, to, results });

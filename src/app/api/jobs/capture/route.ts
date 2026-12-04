@@ -3,7 +3,7 @@ import { revalidateTag } from 'next/cache';
 import { runCapture } from '@/lib/jobs';
 import { authorized, mondayParam, scheduledAt } from '@/lib/job-route';
 import { writeMemo } from '@/lib/proof';
-import { blobStore } from '@/lib/store';
+import { weekendStore } from '@/lib/store';
 import { upcomingMonday } from '@/lib/time';
 
 export const maxDuration = 300;
@@ -11,7 +11,7 @@ export const maxDuration = 300;
 export async function POST(request: Request) {
   if (!authorized(request)) return new Response('Unauthorized', { status: 401 });
   const monday = mondayParam(request) ?? upcomingMonday(scheduledAt(request));
-  const out = await runCapture(monday, blobStore, writeMemo);
+  const out = await runCapture(monday, weekendStore, writeMemo);
   const summary = {
     job: 'capture',
     monday,

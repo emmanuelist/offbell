@@ -3,13 +3,13 @@ import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { DISPLAY_ORDER } from '../../src/lib/coverage';
 import { buildRecord } from '../../src/lib/record';
-import { listMondays, readMany } from '../../src/lib/store';
+import { weekendStore } from '../../src/lib/store';
 
 for (const f of ['.env', '.env.local']) if (existsSync(f)) process.loadEnvFile(f);
 
 it('builds the record from the stored weekends', async () => {
-  const mondays = await listMondays();
-  const docs = await readMany(mondays);
+  const docs = await weekendStore.readAll();
+  const mondays = docs.map((d) => d.monday);
   const rec = buildRecord(docs);
   const rows = DISPLAY_ORDER.map((t) => {
     const r = rec[t];

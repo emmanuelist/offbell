@@ -120,7 +120,7 @@ interface Grade {
   band: 'mark' | 'near' | 'wide' | null;
 }
 
-interface WeekendDoc {         // one per weekend: Blob `weekends/{monday}.json`
+interface WeekendDoc {         // one per weekend: Redis `weekends:{monday}` (JSON string), Mondays in set `weekends:mondays` (D-014)
   version: 1;
   monday: string;              // YYYY-MM-DD
   capture: 'live' | 'recomputed';
@@ -154,7 +154,7 @@ size and date range (AGENTS rule 5).
 | Job | When (UTC) | Does | Idempotent by |
 |---|---|---|---|
 | Sunday capture | Sun 22:05, 22:35, 23:05, 23:35 (D-010) | Friday closes, then for each ticker: candles, last trade, pool depth, and for a taken reading three Jupiter quotes ($1k, $10k, $100k, ≥2.1 s apart) → `WeekendDoc` → Blob → devnet memo → Blob again with `proof`. A failed quote leaves its `costBps` null and never refuses the reading | skips when `weekends/{monday}.json` already has `fingerprint` |
-| Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → Blob | skips when `grades` is set |
+| Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → the store | skips when `grades` is set |
 | Backfill (manual) | `POST /api/jobs/backfill?from=&to=` | recomputes past weekends from the same calls the live job makes (candles, trades in range; no pool depth, which has no history) plus Yahoo, `capture: 'recomputed'`, graded at once, no memo | never overwrites a `live` doc |
 
 Jobs authenticate with `CRON_SECRET`; anything else gets 401.

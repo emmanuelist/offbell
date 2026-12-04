@@ -2,7 +2,7 @@
 import { revalidateTag } from 'next/cache';
 import { runGrade } from '@/lib/jobs';
 import { authorized, mondayParam, scheduledAt } from '@/lib/job-route';
-import { blobStore } from '@/lib/store';
+import { weekendStore } from '@/lib/store';
 import { latestMonday } from '@/lib/time';
 
 export const maxDuration = 60;
@@ -10,7 +10,7 @@ export const maxDuration = 60;
 export async function POST(request: Request) {
   if (!authorized(request)) return new Response('Unauthorized', { status: 401 });
   const monday = mondayParam(request) ?? latestMonday(scheduledAt(request));
-  const out = await runGrade(monday, blobStore);
+  const out = await runGrade(monday, weekendStore);
   const summary = {
     job: 'grade',
     monday,

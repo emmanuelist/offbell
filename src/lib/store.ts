@@ -1,6 +1,9 @@
-// One JSON document per weekend in private Vercel Blob storage (D-008): `weekends/{monday}.json`.
+// Weekend documents in Upstash Redis (D-014, superseding the Blob store of D-008). One JSON string per weekend at
+// `{ns}:{monday}`, and the set of stored Mondays at `{ns}:mondays`, so reading every weekend costs two commands
+// (SMEMBERS, then one MGET) however many weekends there are. The free Blob tier ran out because each page render
+// read every weekend as its own request.
 import 'server-only';
-import { get, list, put } from '@vercel/blob';
+import { Redis } from '@upstash/redis';
 import type { WeekendDoc } from './types';
 
 export interface WeekendStore {
@@ -8,53 +11,53 @@ export interface WeekendStore {
   write(doc: WeekendDoc): Promise<void>;
 }
 
-/** A store under one prefix. Live weekends use `weekends/`; rehearsals use `rehearsal/` so they can never be read as live. */
-export function blobStoreAt(prefix: string): WeekendStore {
-  const pathOf = (monday: string) => `${prefix}${monday}.json`;
+/** The commands the store uses: the Upstash client, or a stand-in in tests. */
+export interface KvLike {
+  get(key: string): Promise<string | null>;
+  set(key: string, value: string): Promise<unknown>;
+  sadd(key: string, member: string): Promise<number>;
+  smembers(key: string): Promise<string[]>;
+  mget(keys: string[]): Promise<(string | null)[]>;
+}
+
+let client: KvLike | null = null;
+/** Reads UPSTASH_REDIS_REST_URL/TOKEN (or KV_REST_API_URL/TOKEN). Values come back as the raw JSON strings we wrote. */
+function kv(): KvLike {
+  if (!client) {
+    const r = Redis.fromEnv({ automaticDeserialization: false, enableTelemetry: false });
+    client = {
+      get: (k) => r.get<string>(k),
+      set: (k, v) => r.set(k, v),
+      sadd: (k, m) => r.sadd(k, m),
+      smembers: (k) => r.smembers<string[]>(k),
+      mget: (ks) => r.mget<(string | null)[]>(ks),
+    };
+  }
+  return client;
+}
+
+/** A store under one namespace. Live weekends use `weekends`; rehearsals use `rehearsal` so they can never be read as live. */
+export function kvStoreAt(ns: string, db: () => KvLike = kv): WeekendStore & { readAll(): Promise<WeekendDoc[]> } {
+  const keyOf = (monday: string) => `${ns}:${monday}`;
+  const setKey = `${ns}:mondays`;
   return {
     async read(monday) {
-      const r = await get(pathOf(monday), { access: 'private', useCache: false });
-      if (!r || r.statusCode !== 200) return null;
-      return JSON.parse(await new Response(r.stream).text()) as WeekendDoc;
+      const raw = await db().get(keyOf(monday));
+      return raw == null ? null : (JSON.parse(raw) as WeekendDoc);
     },
     async write(doc) {
-      await put(pathOf(doc.monday), JSON.stringify(doc, null, 2), {
-        access: 'private',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json',
-      });
+      // The document first, then its Monday in the set, so the set never names a document that isn't there.
+      await db().set(keyOf(doc.monday), JSON.stringify(doc));
+      await db().sadd(setKey, doc.monday);
+    },
+    /** Every stored weekend, oldest first. */
+    async readAll() {
+      const mondays = (await db().smembers(setKey)).sort();
+      if (!mondays.length) return [];
+      const raws = await db().mget(mondays.map(keyOf));
+      return raws.filter((r): r is string => r != null).map((r) => JSON.parse(r) as WeekendDoc);
     },
   };
 }
 
-export const blobStore = blobStoreAt('weekends/');
-
-/** Every stored Monday, oldest first. */
-export async function listMondays(): Promise<string[]> {
-  const out: string[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = await list({ prefix: 'weekends/', cursor });
-    for (const b of page.blobs) {
-      const m = /weekends\/(\d{4}-\d{2}-\d{2})\.json$/.exec(b.pathname);
-      if (m) out.push(m[1]);
-    }
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return out.sort();
-}
-
-/** Reads many weekends, a few at a time (dozens of parallel connections time out). Missing ones are dropped. */
-export async function readMany(mondays: string[], store: WeekendStore = blobStore, concurrency = 6): Promise<WeekendDoc[]> {
-  const out: (WeekendDoc | null)[] = new Array(mondays.length).fill(null);
-  let next = 0;
-  async function worker() {
-    while (next < mondays.length) {
-      const i = next++;
-      out[i] = await store.read(mondays[i]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(concurrency, mondays.length) }, worker));
-  return out.filter((d): d is WeekendDoc => d != null);
-}
+export const weekendStore = kvStoreAt('weekends');

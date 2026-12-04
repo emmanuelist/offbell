@@ -3,7 +3,7 @@
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { getHourlyCandles } from './coingecko';
-import { listMondays, readMany } from './store';
+import { weekendStore } from './store';
 import { fridayCloseAt, mondayOpenAt } from './time';
 import type { WeekendDoc } from './types';
 
@@ -18,8 +18,7 @@ export async function loadWeekends(): Promise<Loaded> {
   cacheTag('weekends');
   const readAt = new Date().toISOString();
   try {
-    const mondays = await listMondays();
-    const docs = await readMany(mondays);
+    const docs = await weekendStore.readAll();
     cacheLife('hours');
     return { docs, readAt, error: null };
   } catch (e) {
