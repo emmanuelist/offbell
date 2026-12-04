@@ -38,7 +38,16 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 ### Post-hackathon roadmap (D-007, not in the window)
 Alerts · all xStocks and other issuers · holidays and overnight sessions · pool confidence score · embeddable widget and paid API
 
-### M2–M5
+### M2 · Core claim (D-012)
+- [ ] Tradable size at capture: Jupiter quotes for buying $1k, $10k, $100k at the Sunday reading, stored in the fingerprinted reading and shown on the instrument — done when the 6 Dec live capture carries them and the page shows them. **Ships before Sun 6 Dec 22:05 UTC**
+- [ ] Refusal shown live — done when a live capture refuses a stock (stale or thin) and the page shows REFUSED with the reason (observed, not staged)
+- [ ] Weekend page `/weekend/[monday]`, permanent, all five stocks, share card per weekend — done when every stored weekend has a 200 page and its own preview image
+- [ ] Proof check on the weekend page: recompute the fingerprint in the browser and compare with the devnet memo — done when the 6 Dec weekend verifies, and a tampered copy fails, in a test
+- [ ] Stock page `/stock/[ticker]`: every graded and refused weekend, the miss over time, pool and depth — done for all five at 375 and 1440
+- [ ] Method page: the reading rule, maths, refusals, sources and their limits — done when every number on the homepage links to its rule
+- [ ] Public JSON feed of all weekends with CoinGecko attribution — done when it validates against DATA_CONTRACTS.md shapes in a test
+
+### M3–M5
 - [ ] (placeholders)
 - [ ] M3: labels inside the trace and record SVGs render at 12 px or more at every width — the audit WARNs on phones ("READING", "OPEN" at 9.6 px), because a fixed viewBox scales its text with the container. Done when `ui-audit.mjs` shows no text-size WARN
 - [x] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss (5acc5a2, 2026-12-04: production serves the weekend of 30 Nov from prerender; four states covered by test/share-card.test.tsx)

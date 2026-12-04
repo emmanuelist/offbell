@@ -3,7 +3,7 @@ _Last verified: 2026-12-04 00:58 UTC at 5acc5a2 (this handoff commit follows it)
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** M2 prep before Sunday: the refusal shown live (stale or thin pool) and Solana beyond reads (D-pending in PLAN). Agree the M2 items with the user first; the M1 items left wait on Sunday's and Monday's runs
+**Next action:** tradable size at capture (D-012, PLAN M2): verify Jupiter's quote API terms, limits and `priceImpactPct` unit, then add $1k/$10k/$100k quotes to the Sunday capture; ships before Sun 6 Dec 22:05 UTC
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
