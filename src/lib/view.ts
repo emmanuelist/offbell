@@ -15,7 +15,7 @@ export interface InstrumentRow {
   reading: Reading;
   grade: Grade | null;
   trace: Trace | null;
-  record: { closer: number; graded: number; medianMissBps: number | null };
+  record: { closer: number; graded: number; medianMissBps: number | null; first: string | null; last: string | null };
 }
 
 export interface Featured {
@@ -44,7 +44,7 @@ export function featuredFrom(doc: WeekendDoc, record: Record<Ticker, TickerRecor
       reading,
       grade: doc.grades?.find((g) => g.ticker === t) ?? null,
       trace: traces[t] ?? null,
-      record: { closer: R.closer, graded: R.graded.length, medianMissBps: R.medianMissBps },
+      record: { closer: R.closer, graded: R.graded.length, medianMissBps: R.medianMissBps, first: R.first, last: R.last },
     }];
   });
   return {
@@ -86,7 +86,7 @@ export function neighbours(mondays: string[], monday: string): { earlier: string
 
 /** Why a reading is refused, in the words every page uses. */
 export const REASON_TEXT = {
-  stale: `The pool had under $${MIN_CANDLE_VOLUME_USD} of trades in every hour of the eight before 22:00 UTC: too thin to trust.`,
+  stale: `The pool had under $${MIN_CANDLE_VOLUME_USD} of trades in every hour of the eight before 22:00 UTC: too quiet to read.`,
   thin: `The pool held under $${MIN_DEPTH_USD.toLocaleString('en-US')} of liquidity when read.`,
   unavailable: 'A source failed when the reading was due.',
 } as const;

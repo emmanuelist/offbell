@@ -30,33 +30,43 @@ export default async function Home() {
   const live = docs.filter((d) => d.capture === 'live').length;
   const widest = [...graded].sort((a, b) => Math.abs(b.missBps) - Math.abs(a.missBps))[0];
   const refusals = DISPLAY_ORDER.flatMap((t) => record[t].refused.map((r) => ({ t, ...r })));
+  const closer = DISPLAY_ORDER.reduce((n, t) => n + record[t].closer, 0);
 
   return (
     <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'}>
       <div className="wrap">
         <SiteNav />
 
-        <header className="intro">
-          <div>
+        <main id="main">
+        <div className="lead">
+          <header className="intro">
             <h1>{site.thesis}</h1>
-            <p className="lede">{site.lede}</p>
-          </div>
-          <WeekBar renderedAt={readAt} />
-        </header>
-
-        {f ? (
-          <Instrument f={f} renderedAt={readAt} />
-        ) : (
-          <section className="device" id="instrument" aria-label="Weekend instrument">
-            <div className="screen">
-              <p className="nodata">
-                {error
-                  ? `The weekend store couldn't be read at ${fmtUtc(readAt)}. Nothing is lost; this page tries again within minutes.`
-                  : 'No weekend has been read yet. The first reading is taken Sunday at 22:00 UTC.'}
+            {graded.length > 0 && (
+              <p className="verdict">
+                Across {graded.length} graded weekends ({fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}), Sunday&rsquo;s price was{' '}
+                <RuleLink to="closer">nearer Monday&rsquo;s open than Friday&rsquo;s close</RuleLink> {closer} times ({Math.round((closer / graded.length) * 100)}%).
               </p>
-            </div>
-          </section>
-        )}
+            )}
+          </header>
+          <div className="about">
+            <p className="lede">{site.lede}</p>
+            <WeekBar renderedAt={readAt} />
+          </div>
+
+          {f ? (
+            <Instrument f={f} renderedAt={readAt} />
+          ) : (
+            <section className="device" id="instrument" aria-label="Weekend instrument">
+              <div className="screen">
+                <p className="nodata">
+                  {error
+                    ? `The weekend store couldn't be read at ${fmtUtc(readAt)}. Nothing is lost; this page tries again within minutes.`
+                    : 'No weekend has been read yet. The first reading is taken Sunday at 22:00 UTC.'}
+                </p>
+              </div>
+            </section>
+          )}
+        </div>
 
         <div className="two">
           {f && (
@@ -162,6 +172,8 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        </main>
 
         <SiteFoot readAt={readAt} jupiter={latest?.readings.some((r) => r.size) ?? false} />
       </div>

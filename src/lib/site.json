@@ -1,6 +1,6 @@
 {
   "name": "Offbell",
   "thesis": "Solana's weekend price for US stocks, and how far it has missed Monday's open.",
-  "lede": "Every Sunday at 22:00 UTC, Offbell reads what five tokenised US stocks last traded at on Solana, and fingerprints the reading on Solana devnet before the market opens. At 9:30 New York it grades the reading against the official open, and keeps the score.",
+  "lede": "Every Sunday at 22:00 UTC, Offbell reads what five tokenised US stocks last traded at on Solana, and writes a fingerprint of the reading to Solana devnet before the market opens, so any later change would show. At 9:30 New York, the official open grades it.",
   "themeColor": "#dedcd6"
 }

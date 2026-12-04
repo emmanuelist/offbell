@@ -71,6 +71,8 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
       )}
       {d.actualBps != null && (
         <>
+          {/* Friday's miss, in grey: from Friday's close (the FRI line) to the open, just left of Sunday's red one */}
+          <line className="late" x1={xe - (small ? 10 : 13)} x2={xe - (small ? 10 : 13)} y1={Y(0)} y2={Y(d.actualBps)} stroke="var(--color-glow-dim)" strokeOpacity={0.6} strokeWidth={small ? 4 : 5} strokeLinecap="round" />
           {taken && (
             <>
               <line className="late" x1={X(tr)} x2={xe} y1={Y(d.impliedBps!)} y2={Y(d.impliedBps!)} stroke="var(--color-reading)" strokeOpacity={0.45} strokeDasharray="1 4" />
@@ -94,7 +96,7 @@ export function TraceSvg(d: TraceInput) {
   return (
     <>
       {CHART_WIDTHS.map((W, i) => (
-        <Variant key={W} W={W} H={Math.min(300, Math.round(140 + W * 0.28))} small={W < 576} d={d} className={chartClass(i)} />
+        <Variant key={W} W={W} H={W < 576 ? Math.round(110 + W * 0.25) : Math.min(300, Math.round(140 + W * 0.28))} small={W < 576} d={d} className={chartClass(i)} />
       ))}
     </>
   );

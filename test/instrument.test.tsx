@@ -32,8 +32,11 @@ describe('Instrument states', () => {
     expect(html).toContain('bps missed');
     expect(html).toContain('Sunday read low');
     expect(html).toContain('No: recomputed from candles');
-    expect(html).toContain('Closer than Friday’s close 1 of 1');
+    expect(html).toContain('Sunday closer than Friday</dt><dd><b><a href="/stock/tsla">1 of 1, 30 Nov 2026</a>');
     expect(html).toContain('271');
+    // Friday's miss beside Sunday's, and the verdict from the numbers shown: |−362| vs |−271|
+    expect(html).toContain('Friday’s close missed');
+    expect(html).toContain('Sunday closer</a> by 91 bps');
   });
 
   it('taken, not graded: says it is graded at the open, never shows a miss', () => {
