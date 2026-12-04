@@ -144,7 +144,7 @@ export default async function Home() {
               <h2 id="rec">The record</h2>
               <p>
                 {graded.length} graded weekends across five stocks, {fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}. Each dot is one
-                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; the ringed dot is the latest. Each dot opens its weekend. &ldquo;
+                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; the ringed dot is the latest. &ldquo;
                 <RuleLink to="closer">Closer</RuleLink>&rdquo; counts weekends where Sunday&rsquo;s price was nearer the open than Friday&rsquo;s close; the
                 median miss ignores direction.
               </p>

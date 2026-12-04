@@ -10,9 +10,9 @@ export function StockKeys({ current, label }: { current?: Ticker; label: string 
       <ul>
         {DISPLAY_ORDER.map((t) => (
           <li key={t}>
-            <Link className="skey" href={`/stock/${stockSlug(t)}`} aria-current={t === current ? 'page' : undefined}>
+            <Link className="skey" href={`/stock/${stockSlug(t)}`} aria-current={t === current ? 'page' : undefined} aria-label={`${t}, ${NAMES[t]}`}>
               <b>{t}</b>
-              <span>{NAMES[t]}</span>
+              <span aria-hidden="true">{NAMES[t]}</span>
             </Link>
           </li>
         ))}

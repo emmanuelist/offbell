@@ -71,8 +71,10 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
               ) : (
                 <circle cx={cx} cy={cy + dy} r={rad} fill="var(--color-glow)" fillOpacity={0.72} />
               );
-              // Each mark opens its weekend; the pointer gets a wider target than the dot. Keyboard users reach
-              // the same pages from the stock pages' tables, so the marks stay out of the tab order.
+              // On the widest drawing, where the pointer is a mouse, each mark opens its weekend, with a wider target
+              // than the dot. Narrower drawings pack dots too close to tap one, so there they only carry the tooltip.
+              // Keyboard users reach the same pages from the stock pages' tables; the marks stay out of the tab order.
+              if (mode !== 'w') return <g key={g.monday}><title>{tip}</title>{mark}</g>;
               return (
                 <a key={g.monday} href={`/weekend/${g.monday}`} tabIndex={-1} className={last ? 'dot last' : 'dot'}>
                   <title>{tip}</title>
