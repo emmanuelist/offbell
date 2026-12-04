@@ -161,7 +161,22 @@ size and date range (AGENTS rule 5).
 }
 ```
 
-404 with `{ error }` when no weekend is stored for that Monday. The proof check on the weekend page fetches this,
+404 with `{ error }` when no weekend is stored for that Monday.
+
+`GET /weekends.json` (CORS open) answers every stored weekend, as stored, oldest first:
+
+```ts
+{
+  attribution: { data: string; reference: string; quotes?: string; measurement: string }; // quotes when any reading carries size
+  fingerprint: { algorithm: 'sha256'; of: string };                                       // the recipe, as above
+  count: number;                                                                         // weekends.length
+  first: string | null; last: string | null;                                             // first and last Mondays
+  weekends: WeekendDoc[];                                                                // one per Monday, oldest first
+}
+```
+
+503 with `{ error }` when the store can't be read. `src/lib/contract.ts` checks both responses against the shapes
+above field by field (`test/feed.test.ts` on real documents; `test/live/feed.live.test.ts` on production). The proof check on the weekend page fetches this,
 recomputes `sha256(canonical(weekend.{version, monday, capture, readAt, readingAt, readings}))` with WebCrypto, reads
 the memo transaction from `https://api.devnet.solana.com` (`getTransaction`, `jsonParsed`), and passes only when the
 memo is `offbell:v1:{monday}:{fingerprint}` for this Monday, the fingerprints are equal, the transaction succeeded with

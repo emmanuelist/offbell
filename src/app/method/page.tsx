@@ -323,6 +323,10 @@ export default async function MethodPage() {
               : `${T.live} of ${int(T.weekends)} stored weekends were captured live; the rest are recomputed.`}{' '}
             Every weekend says which it is.
           </p>
+          <p>
+            Every stored weekend, readings, grades, fingerprints and memos exactly as kept, is public as JSON at{' '}
+            <a href="/weekends.json">/weekends.json</a>, with the source credits, for anyone to check or build on.
+          </p>
         </>
       ),
     },
