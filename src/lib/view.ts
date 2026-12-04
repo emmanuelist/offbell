@@ -59,3 +59,26 @@ export function featuredFrom(doc: WeekendDoc, record: Record<Ticker, TickerRecor
     rows,
   };
 }
+
+/** One sentence on how a weekend went, from its own readings and grades: Offbell's measurement. */
+export function summaryOf(f: Featured, fmtBps: (b: number) => string): string {
+  const refused = f.rows.filter((r) => r.reading.status === 'refused').map((r) => r.ticker);
+  const all = refused.length === f.rows.length;
+  const ref = !refused.length ? '' : all ? ' Every reading was refused.' : ` ${list(refused)} ${refused.length === 1 ? 'was' : 'were'} refused.`;
+  if (all) return 'No reading was printed: every stock was refused, so nothing was graded.';
+  if (!f.graded) return `Read Sunday at 22:00 UTC, and graded at Monday’s open, 9:30 New York.${ref}`;
+  const g = f.rows.filter((r) => r.grade?.missBps != null);
+  if (!g.length) return `No stock was graded.${ref}`;
+  const closer = g.filter((r) => r.grade!.closer).length;
+  const widest = [...g].sort((a, b) => Math.abs(b.grade!.missBps!) - Math.abs(a.grade!.missBps!))[0];
+  return `Sunday’s price was nearer Monday’s open than Friday’s close for ${closer} of ${g.length} stocks. The widest miss was ${widest.ticker}, ${fmtBps(widest.grade!.missBps!)}.${ref}`;
+}
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+
+/** The weekends either side of `monday` among the stored ones, oldest first. */
+export function neighbours(mondays: string[], monday: string): { earlier: string | null; later: string | null } {
+  const sorted = [...mondays].sort();
+  const i = sorted.indexOf(monday);
+  return { earlier: i > 0 ? sorted[i - 1] : null, later: i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null };
+}

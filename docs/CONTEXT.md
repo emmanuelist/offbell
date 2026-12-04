@@ -35,6 +35,9 @@ touching an integration.
 Pool choice is a snapshot: re-rank by liquidity before relying on it, since new pools appear (the TSLAx leader was created 2026-02-11).
 
 ## Traps
+- Tailwind generates its `display: table` utility for any class named `table`, so a grid with that class shrinks to its content. The weekend table's class is `wtable` (fixed 2026-12-04; the homepage table was affected too).
+- Next 16.3+ instant navigations: a page that awaits `params` outside `<Suspense>` logs "URL data during prerendering". The weekend page keeps only the nav in the shell and streams the weekend behind a placeholder. Because of that, the first request to an unknown weekend returns 200 with the not-found page, `noindex` and a "Not found" title; Next serves 404 for that URL afterwards.
+- A metadata image route (`opengraph-image`, `twitter-image`) in a dynamic segment does not inherit the layout's `generateStaticParams`; export it from the image file too, or the image renders on every request.
 - Jupiter's keyless tier allows one quote per ~2 s. The capture takes 15 quotes (five stocks × three sizes) spaced 2.1 s, about 32 s, so the capture route's `maxDuration` is 300. A failed quote leaves that size's cost null; it never fails the reading.
 - Tradable-size costs can be negative. Jupiter routes across every pool, while the reference is the deepest pool's last price, so a small buy can fill below it. Live run 2026-12-04 ~01:15 UTC (after US hours, Thursday): $1k SPY −34.1, NVDA −17.6, QQQ −7.4, TSLA +26.0, AAPL +14.2 bps; $100k all positive (+31 to +235). The plate says "against" the pool price, not "over".
 - GeckoTerminal's free tier rate-limits at about 30 calls/minute and answers 429; back off and retry (hit during E-001). In a browser, check whether the 429 carries CORS headers before calling it a CORS bug.

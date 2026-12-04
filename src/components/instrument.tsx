@@ -31,7 +31,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
       <div className="screen">
         <div className="sbar">
           <span>
-            {f.graded ? 'Weekend of' : 'This weekend'} · closed {closedHours.toFixed(1)} h · {fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)}
+            {f.graded ? 'Weekend' : 'This weekend'} · closed {closedHours.toFixed(1)} h · {fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)}
           </span>
           <span className="live">{row.ticker}x · {row.name}</span>
         </div>

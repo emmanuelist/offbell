@@ -39,3 +39,13 @@ export const shortAddr = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 export const solscanTx = (sig: string) => `https://solscan.io/tx/${sig}`;
 export const geckoPool = (pool: string) => `https://www.geckoterminal.com/solana/pools/${pool}`;
 export const devnetTx = (sig: string) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
+
+/** "Fri 27 → Mon 30 Nov 2026", "Fri 30 Oct → Mon 2 Nov 2026", "Fri 31 Dec 2027 → Mon 3 Jan 2028". */
+export function fmtWeekend(monday: string, friday: string): string {
+  const [fd, fm, fy] = shortDateYear(friday);
+  const [md, mm, my] = shortDateYear(monday);
+  if (fy !== my) return `Fri ${fd} ${fm} ${fy} → Mon ${md} ${mm} ${my}`;
+  if (fm !== mm) return `Fri ${fd} ${fm} → Mon ${md} ${mm} ${my}`;
+  return `Fri ${fd} → Mon ${md} ${mm} ${my}`;
+}
+const shortDateYear = (ymd: string) => date.format(new Date(mondayIso(ymd))).split(' ');

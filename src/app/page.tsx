@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { Instrument } from '@/components/instrument';
-import { Logo } from '@/components/logo';
 import { RecordSwarm } from '@/components/record-swarm';
+import { SiteFoot, SiteNav } from '@/components/site-chrome';
 import { TickerProvider } from '@/components/ticker-context';
 import { WeekBar } from '@/components/week-bar';
-import { WeekendTable } from '@/components/weekend-table';
+import { BandNote, WeekendTable } from '@/components/weekend-table';
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
 import { bps, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, mondayIso, usd } from '@/lib/format';
 import { loadTrace, loadWeekends } from '@/lib/page-data';
@@ -38,13 +38,7 @@ export default async function Home() {
   return (
     <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'}>
       <div className="wrap">
-        <nav className="nav" aria-label="Main">
-          <Link className="brand" href="/" aria-label="Offbell, home"><Logo /></Link>
-          <ul>
-            <li><a href="#record">Record</a></li>
-            <li><a href="#method">Method</a></li>
-          </ul>
-        </nav>
+        <SiteNav />
 
         <header className="intro">
           <div>
@@ -75,14 +69,12 @@ export default async function Home() {
                 <h2 id="lw">{f.graded ? 'Last weekend, all five' : 'This weekend, all five'}</h2>
                 <p>
                   Read {fmtDayMonth(f.readingAt)}, {fmtUtc(f.readingAt)}
-                  {f.graded ? ` · graded ${fmtNy(f.monOpenAt)}` : ` · graded ${fmtNy(f.monOpenAt)}, at the open`}. Tap a row to put it on the instrument.
+                  {f.graded ? ` · graded ${fmtNy(f.monOpenAt)}` : ` · graded ${fmtNy(f.monOpenAt)}, at the open`}. Tap a row to put it on the instrument, or{' '}
+                  <Link href={`/weekend/${f.monday}`}>open this weekend&rsquo;s page</Link>.
                 </p>
               </div>
               <WeekendTable f={f} />
-              <p className="tnote">
-                Sunday and Open are moves against Friday&rsquo;s close. Missed by is Sunday&rsquo;s price against Monday&rsquo;s open: on the mark under 25 bps,
-                near 25&ndash;100, wide over 100.
-              </p>
+              <BandNote />
             </section>
           )}
 
@@ -101,7 +93,13 @@ export default async function Home() {
                         {DISPLAY_ORDER.filter((t) => rs.some((r) => r.t === t)).map((t, i) => (
                           <span key={t}>
                             {i ? '; ' : ''}
-                            <b>{t}</b> {rs.filter((r) => r.t === t).map((r) => fmtShortDate(mondayIso(r.monday))).join(', ')}
+                            <b>{t}</b>{' '}
+                            {rs.filter((r) => r.t === t).map((r, j) => (
+                              <span key={r.monday}>
+                                {j ? ', ' : ''}
+                                <Link href={`/weekend/${r.monday}`}>{fmtShortDate(mondayIso(r.monday))}</Link>
+                              </span>
+                            ))}
                           </span>
                         ))}
                         .
@@ -144,7 +142,10 @@ export default async function Home() {
               <RecordSwarm record={record} latest={latest?.monday ?? null} />
               {widest && Math.abs(widest.missBps) > 500 && (
                 <p className="rnote">
-                  Off the scale: <b>{widest.t}, weekend of {fmtShortDate(mondayIso(widest.monday))}, {bps(widest.missBps)}.</b> Friday closed at {usd(widest.friClose)},
+                  Off the scale:{' '}
+                  <b>
+                    {widest.t}, <Link href={`/weekend/${widest.monday}`}>weekend of {fmtShortDate(mondayIso(widest.monday))}</Link>, {bps(widest.missBps)}.
+                  </b> Friday closed at {usd(widest.friClose)},
                   Monday opened at {usd(widest.monOpen)}, and Sunday&rsquo;s price was {usd(widest.sunday)}. A weekend price only carries what was known by Sunday night.
                 </p>
               )}
@@ -157,18 +158,7 @@ export default async function Home() {
           </section>
         )}
 
-        <footer className="foot">
-          <p>
-            <b>
-              Data by{' '}
-              <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a>.
-            </b>{' '}
-            Onchain prices, candles, trades and pool depth for xStocks pools on Solana. Friday closes and Monday opens: Yahoo Finance chart data.
-          </p>
-          <p>
-            Readings, misses, bands, counts and corrections are <b>Offbell&rsquo;s own measurement</b>, not CoinGecko&rsquo;s. Weekend store read {fmtShortDate(readAt)}, {fmtUtc(readAt)}.
-          </p>
-        </footer>
+        <SiteFoot readAt={readAt} jupiter={latest?.readings.some((r) => r.size) ?? false} />
       </div>
     </TickerProvider>
   );

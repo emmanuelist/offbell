@@ -12,7 +12,7 @@ export function WeekendTable({ f }: { f: Featured }) {
     document.getElementById('instrument')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
   return (
-    <div className="table">
+    <div className="wtable">
       <div className="thead" aria-hidden="true">
         <span className="lbl">Stock</span>
         <span className="lbl">Sunday</span>
@@ -41,5 +41,14 @@ export function WeekendTable({ f }: { f: Featured }) {
         );
       })}
     </div>
+  );
+}
+
+export function BandNote() {
+  return (
+    <p className="tnote">
+      Sunday and Open are moves against Friday&rsquo;s close. Missed by is Sunday&rsquo;s price against Monday&rsquo;s open: on the mark under 25 bps,
+      near 25&ndash;100, wide over 100.
+    </p>
   );
 }
