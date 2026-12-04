@@ -39,7 +39,7 @@ _Last verified: 2026-12-04 17:40 UTC at 70eeff9 (this commit follows it)_
 - Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
 - Unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT)
-- Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument, and the stock chart, appear ~2.6–3.2 s after navigation on a cold, unthrottled load
+- Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, and once 5.8 s straight after a deploy (E-011)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
 - Not yet opened on a real phone over cellular (user)
