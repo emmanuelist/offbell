@@ -45,7 +45,7 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 - [ ] Proof check on the weekend page: recompute the fingerprint in the browser and compare with the devnet memo — done when the 6 Dec weekend verifies, and a tampered copy fails, in a test. Built 2026-12-04: four checks in the browser, `/weekend/{monday}/data.json`, tamper button; tampered copies fail in `test/verify.test.ts` on a real rehearsal memo. Waiting only on the 6 Dec memo to verify end to end
 - [x] Stock page `/stock/[ticker]`: every graded and refused weekend, the miss over time, pool and depth — done for all five at 375 and 1440 (E-010)
 - [x] Method page: the reading rule, maths, refusals, sources and their limits — done when every number on the homepage links to its rule (E-011)
-- [ ] Public JSON feed of all weekends with CoinGecko attribution — done when it validates against DATA_CONTRACTS.md shapes in a test
+- [x] Public JSON feed of all weekends with CoinGecko attribution — done when it validates against DATA_CONTRACTS.md shapes in a test (E-012)
 
 ### M3–M5
 - [ ] (placeholders)
