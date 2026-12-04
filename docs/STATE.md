@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-04 17:45 UTC at a525675 (this commit follows it)_
+_Last verified: 2026-12-04 19:10 UTC at c3c51c0 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** every buildable M1/M2 item is done; the rest waits on Sun 6 Dec 22:05 UTC (capture, size, memo, proof check) and Mon 7 Dec 15:00 UTC (grade). Before then, with the user's go-ahead: the M3 SVG label item (text ≥ 12 px on phones) or the README proof section
+**Next action:** every buildable M1/M2 item and the M3 chart-label item are done; the rest waits on Sun 6 Dec 22:05 UTC (capture, size, memo, proof check) and Mon 7 Dec 15:00 UTC (grade). Before then, with the user's go-ahead: the README proof section (M4), or the rest of the M3 UI pass (impeccable critique/polish, motion)
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -18,7 +18,8 @@ _Last verified: 2026-12-04 17:45 UTC at a525675 (this commit follows it)_
 | Stock pages `/stock/{tsla,nvda,qqq,spy,aapl}`: closer-than-Friday count with n and range, median Sunday vs Friday miss, chart and table of every weekend incl. refusals, pool with depth read live from CoinGecko, own share card; homepage record links to all five | all five 200 in production, 375/1440 screenshots, ui-audit 0 FAIL on TSLA and AAPL, `test/stock.test.ts`, 2026-12-04 | E-010 |
 | Method page `/method`: 13 rules, worked example recomputed from the latest graded weekend, totals from the record; every homepage figure links to its rule; nav Method opens it | production HTML + audit (method 52 PASS 0 FAIL, homepage 0 FAIL), 375/1440 screenshots, `test/method.test.ts`, 2026-12-04 | E-011 |
 | Public feed `/weekends.json`: all 65 weekends as stored, credits, fingerprint recipe, CORS open; checked field by field against DATA_CONTRACTS | production feed passes `test/live/feed.live.test.ts`; `test/feed.test.ts`, 2026-12-04 | E-012 |
-| Gate: lint (0 warnings), typecheck, 111 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | a525675 |
+| Chart labels ≥ 12 px at every width: trace and record drawn at six widths, one shown per container range; 12.0–18.3 px from 320 to 1920 in production, no text-size WARN in the audit (home, weekend, TSLA all 0 FAIL) | production measurement + ui-audit, 2026-12-04 | E-013 |
+| Gate: lint (0 warnings), typecheck, 111 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | c3c51c0 |
 | Proof check in the browser on weekends with a memo (four checks, tamper button) and public `/weekend/{monday}/data.json`; fingerprints recompute independently from it | E-009, 2026-12-04; 84 tests | b3601f7 |
 | Weekend store on Upstash Redis (D-014): every weekend read in two commands; 65 weekends rebuilt, record identical to E-006; production reads from it; rehearsal write/read-back on the real database | E-008, 2026-12-04 | 10741a9 |
 | Weekend pages `/weekend/{monday}`: all 65 stored weekends 200 in production, each with its own share card; summary, pager, instrument, table, how-it-was-recorded block; homepage links in | 65-of-65 production check, ui-audit 53 PASS 0 FAIL, `test/weekend-page.test.ts`, 2026-12-04 | E-007 |
@@ -40,7 +41,7 @@ _Last verified: 2026-12-04 17:45 UTC at a525675 (this commit follows it)_
 - Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
 - Unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT)
-- Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, and once 5.8 s straight after a deploy (E-011)
+- Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
 - Not yet opened on a real phone over cellular (user)

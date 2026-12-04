@@ -67,6 +67,8 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 - `ch` is the width of the current font's 0: Instrument Sans' is 0.666 em, the Arial fallback's 0.562 em. A `max-width` in `ch` changes when the font swaps, so widths are in `em` (2026-12-04).
 - `renderToString` puts `<!-- -->` between interpolated text nodes; strip them before asserting on visible text (test/instrument.test.tsx).
 - Yahoo's daily bars can show real, extreme gaps: NVDA closed at $125.53 on Fri 20 Nov 2026 and opened at $167.04 on Mon 23 Nov; NVDAx onchain agrees (≈$125.60 at Friday's close, $168 in the hour of Monday's open). Cross-check an outlier against the pool before calling it a data error (E-006).
+- SVG text scales with its viewBox: a chart with one fixed viewBox drew its labels at 7.7 px on a 320 px phone. The trace and record charts are drawn once per range in `src/components/chart-widths.ts`, each at its range's narrowest width, and the CSS container queries in `globals.css` show one, so text drawn at 12 never renders under 12 px. Change the widths and the container queries together. Anything else drawn in the SVG (dots, strokes) scales with the drawing, so the record chart sizes its dots relative to a reference width (E-013).
+- Measure SVG label sizes as `font-size × (rendered width ÷ viewBox width)` on the drawing that is visible (`display` not `none`). The hidden drawings are still in the DOM, and the audit's `waitForSelector` picks the first of them (2026-12-04).
 
 ## Environment
 | Var | Purpose | Where to get it |
