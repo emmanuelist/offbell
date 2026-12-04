@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Instrument } from '@/components/instrument';
+import { ProofCheck } from '@/components/proof-check';
 import { SiteFoot, SiteNav } from '@/components/site-chrome';
 import { TickerProvider } from '@/components/ticker-context';
 import { BandNote, WeekendTable } from '@/components/weekend-table';
 import { bps, devnetTx, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, fmtWeekend, int, mondayIso } from '@/lib/format';
 import { loadTraces } from '@/lib/page-data';
 import { buildRecord } from '@/lib/record';
+import { MEMO_PREFIX, WEEKEND_NS } from '@/lib/store';
 import site from '@/lib/site.json';
 import { fridayOf } from '@/lib/time';
 import { featuredFrom, neighbours, summaryOf } from '@/lib/view';
@@ -75,7 +77,7 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
 
         <header className="intro">
           <div>
-            <p className="kicker">Weekend · {live ? 'captured live' : 'recomputed'}</p>
+            <p className="kicker">{WEEKEND_NS === 'rehearsal' ? 'Rehearsal store, local only' : 'Weekend'} · {live ? 'captured live' : 'recomputed'}</p>
             <h1>{fmtWeekend(monday, fridayOf(monday))}</h1>
             <p className="lede">{summaryOf(f, bps)}</p>
           </div>
@@ -164,6 +166,7 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
                           Solana devnet memo, slot {int(doc.proof.slot)}
                         </a>
                         , {fmtDayMonth(doc.proof.blockTime)} {fmtUtc(doc.proof.blockTime)}.
+                        <ProofCheck monday={doc.monday} signature={doc.proof.signature} prefix={MEMO_PREFIX} />
                       </>
                     ) : live ? (
                       'Memo pending.'

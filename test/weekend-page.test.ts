@@ -54,3 +54,14 @@ describe('weekend date range', () => {
   it('across months', () => expect(fmtWeekend('2026-11-02', fridayOf('2026-11-02'))).toBe('Fri 30 Oct → Mon 2 Nov 2026'));
   it('across years', () => expect(fmtWeekend('2028-01-03', fridayOf('2028-01-03'))).toBe('Fri 31 Dec 2027 → Mon 3 Jan 2028'));
 });
+
+describe('JSON attribution', () => {
+  it('credits CoinGecko always, and Jupiter only when buying costs are present', async () => {
+    const { attributionFor } = await import('../src/lib/attribution');
+    const plain = attributionFor([{ ...base, readings: [tsla], grades: null, gradedAt: null }]);
+    expect(plain.data).toContain('Data by CoinGecko API');
+    expect(plain).not.toHaveProperty('quotes');
+    const sized = attributionFor([{ ...base, readings: [{ ...tsla, size: { at: '2026-11-29T22:04:00Z', via: 'jupiter', spotUsd: 1, costs: [] } }], grades: null, gradedAt: null }]);
+    expect(sized.quotes).toContain('Quotes powered by Jupiter (Metis)');
+  });
+});

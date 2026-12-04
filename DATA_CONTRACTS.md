@@ -149,6 +149,24 @@ count, median `abs(missBps)`, the refused weekends with reasons, the first and l
 and how many weekends were captured live versus recomputed. Every figure on screen shows its sample
 size and date range (AGENTS rule 5).
 
+## Public JSON
+
+`GET /weekend/{monday}/data.json` (CORS open) answers one stored weekend:
+
+```ts
+{
+  attribution: { data: string; reference: string; quotes?: string; measurement: string }; // quotes only when size is present
+  fingerprint: { algorithm: 'sha256'; of: string; memo: string | null };                // how to recompute it, and the memo if published
+  weekend: WeekendDoc;                                                                   // exactly as stored
+}
+```
+
+404 with `{ error }` when no weekend is stored for that Monday. The proof check on the weekend page fetches this,
+recomputes `sha256(canonical(weekend.{version, monday, capture, readAt, readingAt, readings}))` with WebCrypto, reads
+the memo transaction from `https://api.devnet.solana.com` (`getTransaction`, `jsonParsed`), and passes only when the
+memo is `offbell:v1:{monday}:{fingerprint}` for this Monday, the fingerprints are equal, the transaction succeeded with
+the signer `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs`, and its block time is before Monday's open.
+
 ## Jobs
 
 | Job | When (UTC) | Does | Idempotent by |

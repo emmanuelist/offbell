@@ -3,7 +3,7 @@
 import 'server-only';
 import { type CgDeps, getHourlyCandles, getPool, getTradesInRange } from './coingecko';
 import { COVERAGE, POOL_CREATED, TICKERS } from './coverage';
-import { canonicalJson, memoText, sha256Hex } from './fingerprint';
+import { fingerprintText, memoText, sha256Hex } from './fingerprint';
 import type { JupDeps } from './jupiter';
 import { grade } from './maths';
 import { LOOKBACK_HOURS, takeReading, unavailable } from './reading';
@@ -26,8 +26,7 @@ const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 /** The part of a weekend document the devnet memo commits to. Grades and proof come later. */
 export function fingerprintOf(doc: Pick<WeekendDoc, 'version' | 'monday' | 'capture' | 'readAt' | 'readingAt' | 'readings'>): string {
-  const { version, monday, capture, readAt, readingAt: at, readings } = doc;
-  return sha256Hex(canonicalJson({ version, monday, capture, readAt, readingAt: at, readings }));
+  return sha256Hex(fingerprintText(doc));
 }
 
 /** Takes the five readings for a weekend live: Friday closes from Yahoo, then candles, last trade and depth from CoinGecko. */

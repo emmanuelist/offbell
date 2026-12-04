@@ -1,0 +1,254 @@
+{
+  "source": "upstash redis key rehearsal:2026-11-30 (written by test/live/rehearsal.live.test.ts)",
+  "capturedAt": "2026-12-04T12:42:14.502Z",
+  "status": 200,
+  "body": {
+    "version": 1,
+    "monday": "2026-11-30",
+    "capture": "live",
+    "readAt": "2026-12-04T12:35:23Z",
+    "readingAt": "2026-11-29T22:00:00Z",
+    "readings": [
+      {
+        "ticker": "TSLA",
+        "poolRef": {
+          "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "dex": "Raydium CLMM",
+          "name": "TSLAx / USDC"
+        },
+        "friClose": {
+          "price": 400,
+          "at": "2026-11-27T18:00:00Z",
+          "source": "yahoo"
+        },
+        "lastTrade": {
+          "at": "2026-11-29T21:59:27Z",
+          "priceUsd": 403.76712742283337,
+          "volumeUsd": 0.033702442125983896,
+          "txHash": "2b2rm6PUMzFeS2E2mms8E6cWHE1P8NFditQgzp6Jnr9J734icjKkELRm4DGccHNjsnxhgpJEVC41cHxcu2JBUP1q"
+        },
+        "depthUsd": 2040452.7842,
+        "volume24hUsd": 2153439.40784708,
+        "status": "taken",
+        "price": 403.7671274228333,
+        "candleAt": "2026-11-29T21:00:00Z",
+        "candleVolumeUsd": 29221.162620747484,
+        "impliedBps": 94.17818557083235,
+        "size": {
+          "at": "2026-12-04T12:34:39Z",
+          "via": "jupiter",
+          "spotUsd": 419.59968895155765,
+          "costs": [
+            {
+              "usd": 1000,
+              "costBps": -12.42745916412491
+            },
+            {
+              "usd": 10000,
+              "costBps": -6.857042239479805
+            },
+            {
+              "usd": 100000,
+              "costBps": 67.14770487177502
+            }
+          ]
+        }
+      },
+      {
+        "ticker": "NVDA",
+        "poolRef": {
+          "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "dex": "Raydium CLMM",
+          "name": "NVDAx / USDC"
+        },
+        "friClose": {
+          "price": 150.49000549316406,
+          "at": "2026-11-27T18:00:00Z",
+          "source": "yahoo"
+        },
+        "lastTrade": {
+          "at": "2026-11-29T21:59:39Z",
+          "priceUsd": 150.24533717445198,
+          "volumeUsd": 0.2700674960244492,
+          "txHash": "rPWH7AKeiVumB1cCczfFCyXGS3FDv3kP6PpvhbkUcndg7c4WdbPzH44Tt3p6vJohGBqdrAM6QU6kyTS71FKhHMX"
+        },
+        "depthUsd": 2462245.8821,
+        "volume24hUsd": 5003084.80071439,
+        "status": "taken",
+        "price": 150.24533717445198,
+        "candleAt": "2026-11-29T21:00:00Z",
+        "candleVolumeUsd": 128769.0044984633,
+        "impliedBps": -16.25811082339279,
+        "size": {
+          "at": "2026-12-04T12:34:51Z",
+          "via": "jupiter",
+          "spotUsd": 144.70966986053068,
+          "costs": [
+            {
+              "usd": 1000,
+              "costBps": -30.684802962930302
+            },
+            {
+              "usd": 10000,
+              "costBps": -25.832238776387626
+            },
+            {
+              "usd": 100000,
+              "costBps": 66.61730579427427
+            }
+          ]
+        }
+      },
+      {
+        "ticker": "SPY",
+        "poolRef": {
+          "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "dex": "Raydium CLMM",
+          "name": "SPYx / USDC"
+        },
+        "friClose": {
+          "price": 728.3200073242188,
+          "at": "2026-11-27T18:00:00Z",
+          "source": "yahoo"
+        },
+        "lastTrade": {
+          "at": "2026-11-29T21:58:27Z",
+          "priceUsd": 737.5315385454844,
+          "volumeUsd": 4.959855344826069,
+          "txHash": "HZA1y2QYw1ZQ7UpRsUGKpGRBEX1xFTexHiwUNSrD5e2sVmtFXX9PfUh3CBKN68oySnWaiQyn5Jq7HgairD42nzx"
+        },
+        "depthUsd": 1966945.2422,
+        "volume24hUsd": 433576.684519605,
+        "status": "taken",
+        "price": 737.5315385454844,
+        "candleAt": "2026-11-29T21:00:00Z",
+        "candleVolumeUsd": 14706.555873256537,
+        "impliedBps": 126.47642696385519,
+        "size": {
+          "at": "2026-12-04T12:34:59Z",
+          "via": "jupiter",
+          "spotUsd": 743.0171560181482,
+          "costs": [
+            {
+              "usd": 1000,
+              "costBps": -17.034293621567276
+            },
+            {
+              "usd": 10000,
+              "costBps": -7.872395512822372
+            },
+            {
+              "usd": 100000,
+              "costBps": 46.59035197252636
+            }
+          ]
+        }
+      },
+      {
+        "ticker": "QQQ",
+        "poolRef": {
+          "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "dex": "Raydium CLMM",
+          "name": "QQQx / USDC"
+        },
+        "friClose": {
+          "price": 650.989990234375,
+          "at": "2026-11-27T18:00:00Z",
+          "source": "yahoo"
+        },
+        "lastTrade": {
+          "at": "2026-11-29T21:54:52Z",
+          "priceUsd": 658.5761923062047,
+          "volumeUsd": 605.1542302274732,
+          "txHash": "3DUoA13jg3vAbh1egWHMyfXarwTNZaSzRk3QAUS1JuSk375kUbeL2L836ki4Cgk7RpPTRroAu8MUwt7ManCK16RZ"
+        },
+        "depthUsd": 2339127.0476,
+        "volume24hUsd": 707854.688806411,
+        "status": "taken",
+        "price": 658.5761923062047,
+        "candleAt": "2026-11-29T21:00:00Z",
+        "candleVolumeUsd": 22006.77984678223,
+        "impliedBps": 116.53331365507613,
+        "size": {
+          "at": "2026-12-04T12:35:09Z",
+          "via": "jupiter",
+          "spotUsd": 665.1183757985207,
+          "costs": [
+            {
+              "usd": 1000,
+              "costBps": -15.798938535432905
+            },
+            {
+              "usd": 10000,
+              "costBps": -6.6437482283754346
+            },
+            {
+              "usd": 100000,
+              "costBps": 75.85875790376394
+            }
+          ]
+        }
+      },
+      {
+        "ticker": "AAPL",
+        "poolRef": {
+          "pool": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+          "dex": "Raydium CLMM",
+          "name": "AAPLx / USDC"
+        },
+        "friClose": {
+          "price": 358.5400085449219,
+          "at": "2026-11-27T18:00:00Z",
+          "source": "yahoo"
+        },
+        "lastTrade": {
+          "at": "2026-11-29T21:52:55Z",
+          "priceUsd": 359.4907956657012,
+          "volumeUsd": 0.091605444551534,
+          "txHash": "5Q74TowLDZ6zUMerRrLajM6DpnpTtVkr78ryGR2mVNmfBConpRqLFp1dMk9BfoVUCNM86fE8KuiLMR8Fg38aivD8"
+        },
+        "depthUsd": 307055.6759,
+        "volume24hUsd": 111017.690609929,
+        "status": "taken",
+        "price": 359.49079566570117,
+        "candleAt": "2026-11-29T21:00:00Z",
+        "candleVolumeUsd": 7081.484190560337,
+        "impliedBps": 26.518299161031322,
+        "size": {
+          "at": "2026-12-04T12:35:17Z",
+          "via": "jupiter",
+          "spotUsd": 349.5808593115462,
+          "costs": [
+            {
+              "usd": 1000,
+              "costBps": -10.268708313051489
+            },
+            {
+              "usd": 10000,
+              "costBps": -8.635614714042061
+            },
+            {
+              "usd": 100000,
+              "costBps": 187.33929401257842
+            }
+          ]
+        }
+      }
+    ],
+    "fingerprint": "ba09c5976fa42e7bcaaf51d39db6458902f03372958f80f0eab3a22e3382b90e",
+    "proof": {
+      "network": "devnet",
+      "signature": "3tt3wJuxRu6sXzX4ZbmDreHUaaoQi7ezdRJctJfUHufx8N5zdWsB118irs1kPmuUPt2CpTmrcHZduv5Uk1qFbAK4",
+      "memo": "rehearsal:offbell:v1:2026-11-30:ba09c5976fa42e7bcaaf51d39db6458902f03372958f80f0eab3a22e3382b90e",
+      "slot": 529387082,
+      "blockTime": "2026-12-04T12:41:32Z"
+    },
+    "grades": null,
+    "gradedAt": null
+  }
+}

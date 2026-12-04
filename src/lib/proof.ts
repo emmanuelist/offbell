@@ -16,8 +16,9 @@ import {
 } from '@solana/kit';
 import { getAddMemoInstruction } from '@solana-program/memo';
 import type { Proof } from './types';
+import { DEVNET_RPC } from './verify';
 
-export const DEVNET_RPC = 'https://api.devnet.solana.com';
+export { DEVNET_RPC };
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 

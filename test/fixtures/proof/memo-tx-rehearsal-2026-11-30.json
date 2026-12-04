@@ -1,0 +1,74 @@
+{
+  "source": "https://api.devnet.solana.com getTransaction(3tt3wJuxRu6sXzX4ZbmDreHUaaoQi7ezdRJctJfUHufx8N5zdWsB118irs1kPmuUPt2CpTmrcHZduv5Uk1qFbAK4, {encoding:jsonParsed, maxSupportedTransactionVersion:0, commitment:confirmed})",
+  "capturedAt": "2026-12-04T12:42:14.504Z",
+  "status": 200,
+  "body": {
+    "jsonrpc": "2.0",
+    "result": {
+      "blockTime": 1796388092,
+      "meta": {
+        "computeUnitsConsumed": 287,
+        "costUnits": 1339,
+        "err": null,
+        "fee": 5000,
+        "innerInstructions": [],
+        "logMessages": [
+          "Program Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH invoke [1]",
+          "Program log: Memo (len 96)",
+          "Program log: rehearsal:offbell:v1:2026-11-30:ba09c5976fa42e7bcaaf51d39db6458902f03372958f80f0eab3a22e3382b90e",
+          "Program Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH consumed 287 of 200000 compute units",
+          "Program Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH success"
+        ],
+        "postBalances": [
+          4999990000,
+          1141440
+        ],
+        "postTokenBalances": [],
+        "preBalances": [
+          4999995000,
+          1141440
+        ],
+        "preTokenBalances": [],
+        "rewards": [],
+        "status": {
+          "Ok": null
+        }
+      },
+      "slot": 529387082,
+      "transaction": {
+        "message": {
+          "accountKeys": [
+            {
+              "pubkey": "H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs",
+              "signer": true,
+              "source": "transaction",
+              "writable": true
+            },
+            {
+              "pubkey": "Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH",
+              "signer": false,
+              "source": "transaction",
+              "writable": false
+            }
+          ],
+          "addressTableLookups": [],
+          "instructions": [
+            {
+              "parsed": "rehearsal:offbell:v1:2026-11-30:ba09c5976fa42e7bcaaf51d39db6458902f03372958f80f0eab3a22e3382b90e",
+              "program": "spl-memo",
+              "programId": "Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH",
+              "stackHeight": 1
+            }
+          ],
+          "recentBlockhash": "EhBFGpKSt9WmPLq2grbbKLo5MRq1RTxPA6uCJ3F5xWhC"
+        },
+        "signatures": [
+          "3tt3wJuxRu6sXzX4ZbmDreHUaaoQi7ezdRJctJfUHufx8N5zdWsB118irs1kPmuUPt2CpTmrcHZduv5Uk1qFbAK4"
+        ]
+      },
+      "transactionIndex": 33,
+      "version": 0
+    },
+    "id": 1
+  }
+}

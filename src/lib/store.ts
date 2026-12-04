@@ -60,4 +60,12 @@ export function kvStoreAt(ns: string, db: () => KvLike = kv): WeekendStore & { r
   };
 }
 
-export const weekendStore = kvStoreAt('weekends');
+/**
+ * Development only: `OFFBELL_STORE_NAMESPACE=rehearsal npm run dev` shows the rehearsal store, to check pages against a
+ * real rehearsal reading and its real devnet memo. Production builds always use `weekends`.
+ */
+export const WEEKEND_NS = process.env.NODE_ENV === 'development' && process.env.OFFBELL_STORE_NAMESPACE === 'rehearsal' ? 'rehearsal' : 'weekends';
+/** Rehearsal memos are prefixed `rehearsal:` so they can never pass as a live proof. */
+export const MEMO_PREFIX = WEEKEND_NS === 'rehearsal' ? 'rehearsal:' : '';
+
+export const weekendStore = kvStoreAt(WEEKEND_NS);
