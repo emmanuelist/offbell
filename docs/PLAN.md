@@ -39,7 +39,7 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 Alerts · all xStocks and other issuers · holidays and overnight sessions · pool confidence score · embeddable widget and paid API
 
 ### M2 · Core claim (D-012)
-- [ ] Tradable size at capture: Jupiter quotes for buying $1k, $10k, $100k at the Sunday reading, stored in the fingerprinted reading and shown on the instrument — done when the 6 Dec live capture carries them and the page shows them. **Ships before Sun 6 Dec 22:05 UTC**
+- [ ] Tradable size at capture: Jupiter quotes for buying $1k, $10k, $100k at the Sunday reading, stored in the fingerprinted reading and shown on the instrument — done when the 6 Dec live capture carries them and the page shows them. **Ships before Sun 6 Dec 22:05 UTC**. Built and deployed 2026-12-04 (6678902); live quotes for all five stocks verified by `npm run test:live` 2026-12-04. Waiting only on the 6 Dec capture
 - [ ] Refusal shown live — done when a live capture refuses a stock (stale or thin) and the page shows REFUSED with the reason (observed, not staged)
 - [ ] Weekend page `/weekend/[monday]`, permanent, all five stocks, share card per weekend — done when every stored weekend has a 200 page and its own preview image
 - [ ] Proof check on the weekend page: recompute the fingerprint in the browser and compare with the devnet memo — done when the 6 Dec weekend verifies, and a tampered copy fails, in a test

@@ -36,6 +36,7 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 
 ## Traps
 - Jupiter's keyless tier allows one quote per ~2 s. The capture takes 15 quotes (five stocks × three sizes) spaced 2.1 s, about 32 s, so the capture route's `maxDuration` is 300. A failed quote leaves that size's cost null; it never fails the reading.
+- Tradable-size costs can be negative. Jupiter routes across every pool, while the reference is the deepest pool's last price, so a small buy can fill below it. Live run 2026-12-04 ~01:15 UTC (after US hours, Thursday): $1k SPY −34.1, NVDA −17.6, QQQ −7.4, TSLA +26.0, AAPL +14.2 bps; $100k all positive (+31 to +235). The plate says "against" the pool price, not "over".
 - GeckoTerminal's free tier rate-limits at about 30 calls/minute and answers 429; back off and retry (hit during E-001). In a browser, check whether the 429 carries CORS headers before calling it a CORS bug.
 - Yahoo daily bars are stamped at the session open (13:30 or 14:30 UTC depending on US daylight saving), while GeckoTerminal hourly candles start on the hour. Align with `floor(open / 3600) * 3600 − 3600` for the last full hour before the open; matching exact timestamps returns zero rows (E-001, first run).
 - xStocks trade through US holidays and weekends with real volume: TSLAx did $637k in the 4-hour Sunday bucket starting 2026-11-29 16:00 UTC. Thin names (AAPLx) go hours with little volume, so every reading needs its last-trade age.

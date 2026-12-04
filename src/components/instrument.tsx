@@ -167,7 +167,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
         </div>
         {taken && r.size && (
           <div className="sizerow">
-            <dt className="lbl">Cost to buy, over the pool price</dt>
+            <dt className="lbl">Buying, against the pool price</dt>
             <dd>
               <b>
                 {r.size.costs.map((c, i) => (

@@ -49,7 +49,7 @@ describe('Instrument states', () => {
     const size = await takeSize(COVERAGE.TSLA.mint, 420.83486794, { fetch: jupSources, sleep: async () => {}, at: () => '2026-11-29T22:04:00Z' });
     const doc: WeekendDoc = { ...base, monday: '2026-11-30', capture: 'live', readingAt: '2026-11-29T22:00:00Z', readings: [{ ...tsla, size }], grades: null, gradedAt: null };
     const html = render(doc, '2026-11-29T23:00:00Z');
-    expect(html).toContain('Cost to buy, over the pool price');
+    expect(html).toContain('Buying, against the pool price');
     expect(html.replace(/<[^>]+>/g, '')).toContain('$1K +33 bps · $10K +37 bps · $100K +112 bps');
     expect(html).toContain('Quotes powered by Jupiter (Metis)');
     expect(html).toContain('22:04 UTC');

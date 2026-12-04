@@ -14,5 +14,11 @@ describe('live capture, weekend of Mon 30 Nov 2026', () => {
     expect(tsla.price).toBeCloseTo(403.77, 1);
     expect(tsla.friClose.price).toBeCloseTo(400, 2);
     expect(doc.fingerprint).toBe(fingerprintOf(doc));
-  }, 60_000);
+    // Tradable size (D-012): Jupiter quotes taken now, against the pool price read in the same run.
+    console.log(doc.readings.map((r) => `${r.ticker} ${r.size?.costs.map((c) => `${c.usd}:${c.costBps?.toFixed(1) ?? 'null'}`).join(' ')}`).join('\n'));
+    for (const r of doc.readings) {
+      expect(r.size?.via).toBe('jupiter');
+      expect(r.size!.costs[0].costBps).not.toBeNull();
+    }
+  }, 120_000);
 });
