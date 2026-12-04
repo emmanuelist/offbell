@@ -4,8 +4,10 @@ import 'server-only';
 import { type CgDeps, getHourlyCandles, getPool, getTradesInRange } from './coingecko';
 import { COVERAGE, POOL_CREATED, TICKERS } from './coverage';
 import { canonicalJson, memoText, sha256Hex } from './fingerprint';
+import type { JupDeps } from './jupiter';
 import { grade } from './maths';
 import { LOOKBACK_HOURS, takeReading, unavailable } from './reading';
+import { takeSize } from './size';
 import type { WeekendStore } from './store';
 import { fridayCloseAt, fridayOf, mondayOpenAt, readingAt } from './time';
 import type { Grade, Proof, Reading, WeekendDoc } from './types';
@@ -14,6 +16,7 @@ import { barOn, getDailyBars } from './yahoo';
 export interface JobDeps {
   cg?: CgDeps;
   fetch?: typeof fetch; // Yahoo
+  jup?: JupDeps; // Jupiter quotes for tradable size
   now?: () => Date;
 }
 
@@ -53,7 +56,12 @@ export async function takeLiveReadings(monday: string, deps: JobDeps = {}): Prom
         getHourlyCandles(poolRef.pool, at, LOOKBACK_HOURS, deps.cg),
         getTradesInRange(poolRef.pool, windowStart, lastSecond, 10, deps.cg),
       ]);
-      readings.push(takeReading({ ticker, poolRef, friClose, readingAt: at, candles: ohlcv.data.attributes.ohlcv_list, trades, pool }));
+      const reading = takeReading({ ticker, poolRef, friClose, readingAt: at, candles: ohlcv.data.attributes.ohlcv_list, trades, pool });
+      if (reading.status === 'taken') {
+        const spot = Number(pool.data.attributes.base_token_price_usd);
+        reading.size = await takeSize(poolRef.mint, Number.isFinite(spot) && spot > 0 ? spot : null, { ...deps.jup, at: () => iso(now()) });
+      }
+      readings.push(reading);
     } catch (e) {
       readings.push(unavailable({ ticker, poolRef, friClose }, msg(e)));
     }

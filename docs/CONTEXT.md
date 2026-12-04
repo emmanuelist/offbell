@@ -22,6 +22,7 @@ touching an integration.
 | `@solana/kit` + `@solana-program/memo` | 8.6.0 + 0.16.0 | `createKeyPairSignerFromPrivateKeyBytes`, `createSolanaRpc(devnet(url))`, `pipe(createTransactionMessage({version:0}), setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash, appendTransactionMessageInstruction(getAddMemoInstruction({ memo })))`, `signTransactionMessageWithSigners`, `getBase64EncodedWireTransaction`, `rpc.sendTransaction`, `getSignatureStatuses`, `getBlockTime` | installed types + typecheck; first real memo confirmed 2026-12-03 (E-005). A memo costs 5000 lamports |
 | `@vercel/schedules` | 0.0.3 | installed for types only; jobs use path targets (D-010) | installed types, 2026-12-03 |
 | Yahoo chart API (reference prices, unofficial) | — | `GET https://query1.finance.yahoo.com/v8/finance/chart/{SYM}?interval=1d&range=1y` with a browser User-Agent → `chart.result[0].timestamp[]` (session open time, UTC) and `indicators.quote[0].open/close[]` | called 2026-12-03 (E-001). Stooq refused bots (JS challenge) |
+| Jupiter swap quote (Metis v1, keyless) | — (HTTP) | `GET https://api.jup.ag/swap/v1/quote?inputMint={USDC}&outputMint={xStock mint}&amount={usd×1e6}&slippageBps=50` → `inAmount`, `outAmount` (raw strings). USDC has 6 decimals, xStocks 8. Keyless limit 0.5 RPS on a 60 s sliding window, 429 when exceeded, `x-ratelimit-*` headers; quotes spaced 2.1 s. `priceImpactPct` has no documented unit, so it is unused. `lite-api.jup.ag` is being retired; v1 is superseded by v2 (D-013). Terms: credit "Quotes powered by Jupiter (Metis)"; only our computed `costBps` is stored or shown, never the raw quote | called 2026-12-04, fixtures test/fixtures/jupiter (TSLAx $1k/$10k/$100k: +33/+37/+112 bps over the pool price) |
 
 ## Tokens and pools (Solana mainnet)
 | Ticker | Mint | Deepest USDC pool (2026-12-03) | Liquidity |
@@ -34,6 +35,7 @@ touching an integration.
 Pool choice is a snapshot: re-rank by liquidity before relying on it, since new pools appear (the TSLAx leader was created 2026-02-11).
 
 ## Traps
+- Jupiter's keyless tier allows one quote per ~2 s. The capture takes 15 quotes (five stocks × three sizes) spaced 2.1 s, about 32 s, so the capture route's `maxDuration` is 300. A failed quote leaves that size's cost null; it never fails the reading.
 - GeckoTerminal's free tier rate-limits at about 30 calls/minute and answers 429; back off and retry (hit during E-001). In a browser, check whether the 429 carries CORS headers before calling it a CORS bug.
 - Yahoo daily bars are stamped at the session open (13:30 or 14:30 UTC depending on US daylight saving), while GeckoTerminal hourly candles start on the hour. Align with `floor(open / 3600) * 3600 − 3600` for the last full hour before the open; matching exact timestamps returns zero rows (E-001, first run).
 - xStocks trade through US holidays and weekends with real volume: TSLAx did $637k in the 4-hour Sunday bucket starting 2026-11-29 16:00 UTC. Thin names (AAPLx) go hours with little volume, so every reading needs its last-trade age.

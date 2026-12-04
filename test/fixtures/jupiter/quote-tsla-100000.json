@@ -1,0 +1,90 @@
+{
+  "source": "https://api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB&amount=100000000000&slippageBps=50&restrictIntermediateTokens=true",
+  "capturedAt": "2026-12-04T00:05:53.592Z",
+  "status": 200,
+  "body": {
+    "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "inAmount": "100000000000",
+    "outputMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "outAmount": "23500183628",
+    "otherAmountThreshold": "23382682710",
+    "swapMode": "ExactIn",
+    "slippageBps": 50,
+    "platformFee": null,
+    "priceImpactPct": "0.0096782840664221064455363687",
+    "routePlan": [
+      {
+        "swapInfo": {
+          "ammKey": "7hSCMWNJXhpJX213XhzZR7aDD4hfMnbYQtB24qHXDA28",
+          "label": "Denali",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "inAmount": "24000000000",
+          "outAmount": "56506172",
+          "updateContextSlot": "477165929"
+        },
+        "percent": 24,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "4hZm9mBGP4A8hXM9TB7DnfqfYT7qrXr58q8jYXcXLDo3",
+          "label": "Whirlpool",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "inAmount": "12000000000",
+          "outAmount": "28278128",
+          "updateContextSlot": "477160883"
+        },
+        "percent": 12,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8k2c9Kiavx5pbWc2dmzhL7vFp11sLgMcKFfSueq8haAh",
+          "label": "Meteora DLMM",
+          "inputMint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "outputMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "inAmount": "84784300",
+          "outAmount": "8465360250",
+          "updateContextSlot": "477164723"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+          "label": "Raydium CLMM",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "inAmount": "64000000000",
+          "outAmount": "15034823378",
+          "updateContextSlot": "477165889"
+        },
+        "percent": 64,
+        "bps": null
+      }
+    ],
+    "contextSlot": 477165932,
+    "timeTaken": 0.022695898,
+    "swapUsdValue": "99916.525046902100000",
+    "mostReliableAmmsQuoteReport": {
+      "info": {
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "100112960200",
+        "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF": "23382075077",
+        "4hZm9mBGP4A8hXM9TB7DnfqfYT7qrXr58q8jYXcXLDo3": "226016715"
+      }
+    },
+    "longtailMarketQuoteReport": null,
+    "useIncurredSlippageForQuoting": null,
+    "useRewards": null,
+    "loadedLongtailToken": false,
+    "instructionVersion": null,
+    "transactionVersion": 0,
+    "additionalIntermediateTokens": [
+      "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+      "BjcRmwm8e25RgjkyaFE56fc7bxRgGPw96JUkXRJFEroT"
+    ]
+  }
+}

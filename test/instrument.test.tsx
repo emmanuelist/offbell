@@ -8,8 +8,10 @@ import { COVERAGE } from '../src/lib/coverage';
 import { grade } from '../src/lib/maths';
 import { takeReading } from '../src/lib/reading';
 import { buildRecord } from '../src/lib/record';
+import { takeSize } from '../src/lib/size';
 import type { OhlcvBody, TradesBody, WeekendDoc } from '../src/lib/types';
 import { featuredFrom } from '../src/lib/view';
+import { jupSources } from './jupiter-sources';
 import { fixture } from './load';
 
 const ohlcv = (n: string) => fixture<OhlcvBody>(`coingecko/${n}`).body.data.attributes.ohlcv_list;
@@ -41,6 +43,22 @@ describe('Instrument states', () => {
     expect(html).toContain('This weekend');
     expect(html).toContain('Memo pending');
     expect(html).not.toContain('bps missed');
+  });
+
+  it('taken with tradable size: shows the three costs, the quote time and the Jupiter credit, never the raw quote', async () => {
+    const size = await takeSize(COVERAGE.TSLA.mint, 420.83486794, { fetch: jupSources, sleep: async () => {}, at: () => '2026-11-29T22:04:00Z' });
+    const doc: WeekendDoc = { ...base, monday: '2026-11-30', capture: 'live', readingAt: '2026-11-29T22:00:00Z', readings: [{ ...tsla, size }], grades: null, gradedAt: null };
+    const html = render(doc, '2026-11-29T23:00:00Z');
+    expect(html).toContain('Cost to buy, over the pool price');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('$1K +33 bps · $10K +37 bps · $100K +112 bps');
+    expect(html).toContain('Quotes powered by Jupiter (Metis)');
+    expect(html).toContain('22:04 UTC');
+    expect(html).not.toContain('236853084');
+  });
+
+  it('recomputed weekends carry no size row', () => {
+    const doc: WeekendDoc = { ...base, monday: '2026-11-30', capture: 'recomputed', readingAt: '2026-11-29T22:00:00Z', readings: [tsla], grades: null, gradedAt: null };
+    expect(render(doc, '2026-11-29T23:00:00Z')).not.toContain('Jupiter');
   });
 
   it('refused: says REFUSED with the reason, never a price', () => {

@@ -2,6 +2,7 @@
 // The signature component (D-006): one weekend on a dark screen set into a grey casing. Friday's close,
 // Sunday's reading and Monday's open as readouts; the trace between them; the miss in red; five keys to
 // change stock; and a plate saying where every number came from.
+import { Fragment } from 'react';
 import { DISPLAY_ORDER } from '@/lib/coverage';
 import {
   bps, compactUsd, devnetTx, direction, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, geckoPool, int, pctFromBps, shortAddr, solscanTx, usd,
@@ -164,6 +165,24 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           <dt className="lbl">Record</dt>
           <dd><b>Closer than Friday&rsquo;s close {row.record.closer} of {row.record.graded}</b></dd>
         </div>
+        {taken && r.size && (
+          <div className="sizerow">
+            <dt className="lbl">Cost to buy, over the pool price</dt>
+            <dd>
+              <b>
+                {r.size.costs.map((c, i) => (
+                  <Fragment key={c.usd}>
+                    {i ? ' · ' : ''}
+                    <span>{compactUsd(c.usd)} {c.costBps == null ? 'no quote' : bps(c.costBps)}</span>
+                  </Fragment>
+                ))}
+              </b>
+              <small>
+                Quoted {fmtUtc(r.size.at)}. Quotes powered by Jupiter (Metis); the costs are Offbell&rsquo;s computation.
+              </small>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
   );

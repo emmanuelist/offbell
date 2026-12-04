@@ -256,4 +256,7 @@
 
 @layer components {
   .plate dl, .plate dd { margin: 0; }
+  .plate .sizerow { grid-column: 1 / -1; padding-top: 0.625rem; border-top: 1px solid var(--color-divider); }
+  .plate .sizerow b span { white-space: nowrap; }
+  .plate .sizerow small { display: block; margin-top: 0.25rem; font-size: var(--text-small); color: var(--color-text-muted); }
 }

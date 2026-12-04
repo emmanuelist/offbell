@@ -19,6 +19,8 @@ export interface Reading {
   lastTrade: { at: Iso; priceUsd: number; volumeUsd: number; txHash: string } | null;
   depthUsd: number | null;
   volume24hUsd: number | null;
+  /** Tradable size: live captures from 6 Dec 2026, taken readings only (D-012, D-013). */
+  size?: { at: Iso; via: 'jupiter'; spotUsd: number | null; costs: { usd: number; costBps: number | null }[] };
 }
 
 export interface Grade {

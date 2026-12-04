@@ -6,7 +6,7 @@ import { writeMemo } from '@/lib/proof';
 import { blobStore } from '@/lib/store';
 import { upcomingMonday } from '@/lib/time';
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 export async function POST(request: Request) {
   if (!authorized(request)) return new Response('Unauthorized', { status: 401 });

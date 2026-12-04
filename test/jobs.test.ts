@@ -7,6 +7,7 @@ import { backfillWeekends, fingerprintOf, mondaysBetween, poolExisted, runCaptur
 import type { WeekendStore } from '../src/lib/store';
 import type { Proof, WeekendDoc } from '../src/lib/types';
 import { fixture, fixtureFetch } from './load';
+import { jupSources } from './jupiter-sources';
 
 const MONDAY = '2026-11-30';
 const TSLA = COVERAGE.TSLA.pool;
@@ -16,7 +17,7 @@ const sources = fixtureFetch({
   [`pools/${TSLA}`]: fixture('coingecko/pool-tsla'),
   'chart/TSLA': fixture('yahoo/yahoo-tsla-2026-11-30'),
 });
-const deps = (nowIso: string) => ({ cg: { fetch: sources, apiKey: 'test', sleep: async () => {} }, fetch: sources, now: () => new Date(nowIso) });
+const deps = (nowIso: string) => ({ cg: { fetch: sources, apiKey: 'test', sleep: async () => {} }, fetch: sources, jup: { fetch: jupSources, sleep: async () => {} }, now: () => new Date(nowIso) });
 
 function memoryStore(): WeekendStore & { docs: Map<string, WeekendDoc>; writes: number } {
   const docs = new Map<string, WeekendDoc>();
@@ -47,6 +48,18 @@ describe('takeLiveReadings', () => {
       expect(r.refusal?.detail).toMatch(/No fixture/);
     }
     expect(doc.fingerprint).toBe(fingerprintOf(doc));
+  });
+
+  it('records tradable size for a taken reading, inside the fingerprint, and none for a refused one', async () => {
+    const doc = await takeLiveReadings(MONDAY, deps('2026-11-29T22:15:00Z'));
+    const tsla = doc.readings.find((r) => r.ticker === 'TSLA')!;
+    expect(tsla.size?.at).toBe('2026-11-29T22:15:00Z');
+    expect(tsla.size?.costs.map((c) => c.usd)).toEqual([1000, 10000, 100000]);
+    expect(tsla.size?.costs.every((c) => typeof c.costBps === 'number')).toBe(true);
+    expect(doc.readings.filter((r) => r.status === 'refused').every((r) => r.size === undefined)).toBe(true);
+    const tampered = structuredClone(doc);
+    tampered.readings.find((r) => r.ticker === 'TSLA')!.size!.costs[0].costBps = 0;
+    expect(fingerprintOf(tampered)).not.toBe(doc.fingerprint);
   });
 });
 

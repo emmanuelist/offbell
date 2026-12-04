@@ -13,6 +13,7 @@ against captured responses in `test/fixtures/coingecko/`.
 | CoinGecko pool OHLCV | `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour?aggregate=1&currency=usd&limit=8&before_timestamp={sun 21:59:59}` | `data.attributes.ohlcv_list[]` = `[t, o, h, l, c, v]`, newest first, `t` = candle **open** (unix s); hours with no swaps are skipped | max 6 months per call; Analyst reaches back to 2021 by paging `before_timestamp` |
 | CoinGecko pool trades in a range | `GET /onchain/networks/solana/pools/{pool}/trades/range?from={unix}&to={unix}&per_page=10` | `data[].attributes`: `block_timestamp`, `tx_hash`, `from_token_address`, `price_from_in_usd`, `price_to_in_usd`, `volume_in_usd`, `kind`; newest first; anomalous trades excluded by default | **Analyst and above**; window ≤ 30 days, both ends inclusive |
 | Reference prices (Yahoo chart, unofficial) | `GET https://query1.finance.yahoo.com/v8/finance/chart/{SYM}?interval=1d&range=1mo` | `timestamp[]` (session open, UTC), `indicators.quote[0].open[]`, `.close[]` | terms and limits unverified (STATE) |
+| Jupiter Swap API v1 quote (Metis), mainnet, read-only | `GET https://api.jup.ag/swap/v1/quote?inputMint={USDC}&outputMint={xStock mint}&amount={usd × 10^6}&slippageBps=50&restrictIntermediateTokens=true` | `inAmount`, `outAmount` only (raw units: USDC 6 decimals, xStocks 8, verified on CoinGecko 2026-12-04) | keyless 0.5 req/s per the docs (60 s sliding window), 429 when exceeded; v1 is no longer maintained (superseded by v2); licence requires "Powered by Jupiter" and naming Metis (D-013) |
 | Solana devnet | Memo program transaction | signature, slot, block time | free faucet funds only (AGENTS rule 9) |
 
 All CoinGecko calls go to `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key` header,
@@ -97,7 +98,17 @@ interface Reading {
   lastTrade: { at: Iso; priceUsd: number; volumeUsd: number; txHash: string } | null;
   depthUsd: number | null;     // reserve_in_usd when read
   volume24hUsd: number | null;
+  // tradable size (live captures from 6 Dec 2026, taken readings only; absent otherwise; D-012, D-013)
+  size?: {
+    at: Iso;                   // when the quotes were taken (after 22:00 UTC, in the capture run)
+    via: 'jupiter';
+    spotUsd: number | null;    // the pool's base_token_price_usd fetched in the same run
+    costs: { usd: number; costBps: number | null }[]; // usd ∈ 1000, 10000, 100000; null = that quote failed
+  };
 }
+
+// costBps = (usd / (outAmount / 10^8)) / spotUsd − 1, × 10^4: what buying that many dollars of the xStock
+// cost over the pool price, fees and price impact included. Offbell's computation; the raw quote isn't kept.
 
 interface Grade {
   ticker: Ticker;
@@ -142,7 +153,7 @@ size and date range (AGENTS rule 5).
 
 | Job | When (UTC) | Does | Idempotent by |
 |---|---|---|---|
-| Sunday capture | Sun 22:05, retry 22:20 and 22:40 | Friday closes, then for each ticker: candles, last trade, pool depth → `WeekendDoc` → Blob → devnet memo → Blob again with `proof` | skips when `weekends/{monday}.json` already has `fingerprint` |
+| Sunday capture | Sun 22:05, 22:35, 23:05, 23:35 (D-010) | Friday closes, then for each ticker: candles, last trade, pool depth, and for a taken reading three Jupiter quotes ($1k, $10k, $100k, ≥2.1 s apart) → `WeekendDoc` → Blob → devnet memo → Blob again with `proof`. A failed quote leaves its `costBps` null and never refuses the reading | skips when `weekends/{monday}.json` already has `fingerprint` |
 | Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → Blob | skips when `grades` is set |
 | Backfill (manual) | `POST /api/jobs/backfill?from=&to=` | recomputes past weekends from the same calls the live job makes (candles, trades in range; no pool depth, which has no history) plus Yahoo, `capture: 'recomputed'`, graded at once, no memo | never overwrites a `live` doc |
 
@@ -151,4 +162,5 @@ Jobs authenticate with `CRON_SECRET`; anything else gets 401.
 ## Attribution
 
 Every surface showing a price, depth, candle or trade carries "Data by CoinGecko API". Readings,
-misses, bands, refusals and the record are Offbell's computations and are labelled as ours.
+misses, bands, refusals and the record are Offbell's computations and are labelled as ours. Wherever
+tradable size is shown: "Quotes powered by Jupiter (Metis)", and the costs are labelled as ours.

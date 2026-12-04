@@ -9,3 +9,10 @@ condition = "AND"
 paths = ['''^test/fixtures/coingecko/[^/]+\.json$''']
 regexTarget = "line"
 regexes = ['''"(from|to)_token_address": "[1-9A-HJ-NP-Za-km-z]{32,44}"''']
+
+[[allowlists]]
+description = "Public Solana pool (AMM) account addresses in captured Jupiter quote fixtures"
+condition = "AND"
+paths = ['''^test/fixtures/jupiter/[^/]+\.json$''']
+regexTarget = "line"
+regexes = ['''"ammKey": "[1-9A-HJ-NP-Za-km-z]{32,44}"''']
