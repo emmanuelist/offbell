@@ -1,8 +1,9 @@
 // The record: every graded weekend per stock, placed by how far Sunday's price missed the open.
-// Server-rendered; three fixed-width variants, the CSS shows the one that fits.
+// Server-rendered at fixed widths (chart-widths.ts) so labels never draw under 12 px; the CSS shows the one that fits.
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
 import { bps, direction, fmtShortDate, int, MINUS, mondayIso } from '@/lib/format';
 import type { TickerRecord } from '@/lib/record';
+import { CHART_WIDTHS, chartClass } from './chart-widths';
 
 const LIM = 500;
 
@@ -12,7 +13,9 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
   const rows = DISPLAY_ORDER.filter((t) => record[t].graded.length > 0);
   const H = top + rows.length * rowH + 30;
   const x = (v: number) => left + ((Math.max(-LIM, Math.min(LIM, v)) + LIM) / (2 * LIM)) * (W - left - right);
-  const fs = narrow ? 11 : 12;
+  const fs = 12;
+  // Dots keep the on-screen size they had at the old reference widths; only the labels grow.
+  const ds = W / (narrow ? 340 : mode === 'm' ? 720 : 1140);
   return (
     <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Every graded weekend's miss, by stock. Left of zero, Sunday read low; right, it read high.">
       {[-500, -250, 0, 250, 500].map((v) => (
@@ -23,13 +26,13 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
           </text>
         </g>
       ))}
-      <text x={x(-LIM)} y={12} fontSize={fs} fill="var(--color-glow-dim)">← SUNDAY READ LOW</text>
-      <text x={x(LIM)} y={12} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)">SUNDAY READ HIGH →</text>
+      <text x={x(-LIM)} y={12} fontSize={fs} fill="var(--color-glow-dim)">{W < 400 ? '← READ LOW' : '← SUNDAY READ LOW'}</text>
+      <text x={x(LIM)} y={12} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)">{W < 400 ? 'READ HIGH →' : 'SUNDAY READ HIGH →'}</text>
       {rows.map((t, i) => {
         const R = record[t];
         const y0 = top + i * rowH, cy = y0 + head + (rowH - head) / 2;
         const placed: [number, number][] = [];
-        const step = narrow ? 7 : 8, rad = narrow ? 3.25 : 4.25;
+        const step = (narrow ? 7 : 8) * ds, rad = (narrow ? 3.25 : 4.25) * ds;
         const ordered = [...R.graded.filter((g) => g.monday !== latest), ...R.graded.filter((g) => g.monday === latest)];
         return (
           <g key={t}>
@@ -37,7 +40,9 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
               <>
                 <text x={left} y={y0 + 14} fontSize={13} fontWeight={700} fill="var(--color-glow)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">{t}</text>
                 <text x={W - right} y={y0 + 14} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">
-                  {R.closer} of {R.graded.length} closer · median {int(R.medianMissBps ?? 0)} bps
+                  {W < 300
+                    ? `${R.closer}/${R.graded.length} closer · ${int(R.medianMissBps ?? 0)} bps`
+                    : `${R.closer} of ${R.graded.length} closer · median ${int(R.medianMissBps ?? 0)} bps`}
                 </text>
               </>
             ) : (
@@ -58,10 +63,10 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
               const tip = `${t}, weekend of ${fmtShortDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.capture === 'live' ? ', captured live' : ''}`;
               if (off) {
                 const s = g.missBps < 0 ? -1 : 1;
-                return <path key={g.monday} d={`M${cx + s * 2} ${cy + dy - 6} l${s * 9} 6 l${-s * 9} 6z`} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'}><title>{`${tip} (off the scale)`}</title></path>;
+                return <path key={g.monday} d={`M${cx + s * 2 * ds} ${cy + dy - 6 * ds} l${s * 9 * ds} ${6 * ds} l${-s * 9 * ds} ${6 * ds}z`} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'}><title>{`${tip} (off the scale)`}</title></path>;
               }
               return (
-                <circle key={g.monday} cx={cx} cy={cy + dy} r={last ? rad + 2 : rad} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'} fillOpacity={last ? 1 : 0.72}>
+                <circle key={g.monday} cx={cx} cy={cy + dy} r={last ? rad + 2 * ds : rad} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'} fillOpacity={last ? 1 : 0.72}>
                   <title>{tip}</title>
                 </circle>
               );
@@ -76,9 +81,9 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
 export function RecordSwarm({ record, latest }: { record: Record<Ticker, TickerRecord>; latest: string | null }) {
   return (
     <div className="swarm">
-      <Variant W={340} record={record} latest={latest} mode="n" className="v-n" />
-      <Variant W={720} record={record} latest={latest} mode="m" className="v-m" />
-      <Variant W={1140} record={record} latest={latest} mode="w" className="v-w" />
+      {CHART_WIDTHS.map((W, i) => (
+        <Variant key={W} W={W} record={record} latest={latest} mode={W < 576 ? 'n' : W < 960 ? 'm' : 'w'} className={chartClass(i)} />
+      ))}
     </div>
   );
 }

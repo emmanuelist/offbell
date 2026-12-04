@@ -167,10 +167,14 @@
   }
   .trace { container-type: inline-size; }
   .trace svg, .swarm svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
-  :is(.trace, .swarm) > :is(.v-n, .v-m, .v-w) { display: none; }
-  @container (max-width: 35.99rem) { :is(.trace, .swarm) > .v-n { display: block; } }
-  @container (min-width: 36rem) and (max-width: 59.99rem) { :is(.trace, .swarm) > .v-m { display: block; } }
-  @container (min-width: 60rem) { :is(.trace, .swarm) > .v-w { display: block; } }
+  /* One drawing per range of container widths, each drawn at its range's narrowest width (chart-widths.ts) */
+  :is(.trace, .swarm) > svg { display: none; }
+  @container (max-width: 319.98px) { :is(.trace, .swarm) > .v-0 { display: block; } }
+  @container (min-width: 320px) and (max-width: 447.98px) { :is(.trace, .swarm) > .v-1 { display: block; } }
+  @container (min-width: 448px) and (max-width: 575.98px) { :is(.trace, .swarm) > .v-2 { display: block; } }
+  @container (min-width: 576px) and (max-width: 767.98px) { :is(.trace, .swarm) > .v-3 { display: block; } }
+  @container (min-width: 768px) and (max-width: 959.98px) { :is(.trace, .swarm) > .v-4 { display: block; } }
+  @container (min-width: 960px) { :is(.trace, .swarm) > .v-5 { display: block; } }
   .nodata { margin: 1rem 0; padding: 1.5rem 1rem; border: 1px dashed var(--color-screen-grid); border-radius: 0.5rem; color: var(--color-glow-dim); font-size: var(--text-small); }
   .missrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; border-top: 1px solid var(--color-screen-grid); padding-top: 0.75rem; margin-top: 0.25rem; }
   .missrow .big { font-family: var(--font-dot); font-weight: 900; font-size: var(--text-display); line-height: var(--text-display--line-height); color: var(--color-miss); letter-spacing: -0.03em; }

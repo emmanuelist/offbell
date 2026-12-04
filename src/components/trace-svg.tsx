@@ -1,7 +1,8 @@
 // One weekend on the instrument: the hourly Solana trace from Friday's close to Monday's open (or to now),
 // the Sunday reading in amber, and the red gap to Monday's open. Drawn at a fixed width per variant so
-// labels stay legible; the CSS shows the variant that fits the container.
+// labels stay legible; the CSS shows the variant that fits the container (chart-widths.ts).
 import type { Trace } from '@/lib/view';
+import { CHART_WIDTHS, chartClass } from './chart-widths';
 
 export interface TraceInput {
   trace: Trace | null;
@@ -38,7 +39,7 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
   for (let t = Math.ceil(t0 / 86400) * 86400; t < t1; t += 86400) days.push(t);
   const xe = W - pr;
   const taken = d.impliedBps != null && Date.parse(d.nowIso) >= Date.parse(d.readingAt);
-  const fs = small ? 11 : 12;
+  const fs = 12;
 
   return (
     <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={d.label}>
@@ -82,7 +83,7 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
       )}
       {pts.length <= 1 && (
         <text x={(W - pr) / 2} y={H / 2} textAnchor="middle" fontSize={fs + 1} fill="var(--color-glow-dim)">
-          Hourly trace unavailable. The readings above are unaffected.
+          {small ? 'Hourly trace unavailable.' : 'Hourly trace unavailable. The readings above are unaffected.'}
         </text>
       )}
     </svg>
@@ -92,9 +93,9 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
 export function TraceSvg(d: TraceInput) {
   return (
     <>
-      <Variant W={330} H={230} small d={d} className="v-n" />
-      <Variant W={680} H={280} small={false} d={d} className="v-m" />
-      <Variant W={1060} H={300} small={false} d={d} className="v-w" />
+      {CHART_WIDTHS.map((W, i) => (
+        <Variant key={W} W={W} H={Math.min(300, Math.round(140 + W * 0.28))} small={W < 576} d={d} className={chartClass(i)} />
+      ))}
     </>
   );
 }
