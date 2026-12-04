@@ -71,6 +71,8 @@ Pool choice is a snapshot: re-rank by liquidity before relying on it, since new 
 - The rehearsal's devnet memo is skipped unless `REHEARSE_MEMO=1`, and the live suite only runs with `LIVE=1`: `LIVE=1 REHEARSE_MEMO=1 node node_modules/.bin/vitest run test/live/rehearsal.live.test.ts` (2026-12-04).
 - SVG text scales with its viewBox: a chart with one fixed viewBox drew its labels at 7.7 px on a 320 px phone. The trace and record charts are drawn once per range in `src/components/chart-widths.ts`, each at its range's narrowest width, and the CSS container queries in `globals.css` show one, so text drawn at 12 never renders under 12 px. Change the widths and the container queries together. Anything else drawn in the SVG (dots, strokes) scales with the drawing, so the record chart sizes its dots relative to a reference width (E-013).
 - Measure SVG label sizes as `font-size × (rendered width ÷ viewBox width)` on the drawing that is visible (`display` not `none`). The hidden drawings are still in the DOM, and the audit's `waitForSelector` picks the first of them (2026-12-04).
+- SVG `<a>` elements have no `innerText`: the hackathon skill's `ui-audit.mjs` crashed on the record's dot links until its unnamed-control check fell back to `textContent` (patched in the skill, 2026-12-04). The audit also counts every visible SVG link as a tap target, so the record links its dots only on the widest drawing (E-016).
+- The dev server's CSS hot reload can miss an edit to `globals.css`; if a rule isn't in the served CSS, restart `next dev` (2026-12-04).
 
 ## Environment
 | Var | Purpose | Where to get it |

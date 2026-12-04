@@ -6,7 +6,7 @@
 
 [Live app](https://offbell.vercel.app) · [Method](https://offbell.vercel.app/method) · [Public feed](https://offbell.vercel.app/weekends.json) · [Verify it yourself](#verify-without-trusting-this-readme) · [Run it](#run-it)
 
-![The Offbell homepage: the weekend of 30 Nov 2026 on the instrument, Friday's close, Sunday's reading on Solana and Monday's open](docs/images/home-desktop.png)
+![The Offbell homepage: the record's verdict under the headline, and the weekend to 30 Nov 2026 on the instrument: Friday's close, Sunday's reading on Solana, Monday's open, and Sunday's miss beside Friday's](docs/images/home-desktop.png)
 
 The US stock market closes at 4 pm New York on Friday and opens again at 9:30 on Monday. Tokenised
 versions of five US stocks and ETFs (xStocks: TSLA, NVDA, QQQ, SPY, AAPL) trade on Solana all
@@ -77,7 +77,7 @@ curl -s https://offbell.vercel.app/weekends.json | jq '{count, first, last}'
 ```bash
 git clone https://github.com/emmanuelist/offbell && cd offbell
 npm ci
-npm test        # 111 tests on captured real responses, no keys
+npm test        # 116 tests on captured real responses, no keys
 ```
 
 ## How the CoinGecko API is used

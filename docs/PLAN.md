@@ -52,6 +52,8 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 - [x] M4: README proof section — How the CoinGecko API is used, How Solana is used, 3 screenshots, `.env.example`, four read-only checks a judge can run, limits; every factual sentence has a verified claims row (C-2…C-10, E-014, 2026-12-04)
 - [ ] M4: README re-checked after the 6 Dec capture and 7 Dec grade — C-10 expires: update Limits, the proof-check sentence, the counts, and add a live weekend to the checks. Done when every claims row is re-verified that day
 - [ ] M4: demo video embedded in the README once recorded
+- [x] M3: critique P1 + P2 fixes (19, user's scope 2026-12-04) — done when each is in production and the audit shows no FAIL on home, weekend, stock and method (E-016, 2026-12-04)
+- [ ] M3: motion pass (Emil review-animations), then `impeccable polish`, then re-run the critique; P3 findings (16) wait for that re-run
 - [x] M3: labels inside the trace and record SVGs render at 12 px or more at every width — the audit WARNs on phones ("READING", "OPEN" at 9.6 px), because a fixed viewBox scales its text with the container. Done when `ui-audit.mjs` shows no text-size WARN (E-013, 2026-12-04: 12.0–18.3 px from 320 to 1920; no text-size WARN in production)
 - [x] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss (5acc5a2, 2026-12-04: production serves the weekend of 30 Nov from prerender; four states covered by test/share-card.test.tsx)
 

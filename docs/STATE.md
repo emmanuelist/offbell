@@ -1,15 +1,16 @@
 # State
-_Last verified: 2026-12-04 18:25 UTC at 0daab77 (this commit follows it)_
+_Last verified: 2026-12-04 20:20 UTC at 337e60f (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** the M3 UI pass (impeccable critique/polish, motion). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
+**Next action:** finish the M3 UI pass: motion pass (Emil review-animations), `impeccable polish`, re-run the critique (P1/P2 done, E-016). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |
 |---|---|---|
-| Homepage on real data in production: D-006 instrument for the weekend of 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
+| Homepage on real data in production: D-006 instrument for the weekend to 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
+| M3 critique P1 + P2 (19 fixes) in production: verdict under the H1, Friday's miss beside Sunday's with the verdict, miss inside the first phone screen, red only for misses, record dots link to weekends (widest drawing), stock links as an index, phone tables show band/reason, skip link + main on every page, new not-found page | ui-audit at 337e60f: home 49/0, weekend 51/0, method 50/0, NVDA 0 FAIL (PASS/FAIL); 375–1440 screenshots, 2026-12-04 | E-016 |
 | Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | rebuilt into Redis 2026-12-04 (3 calls, 65 written, 8 holidays) | E-008 |
 | Instrument states server-render correctly: graded, taken-not-graded (Sunday night), refused | `test/instrument.test.tsx` on real fixture readings | 9555646 |
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
@@ -20,7 +21,7 @@ _Last verified: 2026-12-04 18:25 UTC at 0daab77 (this commit follows it)_
 | Public feed `/weekends.json`: all 65 weekends as stored, credits, fingerprint recipe, CORS open; checked field by field against DATA_CONTRACTS | production feed passes `test/live/feed.live.test.ts`; `test/feed.test.ts`, 2026-12-04 | E-012 |
 | Chart labels ≥ 12 px at every width: trace and record drawn at six widths, one shown per container range; 12.0–18.3 px from 320 to 1920 in production, no text-size WARN in the audit (home, weekend, TSLA all 0 FAIL) | production measurement + ui-audit, 2026-12-04 | E-013 |
 | README proof section: thesis, live links, proof table, four read-only checks (CoinGecko candle match, fingerprint recompute, feed, tests with no keys), CoinGecko and Solana use, architecture, run steps, limits; `.env.example` matches the code | every check run against production with verbatim output; claims C-2…C-10 verified | E-014 |
-| Gate: lint (0 warnings), typecheck, 116 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 0daab77 |
+| Gate: lint (0 warnings), typecheck, 116 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 337e60f |
 | Proof check in the browser on weekends with a memo (four checks, tamper button) and public `/weekend/{monday}/data.json`; fingerprints recompute independently from it | E-009, 2026-12-04; 84 tests | b3601f7 |
 | Weekend store on Upstash Redis (D-014): every weekend read in two commands; 65 weekends rebuilt, record identical to E-006; production reads from it; rehearsal write/read-back on the real database | E-008, 2026-12-04 | 10741a9 |
 | Weekend pages `/weekend/{monday}`: all 65 stored weekends 200 in production, each with its own share card; summary, pager, instrument, table, how-it-was-recorded block; homepage links in | 65-of-65 production check, ui-audit 53 PASS 0 FAIL, `test/weekend-page.test.ts`, 2026-12-04 | E-007 |
@@ -41,7 +42,7 @@ _Last verified: 2026-12-04 18:25 UTC at 0daab77 (this commit follows it)_
 - No production weekend has a devnet memo yet, so the proof check button appears first on the 6 Dec weekend; its full pass (memo before the open) is unverified until then
 - Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
-- Unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT)
+- Some unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT): `/weekend/2020-01-06`, `/stock/xyz`; `/weekend/1999-01-04` and `/nope` answer 404 (E-016)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
