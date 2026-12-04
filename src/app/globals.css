@@ -378,3 +378,65 @@
   .stocknav { display: grid; gap: 0.5rem; margin-top: 1rem; }
   .stocknav p { margin: 0; }
 }
+
+/* Method page: contents, one section per rule, formulas, and the worked example on the instrument's screen */
+@layer components {
+  .mlayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  @media (min-width: 64rem) { .mlayout { grid-template-columns: 14rem minmax(0, 1fr); gap: 3.5rem; } }
+  .mtoc ol { list-style: none; margin: 0 -1rem; padding: 0.25rem 1rem 0.75rem; display: flex; gap: 0.375rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; scrollbar-width: thin; }
+  .mtoc li { flex: none; scroll-snap-align: start; }
+  .mtoc a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 1px solid var(--color-divider); background: var(--color-surface-raised); font-weight: 600; font-size: var(--text-small); white-space: nowrap; text-decoration: none; color: var(--color-text); }
+  @media (min-width: 64rem) {
+    .mtoc { position: sticky; top: 1.5rem; align-self: start; }
+    .mtoc ol { margin: 0; padding: 0; display: grid; gap: 0; overflow: visible; }
+    .mtoc a { display: block; min-height: 0; padding: 0.4375rem 0 0.4375rem 0.875rem; border: 0; border-left: 2px solid var(--color-divider); border-radius: 0; background: none; white-space: normal; font-weight: 500; color: var(--color-text-muted); }
+    .mtoc a:hover { color: var(--color-text); border-left-color: var(--color-text); }
+  }
+  .mbody { max-width: 46rem; min-width: 0; }
+  .mrule { scroll-margin-top: 1.5rem; }
+  .mrule + .mrule { margin-top: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); padding-top: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); border-top: 1px solid var(--color-divider); }
+  .mrule h2 { display: flex; align-items: baseline; gap: 0.75rem; margin: 0; font-weight: 600; font-size: var(--text-h2); line-height: var(--text-h2--line-height); font-stretch: 85%; letter-spacing: -0.01em; }
+  .mnum { font-family: var(--font-dot); font-weight: 700; font-size: 0.9em; color: var(--color-text-muted); letter-spacing: 0; }
+  .mrule p { margin: 0.75rem 0 0; max-width: 40em; text-wrap: pretty; }
+  .mrule p a, .mrule li a, .mrule dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .mrule code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; overflow-wrap: anywhere; }
+  .mrule .skeys { margin-top: 0.875rem; }
+  .steps { margin: 0.75rem 0 0; padding-left: 1.5rem; display: grid; gap: 0.5rem; max-width: 40em; }
+  .steps li::marker { font-weight: 700; color: var(--color-text-muted); }
+  .fx { margin: 1rem 0 0; border-top: 2px solid var(--color-text); }
+  .fx > div { display: grid; gap: 0.25rem; padding: 0.625rem 0; border-bottom: 1px solid var(--color-divider); }
+  @media (min-width: 40rem) { .fx > div { grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: baseline; } }
+  .fx dt { font-weight: 600; }
+  .fx dd { margin: 0; }
+  .mdl { margin: 0.875rem 0 0; display: grid; gap: 0.875rem; max-width: 40em; }
+  .mdl dt { font-weight: 600; }
+  .mdl dd { margin: 0.125rem 0 0; }
+  .bandkey { list-style: none; margin: 0.875rem 0 0; padding: 0; display: grid; gap: 0.625rem; }
+  .bandkey li { display: flex; align-items: center; gap: 0.75rem; }
+  .bandkey .chip { display: inline-block; justify-self: start; min-width: 7rem; text-align: center; }
+  .limits { list-style: none; margin: 0.75rem 0 0; padding: 0; max-width: 40em; }
+  .limits li { padding: 0.75rem 0; border-bottom: 1px solid var(--color-divider); }
+  .limits li:first-child { border-top: 1px solid var(--color-divider); }
+
+  .worked { margin: 1.25rem 0 0; container-type: inline-size; }
+  .wx-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.875rem 1rem; margin-block: 1rem 0.75rem; }
+  .wx-in .r b { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); }
+  .wx-row { display: grid; gap: 0.25rem; padding: 0.625rem 0; border-top: 1px solid var(--color-screen-grid); }
+  @container (min-width: 36rem) { .wx-row { grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; } }
+  .wx-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-small); color: var(--color-glow-dim); overflow-wrap: anywhere; }
+  .wx-row b { font-weight: 700; color: var(--color-glow); }
+  @container (min-width: 36rem) { .wx-row b { text-align: right; } }
+  .wx-row.sun b { color: var(--color-reading); }
+  .wx-row.miss b { color: var(--color-miss); }
+  .worked .rnote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+  /* A label or phrase that opens its rule on the method page: dotted, so it reads as a link without shouting */
+  a.rule { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a.rule:hover { text-decoration-style: solid; }
+  /* Labels: 44 px to tap, without moving anything (the negative margin gives the height back) */
+  a.rule.lbl { display: inline-flex; align-items: center; padding-block: 0.95rem; margin-block: -0.95rem; }
+}
+@layer components {
+  .method > p.mfull { margin-top: 1rem; }
+  .method a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+}

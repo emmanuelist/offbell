@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { DotNum } from '@/components/dot-num';
 import { MissChart } from '@/components/miss-chart';
 import { SiteFoot, SiteNav } from '@/components/site-chrome';
+import { RuleLink } from '@/components/rule-link';
 import { StockKeys } from '@/components/stock-keys';
 import { StockTable } from '@/components/stock-table';
 import { compactUsd, fmtDate, fmtShortDate, fmtUtc, geckoPool, int, mondayIso, solscanToken } from '@/lib/format';
@@ -92,17 +93,17 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
               {v.graded > 0 && (
                 <div className="sreads">
                   <div className="r">
-                    <span className="lbl">Sunday nearer than Friday</span>
+                    <RuleLink to="closer" className="lbl">Sunday nearer than Friday</RuleLink>
                     <b><DotNum>{`${v.closer}`}</DotNum><span className="of"> of {v.graded}</span></b>
                     <small>graded weekends, {fmtShortDate(mondayIso(v.first!))} → {day(v.last!)}</small>
                   </div>
                   <div className="r sun">
-                    <span className="lbl">Median miss, Sunday</span>
+                    <RuleLink to="miss" className="lbl">Median miss, Sunday</RuleLink>
                     <b><DotNum>{int(v.medianMissBps!)}</DotNum><span className="of"> bps</span></b>
                     <small>Sunday&rsquo;s price against Monday&rsquo;s open</small>
                   </div>
                   <div className="r">
-                    <span className="lbl">Median miss, Friday</span>
+                    <RuleLink to="closer" className="lbl">Median miss, Friday</RuleLink>
                     <b><DotNum>{int(v.medianFridayBps!)}</DotNum><span className="of"> bps</span></b>
                     <small>Friday&rsquo;s close against Monday&rsquo;s open</small>
                   </div>

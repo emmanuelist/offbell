@@ -2,6 +2,7 @@
 // Where we are in the trading week, with a live dot: market open, market closed, or reading taken.
 import { fmtDayMonth, fmtNy, fmtUtc } from '@/lib/format';
 import { weekAt } from '@/lib/week';
+import { RuleLink } from './rule-link';
 import { useNow } from './use-now';
 
 function until(iso: string, nowIso: string) {
@@ -22,13 +23,13 @@ export function WeekBar({ renderedAt }: { renderedAt: string }) {
     <div className="week" aria-label="Where we are in the trading week">
       <p>
         {w.state === 'open' && (
-          <><b>Market open.</b> The next reading is {fmtDayMonth(w.readingAt)}, {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>
+          <><b>Market open.</b> The next <RuleLink to="sunday-reading">reading</RuleLink> is {fmtDayMonth(w.readingAt)}, {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>
         )}
         {w.state === 'closed' && (
-          <><b>Market closed.</b> The five stocks keep trading on Solana as xStocks. The reading is Sunday {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>
+          <><b>Market closed.</b> The five stocks keep trading on Solana as xStocks. The <RuleLink to="sunday-reading">reading</RuleLink> is Sunday {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>
         )}
         {w.state === 'taken' && (
-          <><b>Reading taken.</b> Graded at the open, {fmtNy(w.nextOpenAt)}{inOpen ? `, in ${inOpen}` : ''}.</>
+          <><b>Reading taken.</b> <RuleLink to="monday-open">Graded at the open</RuleLink>, {fmtNy(w.nextOpenAt)}{inOpen ? `, in ${inOpen}` : ''}.</>
         )}
       </p>
       <div className="wbar" style={{ ['--open' as string]: at(w.fridayCloseAt) }} aria-hidden="true">

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Instrument } from '@/components/instrument';
 import { RecordSwarm } from '@/components/record-swarm';
 import { SiteFoot, SiteNav } from '@/components/site-chrome';
+import { RuleLink } from '@/components/rule-link';
 import { StockKeys } from '@/components/stock-keys';
 import { TickerProvider } from '@/components/ticker-context';
 import { WeekBar } from '@/components/week-bar';
@@ -77,7 +78,7 @@ export default async function Home() {
               <h3 id="cx">Corrections</h3>
               {refusals.length ? (
                 <>
-                  <p>No reading was printed for these weekends, and none of them counts in the record.</p>
+                  <p>No reading was printed for these weekends, and none of them counts in the record (<RuleLink to="refusals">the refusal rule</RuleLink>).</p>
                   {(['stale', 'thin', 'unavailable'] as const).map((reason) => {
                     const rs = refusals.filter((r) => r.reason === reason);
                     if (!rs.length) return null;
@@ -118,6 +119,9 @@ export default async function Home() {
                 </li>
                 <li><span><b>Monday&rsquo;s open</b>The official open at 9:30 New York. The miss is the gap between the two, in basis points.</span></li>
               </ol>
+              <p className="mfull">
+                <Link href="/method">The whole method</Link>: the reading rule, the maths, refusals, sources and their limits, with a worked example.
+              </p>
             </div>
           </section>
         </div>
@@ -128,8 +132,9 @@ export default async function Home() {
               <h2 id="rec">The record</h2>
               <p>
                 {graded.length} graded weekends across five stocks, {fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}. Each dot is one
-                weekend, placed by how far Sunday&rsquo;s price missed the open; red is the latest. &ldquo;Closer&rdquo; counts weekends where Sunday&rsquo;s price
-                was nearer the open than Friday&rsquo;s close.
+                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; red is the latest. &ldquo;
+                <RuleLink to="closer">Closer</RuleLink>&rdquo; counts weekends where Sunday&rsquo;s price was nearer the open than Friday&rsquo;s close; the
+                median miss ignores direction.
               </p>
             </div>
             <div className="screen">
@@ -146,7 +151,8 @@ export default async function Home() {
               <p className="rnote">
                 {live
                   ? `${live} weekend${live === 1 ? '' : 's'} captured live with a devnet fingerprint; the rest are recomputed from the same CoinGecko candles and labelled so.`
-                  : 'All of these are recomputed from CoinGecko candles. Live capture, with a devnet fingerprint published before the open, starts with the next Sunday reading.'}
+                  : 'All of these are recomputed from CoinGecko candles. Live capture, with a devnet fingerprint published before the open, starts with the next Sunday reading.'}{' '}
+                <RuleLink to="proof">Live and recomputed</RuleLink>.
               </p>
             </div>
             <div className="stocknav">

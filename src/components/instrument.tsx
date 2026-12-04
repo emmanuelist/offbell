@@ -9,6 +9,7 @@ import {
 } from '@/lib/format';
 import type { Featured } from '@/lib/view';
 import { DotNum } from './dot-num';
+import { RuleLink } from './rule-link';
 import { useTicker } from './ticker-context';
 import { TraceSvg } from './trace-svg';
 import { useNow } from './use-now';
@@ -31,19 +32,19 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
       <div className="screen">
         <div className="sbar">
           <span>
-            {f.graded ? 'Weekend' : 'This weekend'} · closed {closedHours.toFixed(1)} h · {fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)}
+            {f.graded ? 'Weekend' : 'This weekend'} · <RuleLink to="weekend">closed {closedHours.toFixed(1)} h</RuleLink> · {fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)}
           </span>
           <span className="live">{row.ticker}x · {row.name}</span>
         </div>
 
         <div className="reads">
           <div className="r fri">
-            <span className="lbl">Friday close</span>
+            <RuleLink to="friday-close" className="lbl">Friday close</RuleLink>
             <b><DotNum>{usd(r.friClose.price)}</DotNum></b>
             <small>{fmtNy(f.friCloseAt)}{early ? ' (early close)' : ''}</small>
           </div>
           <div className="r sun">
-            <span className="lbl">Sunday reading</span>
+            <RuleLink to="sunday-reading" className="lbl">Sunday reading</RuleLink>
             {taken ? (
               <>
                 <b><DotNum>{pctFromBps(r.impliedBps!)}</DotNum></b>
@@ -57,7 +58,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
             )}
           </div>
           <div className={`r${g ? '' : ' pending'}`}>
-            <span className="lbl">Monday open</span>
+            <RuleLink to="monday-open" className="lbl">Monday open</RuleLink>
             {g ? (
               <>
                 <b><DotNum>{pctFromBps(g.actualBps)}</DotNum></b>
@@ -89,16 +90,16 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
         <div className="missrow" aria-live="polite">
           {g && g.missBps != null ? (
             <>
-              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small>bps missed</small></div>
+              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small><RuleLink to="miss">bps missed</RuleLink></small></div>
               <p>
                 Sunday {direction(g.missBps)} ({bps(g.missBps)}). Friday&rsquo;s close missed by {int(Math.abs(g.fridayMissBps))} bps, so Sunday was{' '}
-                {g.closer ? 'closer' : 'further off'}. After the reading the trace dims: it shows what traded later, which the reading couldn&rsquo;t know.
+                <RuleLink to="closer">{g.closer ? 'closer' : 'further off'}</RuleLink>. After the reading the trace dims: it shows what traded later, which the reading couldn&rsquo;t know.
               </p>
             </>
           ) : !taken ? (
             <>
               <div className="big wait">No reading</div>
-              <p>{r.refusal?.detail} A refused weekend is never graded or counted.</p>
+              <p>{r.refusal?.detail} A <RuleLink to="refusals">refused</RuleLink> weekend is never graded or counted.</p>
             </>
           ) : (
             <>
@@ -120,19 +121,19 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
 
       <dl className="plate">
         <div>
-          <dt className="lbl">Pool</dt>
+          <dt><RuleLink to="provenance" className="lbl">Pool</RuleLink></dt>
           <dd><b><a href={geckoPool(row.pool)} target="_blank" rel="noreferrer">{shortAddr(row.pool)}</a> · {row.dex}</b></dd>
         </div>
         <div>
-          <dt className="lbl">Depth when read</dt>
+          <dt><RuleLink to="provenance" className="lbl">Depth when read</RuleLink></dt>
           <dd><b>{r.depthUsd != null ? compactUsd(r.depthUsd) : f.capture === 'recomputed' ? 'Not recorded (recomputed)' : 'Unknown'}</b></dd>
         </div>
         <div>
-          <dt className="lbl">Traded in the reading hour</dt>
+          <dt><RuleLink to="provenance" className="lbl">Traded in the reading hour</RuleLink></dt>
           <dd><b>{taken && candleEnd ? `${compactUsd(r.candleVolumeUsd!)}, to ${fmtUtc(candleEnd)}` : 'Under $200'}</b></dd>
         </div>
         <div>
-          <dt className="lbl">Last trade before the reading</dt>
+          <dt><RuleLink to="provenance" className="lbl">Last trade before the reading</RuleLink></dt>
           <dd>
             <b>
               {r.lastTrade ? (
@@ -146,7 +147,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           </dd>
         </div>
         <div className="proof">
-          <dt className="lbl">Published before the open</dt>
+          <dt><RuleLink to="proof" className="lbl">Published before the open</RuleLink></dt>
           <dd>
             <b>
               {f.proof ? (
@@ -162,12 +163,12 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           </dd>
         </div>
         <div>
-          <dt className="lbl">Record</dt>
+          <dt><RuleLink to="closer" className="lbl">Record</RuleLink></dt>
           <dd><b>Closer than Friday&rsquo;s close {row.record.closer} of {row.record.graded}</b></dd>
         </div>
         {taken && r.size && (
           <div className="sizerow">
-            <dt className="lbl">Buying, against the pool price</dt>
+            <dt><RuleLink to="size" className="lbl">Buying, against the pool price</RuleLink></dt>
             <dd>
               <b>
                 {r.size.costs.map((c, i) => (

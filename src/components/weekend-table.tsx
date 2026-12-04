@@ -2,6 +2,7 @@
 // The featured weekend, all five stocks. A row puts that stock on the instrument.
 import { BAND_WORD, bps, pctFromBps } from '@/lib/format';
 import type { Featured } from '@/lib/view';
+import { RuleLink } from './rule-link';
 import { useTicker } from './ticker-context';
 
 export function WeekendTable({ f }: { f: Featured }) {
@@ -47,8 +48,9 @@ export function WeekendTable({ f }: { f: Featured }) {
 export function BandNote() {
   return (
     <p className="tnote">
-      Sunday and Open are moves against Friday&rsquo;s close. Missed by is Sunday&rsquo;s price against Monday&rsquo;s open: on the mark under 25 bps,
-      near 25&ndash;100, wide over 100.
+      Sunday and Open are <RuleLink to="miss">moves against Friday&rsquo;s close</RuleLink>. Missed by is{' '}
+      <RuleLink to="miss">Sunday&rsquo;s price against Monday&rsquo;s open</RuleLink>, graded in <RuleLink to="bands">bands</RuleLink>: on the mark under
+      25 bps, near 25&ndash;100, wide over 100.
     </p>
   );
 }

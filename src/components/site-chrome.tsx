@@ -10,7 +10,7 @@ export function SiteNav() {
       <Link className="brand" href="/" aria-label="Offbell, home"><Logo /></Link>
       <ul>
         <li><Link href="/#record">Record</Link></li>
-        <li><Link href="/#method">Method</Link></li>
+        <li><Link href="/method">Method</Link></li>
       </ul>
     </nav>
   );
@@ -36,7 +36,7 @@ export function SiteFoot({ readAt, jupiter = false }: { readAt: string; jupiter?
         )}
       </p>
       <p>
-        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and corrections are <b>Offbell&rsquo;s own measurement</b>, not CoinGecko&rsquo;s. Weekend store read{' '}
+        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and corrections are <b><Link href="/method#sources">Offbell&rsquo;s own measurement</Link></b>, not CoinGecko&rsquo;s. Weekend store read{' '}
         {fmtShortDate(readAt)}, {fmtUtc(readAt)}.
       </p>
     </footer>

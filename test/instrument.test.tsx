@@ -66,7 +66,9 @@ describe('Instrument states', () => {
     const html = render(doc, '2026-12-03T22:00:00Z');
     expect(html).toContain('REFUSED');
     expect(html).toContain('No reading');
-    expect(html).toContain('A refused weekend is never graded or counted');
+    expect(html).toContain('href="/method#refusals"');
+    expect(html).toContain('href="/method#friday-close"');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('A refused weekend is never graded or counted');
     expect(html).not.toContain('bps missed');
     expect(html).not.toMatch(/Sunday read (low|high)/);
   });
