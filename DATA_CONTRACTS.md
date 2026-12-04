@@ -171,8 +171,8 @@ the signer `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs`, and its block time is 
 
 | Job | When (UTC) | Does | Idempotent by |
 |---|---|---|---|
-| Sunday capture | Sun 22:05, 22:35, 23:05, 23:35 (D-010) | Friday closes, then for each ticker: candles, last trade, pool depth, and for a taken reading three Jupiter quotes ($1k, $10k, $100k, ≥2.1 s apart) → `WeekendDoc` → Blob → devnet memo → Blob again with `proof`. A failed quote leaves its `costBps` null and never refuses the reading | skips when `weekends/{monday}.json` already has `fingerprint` |
-| Monday grade | Mon 15:00, retry 16:00 | Monday opens → `grades` → the store | skips when `grades` is set |
+| Sunday capture | Sun 22:05, 22:35, 23:05, 23:35 (D-010; Hobby schedules add up to 15 min) | Friday closes, then for each ticker: candles, last trade, pool depth, and for a taken reading three Jupiter quotes ($1k, $10k, $100k, ≥2.1 s apart) → `WeekendDoc` → the store → devnet memo → the store again with `proof`. A failed quote leaves its `costBps` null and never refuses the reading | skips when `weekends:{monday}` already has `fingerprint` |
+| Monday grade | Mon 15:00, 15:30, 16:00, 16:30 | Monday opens → `grades` → the store | skips when `grades` is set |
 | Backfill (manual) | `POST /api/jobs/backfill?from=&to=` | recomputes past weekends from the same calls the live job makes (candles, trades in range; no pool depth, which has no history) plus Yahoo, `capture: 'recomputed'`, graded at once, no memo | never overwrites a `live` doc |
 
 Jobs authenticate with `CRON_SECRET`; anything else gets 401.
