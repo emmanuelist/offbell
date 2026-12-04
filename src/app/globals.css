@@ -372,7 +372,8 @@
   .chip[data-band="pending"] { color: var(--color-text-muted); }
 
   .kept a.hash { display: flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .method .tnote + .tnote { margin-top: 0.5rem; }
+  .method > p { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); }
+  .method > p + p { margin-top: 0.5rem; }
   @media (min-width: 64rem) { .stock-side { position: sticky; top: 1.5rem; align-self: start; } }
   .stocknav { display: grid; gap: 0.5rem; margin-top: 1rem; }
   .stocknav p { margin: 0; }

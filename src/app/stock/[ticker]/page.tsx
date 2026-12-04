@@ -188,9 +188,9 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
           <div className="method">
             <h3>When a reading is refused</h3>
             {reasons.length ? (
-              reasons.map((r) => <p key={r} className="tnote">{REASON_TEXT[r]}</p>)
+              reasons.map((r) => <p key={r}>{REASON_TEXT[r]}</p>)
             ) : (
-              <p className="tnote">No {t} reading has been refused yet. {REASON_TEXT.stale} {REASON_TEXT.thin}</p>
+              <p>No {t} reading has been refused yet. {REASON_TEXT.stale} {REASON_TEXT.thin}</p>
             )}
           </div>
         </section>
