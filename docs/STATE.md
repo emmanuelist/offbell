@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-04 00:58 UTC at 5acc5a2 (this handoff commit follows it)_
+_Last verified: 2026-12-04 01:18 UTC at fa5c71a (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** tradable size at capture (D-012, PLAN M2): verify Jupiter's quote API terms, limits and `priceImpactPct` unit, then add $1k/$10k/$100k quotes to the Sunday capture; ships before Sun 6 Dec 22:05 UTC
+**Next action:** weekend page `/weekend/[monday]` (PLAN M2): a permanent page per stored weekend, all five stocks, its own share card. The proof check builds on it
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -15,7 +15,8 @@ _Last verified: 2026-12-04 00:58 UTC at 5acc5a2 (this handoff commit follows it)
 | No reflow on font swap: CLS ≤ 0.0033 at 320–1440 with fonts delayed 1.5 s (was 0.31 on tablet) | cold-load measurement on a production build | E-006 |
 | Link preview drawn from the latest weekend (instrument in miniature, attribution), prerendered and revalidated with the `weekends` tag; graded, taken, refused and empty states render | production og:image fetched and inspected; test/share-card.test.tsx, 2026-12-04 | 5acc5a2 |
 | Offbell's own mark (D-011): icon.svg, favicon.ico, apple-icon in production; logo in the nav and on the 404 page | curl of the three icon URLs + head links, 2026-12-04 | f418b87 |
-| Gate: lint (0 warnings), typecheck, 46 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | 2473445 |
+| Gate: lint (0 warnings), typecheck, 56 tests, build; gitleaks clean on every commit | `npm run gate`, 2026-12-04 | fa5c71a |
+| Tradable size at capture (D-012/D-013): $1k/$10k/$100k Jupiter quotes as bps against the pool price, inside the fingerprinted reading; plate row with "Quotes powered by Jupiter (Metis)"; only costBps stored | `test/size.test.ts`, `test/instrument.test.tsx` on captured quotes; live quotes for all five via `npm run test:live`, 2026-12-04; deployed (6678902 Ready, capture answers 401 unauthenticated) | fa5c71a |
 | Sunday capture and Monday grade jobs deployed and scheduled behind CRON_SECRET (verified 2026-12-03, unchanged since) | E-004 | E-004 |
 | Devnet memo of a stored reading's fingerprint matches an independent recompute (2026-12-03) | E-005 | E-005 |
 
@@ -29,6 +30,7 @@ _Last verified: 2026-12-04 00:58 UTC at 5acc5a2 (this handoff commit follows it)
 | Memo signer | Solana devnet | `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs` (5 devnet SOL, faucet) | 2026-12-03 |
 
 ## Broken or unverified
+- Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
 - Audit WARNs: trace labels render at 9.6 px on phones (M3 item); the instrument appears ~2.8–3.0 s after navigation on a cold, unthrottled load
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
