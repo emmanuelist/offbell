@@ -409,9 +409,9 @@ export default async function MethodPage() {
   return (
     <div className="wrap">
       <SiteNav />
+      <main id="main">
       <header className="intro mhead">
         <div>
-          <p className="kicker">Method</p>
           <h1>How every number is made</h1>
           <p className="lede">
             Offbell reads each xStock&rsquo;s price on Solana at Sunday 22:00 UTC and grades it against Monday&rsquo;s open. This page is the whole rule, in
@@ -442,6 +442,7 @@ export default async function MethodPage() {
           ))}
         </article>
       </div>
+      </main>
 
       <SiteFoot readAt={readAt} jupiter />
     </div>

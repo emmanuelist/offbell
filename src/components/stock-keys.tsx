@@ -1,4 +1,5 @@
-// The five stocks as the instrument's keys, each a link to that stock's page. The current one has its light on.
+// The five stocks as links to their pages, set like an index: a rule above each, the current one ruled heavy.
+// Links, not keys: the keys on the instrument change what it shows; these go somewhere.
 import Link from 'next/link';
 import { DISPLAY_ORDER, NAMES, type Ticker } from '@/lib/coverage';
 import { stockSlug } from '@/lib/stock';
@@ -9,9 +10,9 @@ export function StockKeys({ current, label }: { current?: Ticker; label: string 
       <ul>
         {DISPLAY_ORDER.map((t) => (
           <li key={t}>
-            <Link className="key" href={`/stock/${stockSlug(t)}`} aria-current={t === current ? 'page' : undefined} aria-label={`${t}, ${NAMES[t]}`}>
-              <i aria-hidden="true" />
-              {t}
+            <Link className="skey" href={`/stock/${stockSlug(t)}`} aria-current={t === current ? 'page' : undefined}>
+              <b>{t}</b>
+              <span>{NAMES[t]}</span>
             </Link>
           </li>
         ))}

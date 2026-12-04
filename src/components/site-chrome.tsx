@@ -6,6 +6,8 @@ import { Logo } from './logo';
 
 export function SiteNav() {
   return (
+    <>
+    <a className="skip" href="#main">Skip to content</a>
     <nav className="nav" aria-label="Main">
       <Link className="brand" href="/" aria-label="Offbell, home"><Logo /></Link>
       <ul>
@@ -13,6 +15,7 @@ export function SiteNav() {
         <li><Link href="/method">Method</Link></li>
       </ul>
     </nav>
+    </>
   );
 }
 

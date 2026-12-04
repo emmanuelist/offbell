@@ -1,7 +1,7 @@
 'use client';
 // The featured weekend, all five stocks. A row puts that stock on the instrument.
 import { BAND_WORD, bps, pctFromBps } from '@/lib/format';
-import type { Featured } from '@/lib/view';
+import { REASON_SHORT, type Featured } from '@/lib/view';
 import { RuleLink } from './rule-link';
 import { useTicker } from './ticker-context';
 
@@ -36,7 +36,11 @@ export function WeekendTable({ f }: { f: Featured }) {
             <span className="s">{t}</span>
             <span className={`n${r.status === 'refused' ? ' muted' : ''}`}>{r.status === 'taken' ? pctFromBps(r.impliedBps!) : 'Refused'}</span>
             <span className={`n${g ? '' : ' muted'}`}>{g ? pctFromBps(g.actualBps) : '9:30 NY'}</span>
-            <span className={`n${g?.missBps != null ? ' miss' : ' muted'}`}>{g?.missBps != null ? bps(g.missBps) : '—'}</span>
+            {/* On a phone the band column is gone: its word, or the refusal's reason, goes under the miss */}
+            <span className={`n${g?.missBps != null ? ' miss' : ' muted'}`}>
+              {g?.missBps != null ? bps(g.missBps) : '—'}
+              {band === 'refused' ? <small className="bw why">{r.refusal ? REASON_SHORT[r.refusal.reason] : REASON_SHORT.unavailable}</small> : band !== 'pending' && <small className="bw">{word}</small>}
+            </span>
             <span className="chip" data-band={band}>{word}</span>
           </button>
         );

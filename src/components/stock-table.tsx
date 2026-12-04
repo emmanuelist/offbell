@@ -34,7 +34,10 @@ export function StockTable({ v }: { v: StockView }) {
             {w.kind === 'graded' ? (
               <span className={`n miss${w.closer ? ' won' : ''}`}>{bpsNum(w.missBps)}</span>
             ) : (
-              <span className="n muted">{w.kind === 'refused' ? 'Refused' : 'Pending'}</span>
+              <span className="n muted">
+                {w.kind === 'refused' ? 'Refused' : 'Pending'}
+                {w.kind === 'refused' && <small className="bw">{REASON_SHORT[w.reason]}</small>}
+              </span>
             )}
             <span className={`n fri${w.kind === 'graded' && !w.closer ? ' won' : ''}`}>{w.fridayMissBps != null ? bpsNum(w.fridayMissBps) : '—'}</span>
             <span className="n">{w.kind === 'graded' ? (w.closer ? 'Yes' : 'No') : '—'}</span>

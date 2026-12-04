@@ -95,7 +95,7 @@ function Screen({ f, row }: { f: Featured; row: InstrumentRow }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", width: 528, height: 502, padding: "30px 32px", borderRadius: 26, background: C.screen, color: C.glow }}>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <Label>{`Weekend of ${fmtShortDate(mondayIso(f.monday))}`}</Label>
+        <Label>{`Weekend to Mon ${fmtShortDate(mondayIso(f.monday))}`}</Label>
         <Label color={C.glow}>{`${row.ticker}x · ${row.name}`}</Label>
       </div>
       <div style={{ display: "flex", gap: 40, marginTop: 24 }}>

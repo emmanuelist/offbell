@@ -50,7 +50,6 @@ function StockPlaceholder() {
     <div aria-busy="true">
       <header className="intro">
         <div>
-          <p className="kicker">Stock</p>
           <div className="ph ph-h1" />
           <div className="ph ph-lede" />
         </div>
@@ -73,10 +72,11 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
 
   return (
     <>
+      <main id="main">
       <header className="intro">
         <div>
-          <p className="kicker">Stock · {v.pool.name} · {v.pool.dex}</p>
           <h1>{v.name}, {t}</h1>
+          <p className="hmeta">{v.pool.name} · {v.pool.dex}</p>
           <p className="lede">{stockSummary(v, day)}</p>
         </div>
         <StockKeys current={t} label="Other stocks" />
@@ -196,6 +196,7 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
           </div>
         </section>
       </div>
+      </main>
 
       <SiteFoot readAt={readAt} jupiter={sized} />
     </>

@@ -35,6 +35,8 @@ const nyDay = ny({ weekday: 'short' });
 export const fmtDayMonth = (iso: string) => dayMonth.format(new Date(iso)); // "Sun 29 Nov"
 export const fmtDate = (iso: string) => date.format(new Date(iso)); // "29 Nov 2026"
 export const fmtShortDate = (iso: string) => shortDate.format(new Date(iso)); // "29 Nov"
+/** "29 Nov" when the date falls in `year`, "29 Nov 2025" when it doesn't. */
+export const fmtDateIn = (iso: string, year: number) => (new Date(iso).getUTCFullYear() === year ? fmtShortDate(iso) : fmtDate(iso));
 export const fmtUtc = (iso: string) => `${hm.format(new Date(iso))} UTC`; // "22:00 UTC"
 export const fmtNy = (iso: string) => `${nyDay.format(new Date(iso))} ${nyHm.format(new Date(iso))} New York`; // "Mon 9:30 AM New York"
 export const fmtMonth = (iso: string) => month.format(new Date(iso)); // "Nov"

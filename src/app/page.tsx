@@ -9,7 +9,7 @@ import { TickerProvider } from '@/components/ticker-context';
 import { WeekBar } from '@/components/week-bar';
 import { BandNote, WeekendTable } from '@/components/weekend-table';
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
-import { bps, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, mondayIso, usd } from '@/lib/format';
+import { bps, fmtDate, fmtDateIn, fmtDayMonth, fmtNy, fmtUtc, mondayIso, usd } from '@/lib/format';
 import { loadTrace, loadWeekends } from '@/lib/page-data';
 import { buildRecord } from '@/lib/record';
 import site from '@/lib/site.json';
@@ -31,6 +31,7 @@ export default async function Home() {
   const widest = [...graded].sort((a, b) => Math.abs(b.missBps) - Math.abs(a.missBps))[0];
   const refusals = DISPLAY_ORDER.flatMap((t) => record[t].refused.map((r) => ({ t, ...r })));
   const closer = DISPLAY_ORDER.reduce((n, t) => n + record[t].closer, 0);
+  const year = latest ? new Date(mondayIso(latest.monday)).getUTCFullYear() : new Date(readAt).getUTCFullYear();
 
   return (
     <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'}>
@@ -103,7 +104,7 @@ export default async function Home() {
                             {rs.filter((r) => r.t === t).map((r, j) => (
                               <Fragment key={r.monday}>
                                 {j ? ', ' : ''}
-                                <Link href={`/weekend/${r.monday}`}>{fmtShortDate(mondayIso(r.monday))}</Link>
+                                <Link href={`/weekend/${r.monday}`}>{fmtDateIn(mondayIso(r.monday), year)}</Link>
                               </Fragment>
                             ))}
                           </Fragment>
@@ -143,7 +144,7 @@ export default async function Home() {
               <h2 id="rec">The record</h2>
               <p>
                 {graded.length} graded weekends across five stocks, {fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}. Each dot is one
-                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; red is the latest. &ldquo;
+                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; the ringed dot is the latest. Each dot opens its weekend. &ldquo;
                 <RuleLink to="closer">Closer</RuleLink>&rdquo; counts weekends where Sunday&rsquo;s price was nearer the open than Friday&rsquo;s close; the
                 median miss ignores direction.
               </p>
@@ -154,9 +155,10 @@ export default async function Home() {
                 <p className="rnote">
                   Off the scale:{' '}
                   <b>
-                    {widest.t}, <Link href={`/weekend/${widest.monday}`}>weekend of {fmtShortDate(mondayIso(widest.monday))}</Link>, {bps(widest.missBps)}.
+                    {widest.t}, <Link href={`/weekend/${widest.monday}`}>weekend to {fmtDateIn(mondayIso(widest.monday), year)}</Link>, {bps(widest.missBps)}.
                   </b> Friday closed at {usd(widest.friClose)},
                   Monday opened at {usd(widest.monOpen)}, and Sunday&rsquo;s price was {usd(widest.sunday)}. A weekend price only carries what was known by Sunday night.
+                  How a miss this wide is checked: <RuleLink to="limits">the limits of the reference prices</RuleLink>.
                 </p>
               )}
               <p className="rnote">

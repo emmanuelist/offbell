@@ -51,7 +51,6 @@ function WeekendPlaceholder() {
     <div aria-busy="true">
       <header className="intro">
         <div>
-          <p className="kicker">Weekend</p>
           <div className="ph ph-h1" />
           <div className="ph ph-lede" />
         </div>
@@ -73,12 +72,11 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
 
   return (
     <TickerProvider initial={f.rows[0]?.ticker ?? 'TSLA'}>
-      <>
-
+      <main id="main">
         <header className="intro">
           <div>
-            <p className="kicker">{WEEKEND_NS === 'rehearsal' ? 'Rehearsal store, local only' : 'Weekend'} · {live ? 'captured live' : 'recomputed'}</p>
             <h1>{fmtWeekend(monday, fridayOf(monday))}</h1>
+            <p className="hmeta">{WEEKEND_NS === 'rehearsal' ? 'Rehearsal store, local only · ' : ''}{live ? 'Captured live' : 'Recomputed from candles'}</p>
             <p className="lede">{summaryOf(f, bps)}</p>
           </div>
           <nav className="pager" aria-label="Other weekends">
@@ -179,9 +177,9 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
             </div>
           </section>
         </div>
+      </main>
 
-        <SiteFoot readAt={readAt} jupiter={sized} />
-      </>
+      <SiteFoot readAt={readAt} jupiter={sized} />
     </TickerProvider>
   );
 }

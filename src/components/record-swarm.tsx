@@ -1,7 +1,7 @@
 // The record: every graded weekend per stock, placed by how far Sunday's price missed the open.
 // Server-rendered at fixed widths (chart-widths.ts) so labels never draw under 12 px; the CSS shows the one that fits.
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
-import { bps, direction, fmtShortDate, int, MINUS, mondayIso } from '@/lib/format';
+import { bps, direction, fmtDate, int, MINUS, mondayIso } from '@/lib/format';
 import type { TickerRecord } from '@/lib/record';
 import { CHART_WIDTHS, chartClass } from './chart-widths';
 
@@ -60,15 +60,25 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
                 dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step;
               }
               placed.push([cx, dy]);
-              const tip = `${t}, weekend of ${fmtShortDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.capture === 'live' ? ', captured live' : ''}`;
-              if (off) {
-                const s = g.missBps < 0 ? -1 : 1;
-                return <path key={g.monday} d={`M${cx + s * 2 * ds} ${cy + dy - 6 * ds} l${s * 9 * ds} ${6 * ds} l${-s * 9 * ds} ${6 * ds}z`} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'}><title>{`${tip} (off the scale)`}</title></path>;
-              }
+              const tip = `${t}, weekend to ${fmtDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.capture === 'live' ? ', captured live' : ''}${off ? ' (off the scale)' : ''}`;
+              const s = g.missBps < 0 ? -1 : 1;
+              // The latest is a ring, not a colour: red on this screen means a miss, and every dot here is one.
+              const mark = off ? (
+                <path d={`M${cx + s * 2 * ds} ${cy + dy - 6 * ds} l${s * 9 * ds} ${6 * ds} l${-s * 9 * ds} ${6 * ds}z`}
+                  fill={last ? 'var(--color-screen)' : 'var(--color-glow)'} stroke={last ? 'var(--color-glow)' : undefined} strokeWidth={last ? 2 : undefined} strokeLinejoin="round" />
+              ) : last ? (
+                <circle cx={cx} cy={cy + dy} r={rad + 2.5 * ds} fill="var(--color-screen)" stroke="var(--color-glow)" strokeWidth={2} />
+              ) : (
+                <circle cx={cx} cy={cy + dy} r={rad} fill="var(--color-glow)" fillOpacity={0.72} />
+              );
+              // Each mark opens its weekend; the pointer gets a wider target than the dot. Keyboard users reach
+              // the same pages from the stock pages' tables, so the marks stay out of the tab order.
               return (
-                <circle key={g.monday} cx={cx} cy={cy + dy} r={last ? rad + 2 * ds : rad} fill={last ? 'var(--color-miss)' : 'var(--color-glow)'} fillOpacity={last ? 1 : 0.72}>
+                <a key={g.monday} href={`/weekend/${g.monday}`} tabIndex={-1} className={last ? 'dot last' : 'dot'}>
                   <title>{tip}</title>
-                </circle>
+                  <circle cx={cx} cy={cy + dy} r={Math.max(rad * 1.9, 7)} fill="transparent" />
+                  {mark}
+                </a>
               );
             })}
           </g>
