@@ -1,15 +1,16 @@
 # State
-_Last verified: 2026-12-04 20:20 UTC at 337e60f (this commit follows it)_
+_Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** finish the M3 UI pass: motion pass (Emil review-animations), `impeccable polish`, re-run the critique (P1/P2 done, E-016). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
+**Next action:** M3 remaining critique findings are the user's call (list in PLAN; E-017). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |
 |---|---|---|
 | Homepage on real data in production: D-006 instrument for the weekend to 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
+| M3 colour (D-015), motion pass, polish, critique re-run (27/40) and its fixes in production: twin misses on the instrument, amber only for Sunday wins, labels apart on small misses, phone week status, off-scale weekends checked against their pools | ui-audit at 3e9f523 home 0 FAIL 0 WARN; 390/1024/1440 screenshots, 2026-12-05 | E-017 |
 | M3 critique P1 + P2 (19 fixes) in production: verdict under the H1, Friday's miss beside Sunday's with the verdict, miss inside the first phone screen, red only for misses, record dots link to weekends (widest drawing), stock links as an index, phone tables show band/reason, skip link + main on every page, new not-found page | ui-audit at 337e60f: home 49/0, weekend 51/0, method 50/0, NVDA 0 FAIL (PASS/FAIL); 375–1440 screenshots, 2026-12-04 | E-016 |
 | Backfill job `POST /api/jobs/backfill` (bearer, ≤26 weekends/call, holidays skipped, live docs kept); 65 weekends in the store | rebuilt into Redis 2026-12-04 (3 calls, 65 written, 8 holidays) | E-008 |
 | Instrument states server-render correctly: graded, taken-not-graded (Sunday night), refused | `test/instrument.test.tsx` on real fixture readings | 9555646 |
