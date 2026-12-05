@@ -396,7 +396,8 @@
   .mc-col .sd.off { border-radius: 0; width: clamp(6px, 100% + 4px, 0.75rem); }
   .mc-col .sd.off.up { top: 0; transform: translate(-50%, 0); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .mc-col .sd.off.dn { top: 100%; transform: translate(-50%, -100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .mc-col .rf { top: 50%; box-shadow: inset 0 0 0 1.5px var(--color-glow-dim); background: var(--color-screen); }
+  /* Refused is a cross, so it never reads as a hollow "Friday nearer" dot */
+  .mc-col .rf { top: 50%; border-radius: 0; background: linear-gradient(45deg, transparent 38%, var(--color-glow-dim) 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, var(--color-glow-dim) 38% 62%, transparent 62%); }
   .mc-col .pd { top: 50%; box-shadow: inset 0 0 0 1.5px var(--color-reading); background: var(--color-screen); }
   .mc-y { position: relative; font-size: var(--text-label); line-height: 1; color: var(--color-glow-dim); }
   .mc-y span { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; }
@@ -413,6 +414,7 @@
   .k-last { width: 0.875rem; height: 0.875rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-glow); }
   .k-fb { width: 0.5rem; height: 1rem; background: var(--color-glow); opacity: 0.32; }
   .k-rf, .k-pd { width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-glow-dim); }
+  .k-rf { border-radius: 0; box-shadow: none; background: linear-gradient(45deg, transparent 38%, var(--color-glow-dim) 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, var(--color-glow-dim) 38% 62%, transparent 62%); }
   .k-pd { box-shadow: inset 0 0 0 1.5px var(--color-reading); }
   .k-gap { width: 1rem; height: 0; border-top: 1px dashed var(--color-glow-dim); }
 
