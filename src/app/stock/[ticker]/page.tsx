@@ -92,7 +92,7 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
               </div>
               {v.graded > 0 && (
                 <div className="sreads">
-                  <div className="r">
+                  <div className="r sun">
                     <RuleLink to="closer" className="lbl">Sunday nearer than Friday</RuleLink>
                     <b><DotNum>{`${v.closer}`}</DotNum><span className="of"> of {v.graded}</span></b>
                     <small>graded weekends, {fmtShortDate(mondayIso(v.first!))} → {day(v.last!)}</small>
@@ -135,7 +135,7 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
           {v.weeks.length ? <StockTable v={v} /> : <p className="tnote">Nothing to list yet.</p>}
           <p className="tnote">
             Sunday and Friday: how far Sunday&rsquo;s price and Friday&rsquo;s close each sat from Monday&rsquo;s open, in bps; minus is below the open.
-            Closer: Sunday&rsquo;s price was nearer. Bands grade the Sunday miss: on the mark under 25 bps, near 25&ndash;100, wide over 100.
+            Nearer: whose price sat closer to the open, Sunday&rsquo;s (amber) or Friday&rsquo;s close (grey). Bands grade the Sunday miss: on the mark under 25 bps, near 25&ndash;100, wide over 100.
           </p>
         </section>
 

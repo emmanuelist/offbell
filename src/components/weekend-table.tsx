@@ -30,7 +30,7 @@ export function WeekendTable({ f }: { f: Featured }) {
             type="button"
             className="trow"
             aria-current={t === ticker}
-            aria-label={`${t}: Sunday ${r.status === 'taken' ? pctFromBps(r.impliedBps!) : 'refused'}, open ${g ? pctFromBps(g.actualBps) : 'pending'}, missed by ${g?.missBps != null ? bps(g.missBps) : 'not graded'}. Show on the instrument.`}
+            aria-label={`${t}: Sunday ${r.status === 'taken' ? pctFromBps(r.impliedBps!) : 'refused'}, open ${g ? pctFromBps(g.actualBps) : 'pending'}, missed by ${g?.missBps != null ? bps(g.missBps) : 'not graded'}${g?.closer == null ? '' : g.closer ? ', nearer than Friday’s close' : ', Friday’s close was nearer'}. Show on the instrument.`}
             onClick={() => pick(t)}
           >
             <span className="s">{t}</span>
@@ -38,6 +38,7 @@ export function WeekendTable({ f }: { f: Featured }) {
             <span className={`n${g ? '' : ' muted'}`}>{g ? pctFromBps(g.actualBps) : '9:30 NY'}</span>
             {/* On a phone the band column is gone: its word, or the refusal's reason, goes under the miss */}
             <span className={`n${g?.missBps != null ? ' miss' : ' muted'}`}>
+              {g?.missBps != null && g.closer != null && <i className="vd" data-won={g.closer ? 'sun' : 'fri'} aria-hidden="true" />}
               {g?.missBps != null ? bps(g.missBps) : '—'}
               {band === 'refused' ? <small className="bw why">{r.refusal ? REASON_SHORT[r.refusal.reason] : REASON_SHORT.unavailable}</small> : band !== 'pending' && <small className="bw">{word}</small>}
             </span>
@@ -54,7 +55,8 @@ export function BandNote() {
     <p className="tnote">
       Sunday and Open are <RuleLink to="miss">moves against Friday&rsquo;s close</RuleLink>. Missed by is{' '}
       <RuleLink to="miss">Sunday&rsquo;s price against Monday&rsquo;s open</RuleLink>, graded in <RuleLink to="bands">bands</RuleLink>: on the mark under
-      25 bps, near 25&ndash;100, wide over 100.
+      25 bps, near 25&ndash;100, wide over 100. A filled amber dot means Sunday&rsquo;s price was{' '}
+      <RuleLink to="closer">nearer the open than Friday&rsquo;s close</RuleLink>; a hollow one, Friday&rsquo;s close was nearer.
     </p>
   );
 }

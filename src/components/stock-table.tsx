@@ -19,7 +19,7 @@ export function StockTable({ v }: { v: StockView }) {
         <span className="lbl">Weekend to</span>
         <span className="lbl">Sunday</span>
         <span className="lbl">Friday</span>
-        <span className="lbl">Closer</span>
+        <span className="lbl">Nearer</span>
         <span className="lbl wide">Band</span>
         {depth && <span className="lbl wide">Depth</span>}
       </div>
@@ -32,7 +32,7 @@ export function StockTable({ v }: { v: StockView }) {
               {w.capture === 'live' && <small>live</small>}
             </span>
             {w.kind === 'graded' ? (
-              <span className={`n miss${w.closer ? ' won' : ''}`}>{bpsNum(w.missBps)}</span>
+              <span className={`n${w.closer ? ' won' : ''}`}>{bpsNum(w.missBps)}</span>
             ) : (
               <span className="n muted">
                 {w.kind === 'refused' ? 'Refused' : 'Pending'}
@@ -40,7 +40,14 @@ export function StockTable({ v }: { v: StockView }) {
               </span>
             )}
             <span className={`n fri${w.kind === 'graded' && !w.closer ? ' won' : ''}`}>{w.fridayMissBps != null ? bpsNum(w.fridayMissBps) : '—'}</span>
-            <span className="n">{w.kind === 'graded' ? (w.closer ? 'Yes' : 'No') : '—'}</span>
+            {w.kind === 'graded' ? (
+              <span className="n vcell" data-won={w.closer ? 'sun' : 'fri'}>
+                <i className="vd" data-won={w.closer ? 'sun' : 'fri'} aria-hidden="true" />
+                {w.closer ? 'Sunday' : 'Friday'}
+              </span>
+            ) : (
+              <span className="n muted">—</span>
+            )}
             <span className="chip wide" data-band={band}>
               {w.kind === 'graded' ? BAND_WORD[w.band] : w.kind === 'refused' ? REASON_SHORT[w.reason] : 'Pending'}
             </span>

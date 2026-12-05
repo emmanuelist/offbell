@@ -28,7 +28,8 @@ function Verdict({ sunBps, friBps }: { sunBps: number; friBps: number }) {
     <div className="vs">
       <span className="lbl">Friday&rsquo;s close missed</span>
       <b><DotNum>{int(fri)}</DotNum><small>bps</small></b>
-      <span className="vword">
+      <span className="vword" data-won={level ? undefined : closer ? 'sun' : 'fri'}>
+        {!level && <i className="vd" data-won={closer ? 'sun' : 'fri'} aria-hidden="true" />}
         <RuleLink to="closer">{level ? 'Level with Friday' : closer ? 'Sunday closer' : 'Friday closer'}</RuleLink>
         {level ? '' : fri === sun ? ' by under 1 bps' : ` by ${int(Math.abs(fri - sun))} bps`}
       </span>

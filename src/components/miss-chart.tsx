@@ -1,6 +1,6 @@
 // The stock page's chart: every weekend for one stock, left to right in calendar weeks. Monday's open is the
-// centre line. The grey bar is how far Friday's close sat from it; the red dot is how far Sunday's price did.
-// When the dot is nearer the line than the end of its bar, Sunday was closer. Drawn in HTML so its labels stay at
+// centre line. The grey bar is how far Friday's close sat from it; the dot is how far Sunday's price did. The dot is
+// filled amber (Sunday's colour) when Sunday was closer, and hollow when Friday's close was, whose bar then brightens. Drawn in HTML so its labels stay at
 // their set sizes at every width; the table below holds the same numbers for screen readers.
 import type { CSSProperties } from 'react';
 import { bpsNum, fmtDate, fmtMonth, int, MINUS, mondayIso } from '@/lib/format';
@@ -43,12 +43,12 @@ export function MissChart({ v }: { v: StockView }) {
             const f = w?.fridayMissBps ?? null;
             return (
               <span key={monday} className="mc-col" title={tip(monday, w)} aria-hidden="true">
-                {f != null && <i className="fb" style={{ top: pct(Math.min(50, y(f))), height: pct(Math.max(0.6, Math.abs(y(f) - 50))) }} />}
+                {f != null && <i className={`fb${w?.kind === 'graded' && !w.closer ? ' won' : ''}`} style={{ top: pct(Math.min(50, y(f))), height: pct(Math.max(0.6, Math.abs(y(f) - 50))) }} />}
                 {w?.kind === 'graded' &&
                   (Math.abs(w.missBps) > lim ? (
-                    <i className={`sd off ${w.missBps > 0 ? 'up' : 'dn'}`} />
+                    <i className={`sd off ${w.missBps > 0 ? 'up' : 'dn'}${w.closer ? '' : ' hollow'}`} />
                   ) : (
-                    <i className="sd" style={{ top: pct(y(w.missBps)) }} />
+                    <i className={`sd${w.closer ? '' : ' hollow'}`} style={{ top: pct(y(w.missBps)) }} />
                   ))}
                 {w?.kind === 'refused' && <i className="rf" />}
                 {w?.kind === 'pending' && <i className="pd" />}
@@ -73,7 +73,8 @@ export function MissChart({ v }: { v: StockView }) {
         ))}
       </div>
       <figcaption className="mc-key">
-        <span><i className="k-sd" />Sunday&rsquo;s price, against Monday&rsquo;s open</span>
+        <span><i className="k-sd" />Sunday&rsquo;s price, nearer the open than Friday&rsquo;s</span>
+        <span><i className="k-sd hollow" />Sunday&rsquo;s price, Friday&rsquo;s nearer</span>
         <span><i className="k-fb" />Friday&rsquo;s close, against Monday&rsquo;s open</span>
         {v.refused > 0 && <span><i className="k-rf" />Refused, not counted</span>}
         {v.weeks.some((w) => w.kind === 'pending') && <span><i className="k-pd" />Taken, graded at the open</span>}

@@ -45,7 +45,8 @@ export default async function Home() {
             {graded.length > 0 && (
               <p className="verdict">
                 Across {graded.length} graded weekends ({fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}), Sunday&rsquo;s price was{' '}
-                <RuleLink to="closer">nearer Monday&rsquo;s open than Friday&rsquo;s close</RuleLink> {closer} times ({Math.round((closer / graded.length) * 100)}%).
+                <RuleLink to="closer">nearer Monday&rsquo;s open than Friday&rsquo;s close</RuleLink>{' '}
+                <b className="sunwin">{closer} times ({Math.round((closer / graded.length) * 100)}%)</b>.
               </p>
             )}
           </header>
@@ -144,13 +145,17 @@ export default async function Home() {
               <h2 id="rec">The record</h2>
               <p>
                 {graded.length} graded weekends across five stocks, {fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}. Each dot is one
-                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>; the ringed dot is the latest. &ldquo;
-                <RuleLink to="closer">Closer</RuleLink>&rdquo; counts weekends where Sunday&rsquo;s price was nearer the open than Friday&rsquo;s close; the
-                median miss ignores direction.
+                weekend, placed by <RuleLink to="miss">how far Sunday&rsquo;s price missed the open</RuleLink>, and filled amber when Sunday&rsquo;s price was{' '}
+                <RuleLink to="closer">nearer the open than Friday&rsquo;s close</RuleLink>. The median miss ignores direction.
               </p>
             </div>
             <div className="screen">
               <RecordSwarm record={record} latest={latest?.monday ?? null} />
+              <p className="mc-key">
+                <span><i className="k-sd" />Sunday nearer the open than Friday&rsquo;s close</span>
+                <span><i className="k-sd hollow" />Friday&rsquo;s close nearer</span>
+                <span><i className="k-last" />The latest weekend</span>
+              </p>
               {widest && Math.abs(widest.missBps) > 500 && (
                 <p className="rnote">
                   Off the scale:{' '}

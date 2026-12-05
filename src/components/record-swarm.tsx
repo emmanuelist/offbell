@@ -41,14 +41,14 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
                 <text x={left} y={y0 + 14} fontSize={13} fontWeight={700} fill="var(--color-glow)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">{t}</text>
                 <text x={W - right} y={y0 + 14} textAnchor="end" fontSize={fs} fill="var(--color-glow-dim)" stroke="var(--color-screen)" strokeWidth={6} paintOrder="stroke">
                   {W < 300
-                    ? `${R.closer}/${R.graded.length} closer · ${int(R.medianMissBps ?? 0)} bps`
-                    : `${R.closer} of ${R.graded.length} closer · median ${int(R.medianMissBps ?? 0)} bps`}
+                    ? <><tspan fill="var(--color-reading)" fontWeight={700}>{R.closer}/{R.graded.length}</tspan> closer · {int(R.medianMissBps ?? 0)} bps</>
+                    : <><tspan fill="var(--color-reading)" fontWeight={700}>{R.closer} of {R.graded.length}</tspan> closer · median {int(R.medianMissBps ?? 0)} bps</>}
                 </text>
               </>
             ) : (
               <>
                 <text x={0} y={cy + 5} fontSize={15} fontWeight={700} fill="var(--color-glow)">{t}</text>
-                <text x={W - right + 18} y={cy - 2} fontSize={13} fill="var(--color-glow)"><tspan fontWeight={700}>{R.closer} of {R.graded.length}</tspan> closer</text>
+                <text x={W - right + 18} y={cy - 2} fontSize={13} fill="var(--color-glow)"><tspan fontWeight={700} fill="var(--color-reading)">{R.closer} of {R.graded.length}</tspan> closer</text>
                 <text x={W - right + 18} y={cy + 15} fontSize={12} fill="var(--color-glow-dim)">median miss {int(R.medianMissBps ?? 0)} bps</text>
               </>
             )}
@@ -60,16 +60,27 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
                 dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step;
               }
               placed.push([cx, dy]);
-              const tip = `${t}, weekend to ${fmtDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.capture === 'live' ? ', captured live' : ''}${off ? ' (off the scale)' : ''}`;
+              const tip = `${t}, weekend to ${fmtDate(mondayIso(g.monday))}: ${bps(g.missBps)}, Sunday ${direction(g.missBps)}${g.closer ? ', nearer than Friday’s close' : ', Friday’s close was nearer'}${g.capture === 'live' ? ', captured live' : ''}${off ? ' (off the scale)' : ''}`;
               const s = g.missBps < 0 ? -1 : 1;
-              // The latest is a ring, not a colour: red on this screen means a miss, and every dot here is one.
-              const mark = off ? (
-                <path d={`M${cx + s * 2 * ds} ${cy + dy - 6 * ds} l${s * 9 * ds} ${6 * ds} l${-s * 9 * ds} ${6 * ds}z`}
-                  fill={last ? 'var(--color-screen)' : 'var(--color-glow)'} stroke={last ? 'var(--color-glow)' : undefined} strokeWidth={last ? 2 : undefined} strokeLinejoin="round" />
-              ) : last ? (
-                <circle cx={cx} cy={cy + dy} r={rad + 2.5 * ds} fill="var(--color-screen)" stroke="var(--color-glow)" strokeWidth={2} />
+              // Colour answers the record's question: filled amber (Sunday's colour) when Sunday's price was nearer the open
+              // than Friday's close, hollow grey when Friday's was. The fill difference carries it without colour too.
+              // The latest weekend keeps its own mark and gains a halo.
+              const won = g.closer;
+              const paint = won
+                ? { fill: 'var(--color-reading)', fillOpacity: 0.92 }
+                : { fill: 'var(--color-screen)', stroke: 'var(--color-glow-dim)', strokeWidth: 1.5 };
+              const body = off ? (
+                <path d={`M${cx + s * 2 * ds} ${cy + dy - 6 * ds} l${s * 9 * ds} ${6 * ds} l${-s * 9 * ds} ${6 * ds}z`} {...paint} strokeLinejoin="round" />
               ) : (
-                <circle cx={cx} cy={cy + dy} r={rad} fill="var(--color-glow)" fillOpacity={0.72} />
+                <circle cx={cx} cy={cy + dy} r={won ? rad : rad - 0.75} {...paint} />
+              );
+              const mark = last ? (
+                <g>
+                  <circle cx={off ? cx + s * 6 * ds : cx} cy={cy + dy} r={rad + 4 * ds} fill="none" stroke="var(--color-glow)" strokeWidth={1.5} />
+                  {body}
+                </g>
+              ) : (
+                body
               );
               // On the widest drawing, where the pointer is a mouse, each mark opens its weekend, with a wider target
               // than the dot. Narrower drawings pack dots too close to tap one, so there they only carry the tooltip.
