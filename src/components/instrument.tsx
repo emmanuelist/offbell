@@ -38,7 +38,7 @@ function Verdict({ sunBps, friBps }: { sunBps: number; friBps: number }) {
 }
 
 export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string }) {
-  const { ticker, setTicker } = useTicker();
+  const { ticker, moved, setTicker } = useTicker();
   const now = useNow(renderedAt);
   const row = f.rows.find((r) => r.ticker === ticker) ?? f.rows[0];
   const r = row.reading;
@@ -50,7 +50,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
 
   return (
     <section className="device" id="instrument" aria-label="Weekend instrument">
-      <div className="screen inst">
+      <div className="screen inst" data-moved={moved || undefined}>
         <div className="sbar">
           <span>
             {f.graded ? '' : 'This weekend · '}{fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)} · closed {closedHours.toFixed(1)} h
