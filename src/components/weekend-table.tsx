@@ -9,6 +9,8 @@ export function WeekendTable({ f }: { f: Featured }) {
   const { ticker, setTicker } = useTicker();
   const pick = (t: (typeof f.rows)[number]['ticker']) => {
     setTicker(t);
+    const screen = document.querySelector('#instrument .screen')?.getBoundingClientRect();
+    if (screen && screen.top >= 0 && screen.bottom <= window.innerHeight) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('instrument')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
@@ -54,7 +56,7 @@ export function BandNote() {
   return (
     <p className="tnote">
       Sunday and Open are <RuleLink to="miss">moves against Friday&rsquo;s close</RuleLink>. Missed by is{' '}
-      <RuleLink to="miss">Sunday&rsquo;s price against Monday&rsquo;s open</RuleLink>, graded in <RuleLink to="bands">bands</RuleLink>: on the mark under
+      <RuleLink to="miss">Sunday&rsquo;s price against Monday&rsquo;s open</RuleLink>; minus means Sunday read below the open. It is graded in <RuleLink to="bands">bands</RuleLink>: on the mark under
       25 bps, near 25&ndash;100, wide over 100. A filled amber dot means Sunday&rsquo;s price was{' '}
       <RuleLink to="closer">nearer the open than Friday&rsquo;s close</RuleLink>; a hollow one, Friday&rsquo;s close was nearer.
     </p>

@@ -82,6 +82,7 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  p, li, dd { text-wrap: pretty; }
   body {
     background: var(--color-surface);
     color: var(--color-text);
@@ -200,6 +201,7 @@
   .nodata { margin: 1rem 0; padding: 1.5rem 1rem; border: 1px dashed var(--color-screen-grid); border-radius: 0.5rem; color: var(--color-glow-dim); font-size: var(--text-small); }
   .missrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; border-top: 1px solid var(--color-screen-grid); padding-top: 0.75rem; margin-top: 0.25rem; }
   .missrow .big { font-family: var(--font-dot); font-weight: 900; font-size: var(--text-display); line-height: var(--text-display--line-height); color: var(--color-miss); letter-spacing: -0.03em; }
+  .missrow .big small a.rule { color: var(--color-glow-dim); }
   .missrow .big small { font-family: var(--font-sans); font-weight: 600; font-size: 0.28em; letter-spacing: 0.06em; margin-left: 0.3em; text-transform: uppercase; }
   .missrow .big.wait { color: var(--color-glow-dim); font-size: var(--text-read); }
   .missrow p { margin: 0; color: var(--color-glow-dim); font-size: var(--text-body); line-height: var(--text-body--line-height); max-width: 29.25em; flex: 1 1 18rem; }
@@ -233,6 +235,7 @@
   @media (min-width: 80rem) { .plate { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .plate b { display: block; font-weight: 600; overflow-wrap: anywhere; }
   /* 44 px to tap, without the plate's rows growing: the negative margin gives the extra height back. */
+  .plate a:focus-visible { outline-offset: -2px; }
   .plate a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.6875rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .plate .proof b { color: var(--color-text); }
 
@@ -241,8 +244,9 @@
   .bhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 1rem; }
   .bhead h2 { font-weight: 600; font-size: var(--text-h2); line-height: var(--text-h2--line-height); font-stretch: 85%; letter-spacing: -0.01em; margin: 0; }
   .bhead p { margin: 0; color: var(--color-text-muted); font-size: var(--text-body); line-height: var(--text-body--line-height); max-width: 40em; }
-  .two { display: grid; gap: var(--spacing-section); }
-  @media (min-width: 64rem) { .two { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; margin-top: var(--spacing-section); } .two .block { margin-top: 0; } }
+  .two { display: grid; gap: var(--spacing-section); margin-top: var(--spacing-section); }
+  .two .block { margin-top: 0; }
+  @media (min-width: 64rem) { .two { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; } }
 
   /* Table: this weekend, all five */
   .wtable { border-top: 2px solid var(--color-text); }
@@ -282,7 +286,7 @@
 
   /* Corrections and method */
   .corr { background: var(--color-surface-raised); border: 1px solid var(--color-divider); border-radius: 0.75rem; padding: 1rem 1.125rem; }
-  .corr h3, .method h3 { font-weight: 600; font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-stretch: 85%; margin: 0 0 0.5rem; letter-spacing: 0.01em; }
+  .corr :is(h2, h3), .method :is(h2, h3) { font-weight: 600; font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-stretch: 85%; margin: 0 0 0.5rem; letter-spacing: 0.01em; }
   .corr p { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); }
   .corr p + p { margin-top: 0.5rem; }
   .method { margin-top: 1.25rem; }
@@ -296,7 +300,7 @@
   .swarm a.dot { cursor: pointer; }
   .swarm a.dot:not(.last):hover > :last-child { fill-opacity: 1; }
   .swarm a.dot:hover > :last-child { stroke: var(--color-glow); stroke-width: 2; }
-  .rnote { font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-glow-dim); margin: 0.75rem 0 0; max-width: 48em; }
+  .rnote { font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-glow-dim); margin: 0.75rem 0 0; max-width: 40em; }
   .rnote b { color: var(--color-miss); }
 
   /* Links inside running text: underlined, so they read as links without colour */

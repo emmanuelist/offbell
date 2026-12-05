@@ -95,8 +95,8 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
               </Link>
             ) : (
               <Link className="pg next" href="/">
-                <span className="lbl">Latest</span>
-                <b>Back to the front page</b>
+                <span className="lbl">No later weekend yet</span>
+                <b>The front page</b>
               </Link>
             )}
           </nav>

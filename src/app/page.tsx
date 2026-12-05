@@ -88,7 +88,7 @@ export default async function Home() {
 
           <section className="block" aria-labelledby="cx" id="method">
             <div className="corr">
-              <h3 id="cx">Corrections</h3>
+              <h2 id="cx">Corrections</h2>
               {refusals.length ? (
                 <>
                   <p>No reading was printed for these weekends, and none of them counts in the record (<RuleLink to="refusals">the refusal rule</RuleLink>).</p>
@@ -121,7 +121,7 @@ export default async function Home() {
               <p>Weekends with a US market holiday on the Friday or the Monday are skipped, not refused.</p>
             </div>
             <div className="method">
-              <h3>How each reading is made</h3>
+              <h2>How each reading is made</h2>
               <ol>
                 <li><span><b>Friday&rsquo;s close</b>The official close, the baseline for every percentage.</span></li>
                 <li>
