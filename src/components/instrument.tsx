@@ -1,12 +1,12 @@
 'use client';
 // The signature component (D-006): one weekend on a dark screen set into a grey casing. Friday's close,
-// Sunday's reading and Monday's open as readouts; the trace between them; the miss in red; five keys to
+// Sunday's reading and Monday's open as readouts; the trace between them; Sunday's miss beside Friday's; five keys to
 // change stock; and a plate saying where every number came from.
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { DISPLAY_ORDER } from '@/lib/coverage';
 import {
-  bps, compactUsd, devnetTx, direction, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, geckoPool, int, mondayIso, pctFromBps, shortAddr, solscanTx, usd,
+  bps, compactUsd, readable, devnetTx, direction, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, geckoPool, int, mondayIso, pctFromBps, shortAddr, solscanTx, usd,
 } from '@/lib/format';
 import { stockSlug } from '@/lib/stock';
 import { REASON_SHORT, type Featured } from '@/lib/view';
@@ -19,21 +19,36 @@ import { useNow } from './use-now';
 const nyHour = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false });
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Friday's miss beside Sunday's, and which was nearer the open, by the numbers shown (closer is strict: grade()). */
-function Verdict({ sunBps, friBps }: { sunBps: number; friBps: number }) {
+/** Sunday's miss beside Friday's, equal in size, with the nearer one marked (closer is strict: grade()). The question the
+ * product asks is the comparison, so the comparison is the hero, not Sunday's miss alone. */
+function Misses({ sunBps, friBps }: { sunBps: number; friBps: number }) {
   const sun = Math.round(Math.abs(sunBps)), fri = Math.round(Math.abs(friBps));
-  const closer = Math.abs(sunBps) < Math.abs(friBps);
-  const level = Math.abs(sunBps) === Math.abs(friBps);
+  const won = Math.abs(sunBps) < Math.abs(friBps) ? 'sun' : Math.abs(friBps) < Math.abs(sunBps) ? 'fri' : null;
+  const mark = (who: 'sun' | 'fri') =>
+    won === who ? (
+      <span className="mw"><i className="vd" data-won={who} aria-hidden="true" />Nearer the open</span>
+    ) : (
+      <span className="mw" aria-hidden="true" />
+    );
   return (
-    <div className="vs">
-      <span className="lbl">Friday&rsquo;s close missed</span>
-      <b><DotNum>{int(fri)}</DotNum><small>bps</small></b>
-      <span className="vword" data-won={level ? undefined : closer ? 'sun' : 'fri'}>
-        {!level && <i className="vd" data-won={closer ? 'sun' : 'fri'} aria-hidden="true" />}
-        <RuleLink to="closer">{level ? 'Level with Friday' : closer ? 'Sunday closer' : 'Friday closer'}</RuleLink>
-        {level ? '' : fri === sun ? ' by under 1 bps' : ` by ${int(Math.abs(fri - sun))} bps`}
+    <>
+      <div className="pair">
+        <div className="mx sun" data-won={won === 'sun' || undefined}>
+          <RuleLink to="miss" className="lbl">Sunday missed</RuleLink>
+          <b><DotNum>{int(sun)}</DotNum><small>bps</small></b>
+          {mark('sun')}
+        </div>
+        <div className="mx fri" data-won={won === 'fri' || undefined}>
+          <RuleLink to="closer" className="lbl">Friday missed</RuleLink>
+          <b><DotNum>{int(fri)}</DotNum><small>bps</small></b>
+          {mark('fri')}
+        </div>
+      </div>
+      <span className="vword" data-won={won ?? undefined}>
+        <RuleLink to="closer">{won === 'sun' ? 'Sunday closer' : won === 'fri' ? 'Friday closer' : 'Level with Friday'}</RuleLink>
+        {won ? (fri === sun ? ' by under 1 bps' : ` by ${int(Math.abs(fri - sun))} bps`) : ''}
       </span>
-    </div>
+    </>
   );
 }
 
@@ -116,17 +131,16 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
         <div className="missrow" aria-live="polite">
           {g && g.missBps != null ? (
             <>
-              <div className="big"><DotNum>{int(Math.abs(g.missBps))}</DotNum><small><RuleLink to="miss" className="pad">bps missed</RuleLink></small></div>
-              <Verdict sunBps={g.missBps} friBps={g.fridayMissBps} />
+              <Misses sunBps={g.missBps} friBps={g.fridayMissBps} />
               <p>
-                Sunday {direction(g.missBps)} ({bps(g.missBps)}); the grey bar beside the red one is Friday&rsquo;s miss. After the reading the trace dims: it
+                Sunday {direction(g.missBps)}, {bps(g.missBps)} ({pctFromBps(g.missBps)}); the grey bar beside the red one is Friday&rsquo;s miss. After the reading the trace dims: it
                 shows what traded later, which the reading couldn&rsquo;t know.
               </p>
             </>
           ) : !taken ? (
             <>
               <div className="big wait">No reading</div>
-              <p>{r.refusal?.detail} A <RuleLink to="refusals">refused</RuleLink> weekend is never graded or counted.</p>
+              <p>{r.refusal ? readable(r.refusal.detail) : ''} A <RuleLink to="refusals">refused</RuleLink> weekend is never graded or counted.</p>
             </>
           ) : (
             <>
@@ -182,7 +196,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
                   Devnet memo, {fmtShortDate(f.proof.blockTime)} {fmtUtc(f.proof.blockTime)}
                 </a>
               ) : f.capture === 'recomputed' ? (
-                'No: recomputed from candles'
+                'Recomputed, so no memo. Live readings get one before the open'
               ) : (
                 'Memo pending'
               )}

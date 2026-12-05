@@ -29,13 +29,13 @@ describe('Instrument states', () => {
   it('graded: shows the miss in basis points and the record', () => {
     const doc: WeekendDoc = { ...base, monday: '2026-11-30', capture: 'recomputed', readingAt: '2026-11-29T22:00:00Z', readings: [tsla], grades: [{ ticker: 'TSLA', monOpen: { price: 415.02, at: '2026-11-30T14:30:00Z', source: 'yahoo' }, ...grade(400, 415.02, tsla.price!) }], gradedAt: '2026-11-30T15:00:00Z' };
     const html = render(doc, '2026-12-03T22:00:00Z');
-    expect(html).toContain('bps missed');
+    expect(html).toContain('Sunday missed</a>');
     expect(html).toContain('Sunday read low');
-    expect(html).toContain('No: recomputed from candles');
+    expect(html).toContain('Recomputed, so no memo');
     expect(html).toContain('Sunday closer than Friday</dt><dd><b><a href="/stock/tsla">1 of 1, 30 Nov 2026</a>');
     expect(html).toContain('271');
     // Friday's miss beside Sunday's, and the verdict from the numbers shown: |−362| vs |−271|
-    expect(html).toContain('Friday’s close missed');
+    expect(html).toContain('Friday missed</a>');
     expect(html).toContain('Sunday closer</a> by 91 bps');
   });
 
@@ -45,7 +45,7 @@ describe('Instrument states', () => {
     expect(html).toContain('Graded at the open');
     expect(html).toContain('This weekend');
     expect(html).toContain('Memo pending');
-    expect(html).not.toContain('bps missed');
+    expect(html).not.toContain('Sunday missed</a>');
   });
 
   it('taken with tradable size: shows the three costs, the quote time and the Jupiter credit, never the raw quote', async () => {
@@ -72,7 +72,7 @@ describe('Instrument states', () => {
     expect(html).toContain('href="/method#refusals"');
     expect(html).toContain('href="/method#friday-close"');
     expect(html.replace(/<[^>]+>/g, '')).toContain('A refused weekend is never graded or counted');
-    expect(html).not.toContain('bps missed');
+    expect(html).not.toContain('Sunday missed</a>');
     expect(html).not.toMatch(/Sunday read (low|high)/);
   });
 });

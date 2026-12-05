@@ -6,7 +6,7 @@ import { SiteFoot, SiteNav } from '@/components/site-chrome';
 import { RuleLink } from '@/components/rule-link';
 import { StockKeys } from '@/components/stock-keys';
 import { TickerProvider } from '@/components/ticker-context';
-import { WeekBar } from '@/components/week-bar';
+import { WeekBar, WeekStatus } from '@/components/week-bar';
 import { BandNote, WeekendTable } from '@/components/weekend-table';
 import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
 import { bps, fmtDate, fmtDateIn, fmtDayMonth, fmtNy, fmtUtc, mondayIso, usd } from '@/lib/format';
@@ -28,9 +28,22 @@ export default async function Home() {
   const firsts = DISPLAY_ORDER.map((t) => record[t].first).filter((m): m is string => m != null).sort();
   const lasts = DISPLAY_ORDER.map((t) => record[t].last).filter((m): m is string => m != null).sort();
   const live = docs.filter((d) => d.capture === 'live').length;
-  const widest = [...graded].sort((a, b) => Math.abs(b.missBps) - Math.abs(a.missBps))[0];
+  // Every weekend drawn off the record's scale, widest first, each with what its own pool traded at as Friday closed: the
+  // check on a reference close that looks wrong.
+  const offScale = await Promise.all(
+    graded
+      .filter((g) => Math.abs(g.missBps) > 500)
+      .sort((a, b) => Math.abs(b.missBps) - Math.abs(a.missBps))
+      .map(async (g) => {
+        const pool = docs.find((d) => d.monday === g.monday)?.readings.find((r) => r.ticker === g.t)?.poolRef.pool;
+        const trace = pool ? await loadTrace(pool, g.monday) : null;
+        return { ...g, poolAtClose: trace?.[0]?.[1] ?? null };
+      }),
+  );
   const refusals = DISPLAY_ORDER.flatMap((t) => record[t].refused.map((r) => ({ t, ...r })));
   const closer = DISPLAY_ORDER.reduce((n, t) => n + record[t].closer, 0);
+  const friNearer = graded.filter((g) => Math.abs(g.fridayMissBps) < Math.abs(g.missBps)).length;
+  const level = graded.length - closer - friNearer;
   const year = latest ? new Date(mondayIso(latest.monday)).getUTCFullYear() : new Date(readAt).getUTCFullYear();
 
   return (
@@ -46,9 +59,11 @@ export default async function Home() {
               <p className="verdict">
                 Across {graded.length} graded weekends ({fmtDate(mondayIso(firsts[0]))} to {fmtDate(mondayIso(lasts.at(-1)!))}), Sunday&rsquo;s price was{' '}
                 <RuleLink to="closer">nearer Monday&rsquo;s open than Friday&rsquo;s close</RuleLink>{' '}
-                <b className="sunwin">{closer} times ({Math.round((closer / graded.length) * 100)}%)</b>.
+                <b className="sunwin">{closer} times</b> ({Math.round((closer / graded.length) * 100)}%); Friday&rsquo;s close was nearer <b>{friNearer} times</b>
+                {level ? `, and they were level ${level === 1 ? 'once' : `${level} times`}` : ''}.
               </p>
             )}
+            <WeekStatus renderedAt={readAt} />
           </header>
           <div className="about">
             <p className="lede">{site.lede}</p>
@@ -88,7 +103,7 @@ export default async function Home() {
 
           <section className="block" aria-labelledby="cx" id="method">
             <div className="corr">
-              <h2 id="cx">Corrections</h2>
+              <h2 id="cx">Refused weekends</h2>
               {refusals.length ? (
                 <>
                   <p>No reading was printed for these weekends, and none of them counts in the record (<RuleLink to="refusals">the refusal rule</RuleLink>).</p>
@@ -156,14 +171,21 @@ export default async function Home() {
                 <span><i className="k-sd hollow" />Friday&rsquo;s close nearer</span>
                 <span><i className="k-last" />The latest weekend</span>
               </p>
-              {widest && Math.abs(widest.missBps) > 500 && (
-                <p className="rnote">
+              {offScale.map((w) => (
+                <p className="rnote" key={`${w.t}${w.monday}`}>
                   Off the scale:{' '}
                   <b>
-                    {widest.t}, <Link href={`/weekend/${widest.monday}`}>weekend to {fmtDateIn(mondayIso(widest.monday), year)}</Link>, {bps(widest.missBps)}.
-                  </b> Friday closed at {usd(widest.friClose)},
-                  Monday opened at {usd(widest.monOpen)}, and Sunday&rsquo;s price was {usd(widest.sunday)}. A weekend price only carries what was known by Sunday night.
-                  How a miss this wide is checked: <RuleLink to="limits">the limits of the reference prices</RuleLink>.
+                    {w.t}, <Link href={`/weekend/${w.monday}`}>weekend to {fmtDateIn(mondayIso(w.monday), year)}</Link>, {bps(w.missBps)}.
+                  </b>{' '}
+                  Friday closed at {usd(w.friClose)}, Monday opened at {usd(w.monOpen)}, and Sunday&rsquo;s price was {usd(w.sunday)}.
+                  {w.poolAtClose != null &&
+                    ` ${w.t}x's own pool traded at ${usd(w.poolAtClose)} as Friday closed${Math.abs(w.poolAtClose / w.friClose - 1) < 0.01 ? ', which agrees with the close' : ''}.`}
+                </p>
+              ))}
+              {offScale.length > 0 && (
+                <p className="rnote">
+                  A weekend price only carries what was known by Sunday night. How a miss this wide is checked:{' '}
+                  <RuleLink to="limits">the limits of the reference prices</RuleLink>.
                 </p>
               )}
               <p className="rnote">

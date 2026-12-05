@@ -39,6 +39,8 @@ export const fmtShortDate = (iso: string) => shortDate.format(new Date(iso)); //
 export const fmtDateIn = (iso: string, year: number) => (new Date(iso).getUTCFullYear() === year ? fmtShortDate(iso) : fmtDate(iso));
 export const fmtUtc = (iso: string) => `${hm.format(new Date(iso))} UTC`; // "22:00 UTC"
 export const fmtNy = (iso: string) => `${nyDay.format(new Date(iso))} ${nyHm.format(new Date(iso))} New York`; // "Mon 9:30 AM New York"
+/** Stored refusal details carry ISO times; shown, they read "Sun 21 Dec, 22:00 UTC". */
+export const readable = (s: string) => s.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z/g, (iso) => `${fmtDayMonth(iso)}, ${fmtUtc(iso)}`);
 export const fmtMonth = (iso: string) => month.format(new Date(iso)); // "Nov"
 export const mondayIso = (monday: string) => `${monday}T12:00:00Z`;
 

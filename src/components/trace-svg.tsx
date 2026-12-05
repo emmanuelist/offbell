@@ -40,6 +40,14 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
   const xe = W - pr;
   const taken = d.impliedBps != null && Date.parse(d.nowIso) >= Date.parse(d.readingAt);
   const fs = 12;
+  // FRI and OPEN share the right edge. When Monday's open lands near Friday's close (a small move, the good outcome),
+  // push the two labels apart around their midpoint so neither covers the other.
+  const yFri = Y(0), yOpen = d.actualBps != null ? Y(d.actualBps) : null;
+  const near = yOpen != null && Math.abs(yOpen - yFri) < 16;
+  const up = yOpen != null && yOpen <= yFri ? 1 : -1; // 1 when the open sits above Friday's line
+  const mid = yOpen != null ? (yOpen + yFri) / 2 : yFri;
+  const friLabelY = near ? mid + up * 8 + 4 : yFri + 4;
+  const openLabelY = near ? mid - up * 8 + 4 : (yOpen ?? 0) + 4;
 
   return (
     <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={d.label}>
@@ -52,7 +60,7 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
         </g>
       ))}
       <line x1={pl} x2={xe} y1={Y(0)} y2={Y(0)} stroke="var(--color-glow-dim)" strokeOpacity={0.5} />
-      <text x={xe + 8} y={Y(0) + 4} fontSize={fs} fill="var(--color-glow-dim)">FRI</text>
+      <text x={xe + 8} y={friLabelY} fontSize={fs} fill="var(--color-glow-dim)">FRI</text>
       {pts.length > 1 && (
         <>
           <path className="draw" d={path(before)} fill="none" stroke="var(--color-glow)" strokeWidth={2} strokeLinejoin="round" pathLength={1} />
@@ -79,8 +87,8 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
               <line className="late" x1={xe} x2={xe} y1={Y(d.impliedBps!)} y2={Y(d.actualBps)} stroke="var(--color-miss)" strokeWidth={small ? 4 : 5} strokeLinecap="round" />
             </>
           )}
-          <circle cx={xe} cy={Y(d.actualBps)} r={small ? 6 : 7} fill="var(--color-screen)" stroke="var(--color-glow)" strokeWidth={2.5} />
-          <text x={xe + 9} y={Y(d.actualBps) + 4} fontSize={fs} fill="var(--color-glow)">OPEN</text>
+          <circle cx={xe} cy={Y(d.actualBps)} r={small ? 6 : 7} fill="none" stroke="var(--color-glow)" strokeWidth={2.5} />
+          <text x={xe + 9} y={openLabelY} fontSize={fs} fill="var(--color-glow)">OPEN</text>
         </>
       )}
       {pts.length <= 1 && (

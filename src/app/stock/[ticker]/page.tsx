@@ -97,7 +97,7 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
                     <b><DotNum>{`${v.closer}`}</DotNum><span className="of"> of {v.graded}</span></b>
                     <small>graded weekends, {fmtShortDate(mondayIso(v.first!))} → {day(v.last!)}</small>
                   </div>
-                  <div className="r sun">
+                  <div className="r">
                     <RuleLink to="miss" className="lbl">Median miss, Sunday</RuleLink>
                     <b><DotNum>{int(v.medianMissBps!)}</DotNum><span className="of"> bps</span></b>
                     <small>Sunday&rsquo;s price against Monday&rsquo;s open</small>

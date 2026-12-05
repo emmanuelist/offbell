@@ -12,6 +12,21 @@ function until(iso: string, nowIso: string) {
   return d ? `${d}d ${h % 24}h` : `${h}h ${Math.floor((ms % 3.6e6) / 6e4)}m`;
 }
 
+/** The week's state in one line, for phones, where the full bar sits below the instrument. */
+export function WeekStatus({ renderedAt }: { renderedAt: string }) {
+  const now = useNow(renderedAt);
+  const w = weekAt(new Date(now));
+  const inReading = until(w.readingAt, now);
+  const inOpen = until(w.nextOpenAt, now);
+  return (
+    <p className="wstat">
+      {w.state === 'open' && <><b>Market open.</b> Next reading {fmtDayMonth(w.readingAt)}, {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>}
+      {w.state === 'closed' && <><b>Market closed.</b> Reading Sunday {fmtUtc(w.readingAt)}{inReading ? `, in ${inReading}` : ''}.</>}
+      {w.state === 'taken' && <><b>Reading taken.</b> Graded {fmtNy(w.nextOpenAt)}{inOpen ? `, in ${inOpen}` : ''}.</>}
+    </p>
+  );
+}
+
 export function WeekBar({ renderedAt }: { renderedAt: string }) {
   const now = useNow(renderedAt);
   const w = weekAt(new Date(now));

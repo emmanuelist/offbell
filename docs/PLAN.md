@@ -55,7 +55,9 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 - [x] M3: critique P1 + P2 fixes (19, user's scope 2026-12-04) — done when each is in production and the audit shows no FAIL on home, weekend, stock and method (E-016, 2026-12-04)
 - [x] M3: colour carries the verdict (D-015): amber = Sunday nearer, bands a ramp of the miss red; 2026-12-05
 - [x] M3: motion pass (Emil review-animations, 2026-12-05): trace reveal in order (draw 1.1 s, then later trace and miss), no motion on stock switch or the skip link, strong ease-out on key press, hover tints only with a hovering pointer
-- [ ] M3: `impeccable polish`, then re-run the critique; P3 findings (16) wait for that re-run
+- [x] M3: `impeccable polish` (c4648e2), critique re-run 2026-12-05: 27/40, 1 P1, 17 P2, 16 P3 (snapshot local, .impeccable/critique)
+- [x] M3: critique fixes, user scope "P1 + top 5 P2": twin misses on the instrument (F3), filled amber for wins only (F2), OPEN/FRI labels apart (F7), phone week status and % gloss (F4, F9), every off-scale weekend with its pool price at Friday's close (F1, F8), readable refusal times (F10), Refused weekends (F14), proof cell wording (F27), table note measure (F33)
+- [ ] M3: remaining critique findings, by the user's call: F5 units, F6 band ramp start, F11 phone row jump, F12 trace scale, F13 record on touch, F18 URL state, F20 sortable tables, F24 phone chart, and the P3s
 - [x] M3: labels inside the trace and record SVGs render at 12 px or more at every width — the audit WARNs on phones ("READING", "OPEN" at 9.6 px), because a fixed viewBox scales its text with the container. Done when `ui-audit.mjs` shows no text-size WARN (E-013, 2026-12-04: 12.0–18.3 px from 320 to 1920; no text-size WARN in production)
 - [x] Link preview from real data: the starter OG image still shows the old layout; render it from the latest weekend — done when the preview at /opengraph-image shows the current reading and miss (5acc5a2, 2026-12-04: production serves the weekend of 30 Nov from prerender; four states covered by test/share-card.test.tsx)
 

@@ -152,6 +152,9 @@
   @media (min-width: 64rem) { main > .intro { margin: 1rem 0 2rem; } }
   .intro h1 { font-weight: 600; font-size: var(--text-h1); line-height: var(--text-h1--line-height); font-stretch: 85%; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
   .lede { margin: 0.75rem 0 0; max-width: 40em; font-size: var(--text-lede); line-height: var(--text-lede--line-height); color: var(--color-text-muted); text-wrap: pretty; }
+  .wstat { margin: 0.625rem 0 0; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); }
+  .wstat b { color: var(--color-text); font-weight: 600; }
+  @media (min-width: 64rem) { .wstat { display: none; } }
   .week { display: grid; gap: 0.5rem; }
   .week p { margin: 0; font-size: var(--text-small); color: var(--color-text-muted); }
   .week p b { color: var(--color-text); font-weight: 600; }
@@ -176,7 +179,7 @@
   .reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 0.75rem; margin-block: 1rem 0.5rem; }
   .r b { display: block; font-size: var(--text-read); line-height: 1; margin-top: 0.375rem; }
   .r.sun b { color: var(--color-reading); }
-  .r.sun b.refused { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; }
+  .r.sun b.refused { color: var(--color-glow); font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; }
   .r.pending b { color: var(--color-glow-dim); }
   .r small { display: block; font-weight: 500; font-size: var(--text-label); line-height: 1.3; color: var(--color-glow-dim); margin-top: 0.25rem; }
   .r.fri { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
@@ -205,10 +208,16 @@
   .missrow .big small { font-family: var(--font-sans); font-weight: 600; font-size: 0.28em; letter-spacing: 0.06em; margin-left: 0.3em; text-transform: uppercase; }
   .missrow .big.wait { color: var(--color-glow-dim); font-size: var(--text-read); }
   .missrow p { margin: 0; color: var(--color-glow-dim); font-size: var(--text-body); line-height: var(--text-body--line-height); max-width: 29.25em; flex: 1 1 18rem; }
-  /* Friday's miss in the grey of its bar, and which of the two was nearer the open */
-  .vs { display: grid; gap: 0.25rem; align-self: end; }
-  .vs b { font-family: var(--font-dot); font-weight: 700; font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1; color: var(--color-glow-dim); }
-  .vs b small { font-family: var(--font-sans); font-weight: 600; font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; margin-left: 0.35em; }
+  /* Sunday's miss beside Friday's, the same size, so the comparison is the hero. Sunday's in miss red, Friday's in the
+   * light of its bar; the nearer one is marked with the verdict dot. Sized to the pair's width so four digits still fit. */
+  .pair { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.25rem; container-type: inline-size; }
+  .mx { display: grid; gap: 0.375rem; align-content: start; min-width: 0; }
+  .mx b { font-family: var(--font-dot); font-weight: 900; font-size: clamp(2.25rem, 16cqi, 4.5rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--color-glow); white-space: nowrap; }
+  .mx.sun b { color: var(--color-miss); }
+  .mx b small { font-family: var(--font-sans); font-weight: 600; font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; margin-left: 0.35em; color: var(--color-glow-dim); }
+  .mw { display: flex; align-items: center; min-height: 1.25rem; font-weight: 700; font-size: var(--text-small); color: var(--color-glow); }
+  .mx.sun[data-won] .mw { color: var(--color-reading); }
+  .missrow .vword { flex: 1 1 100%; }
   .vword { font-weight: 700; font-size: var(--text-small); color: var(--color-glow); }
   .vword[data-won="sun"] { color: var(--color-reading); }
   /* Wide screens: the miss sits beside the trace, next to where the red bar ends at the open, so it stays on the first screen */
@@ -220,7 +229,8 @@
     .screen.inst > .missrow { grid-area: miss; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 1.25rem; margin: 0; padding: 0.5rem 0 0 1.75rem; border-top: 0; border-left: 1px solid var(--color-screen-grid); }
     .screen.inst > .missrow .big small { display: block; margin: 0.625rem 0 0; }
     .screen.inst > .missrow p { flex: none; font-size: var(--text-small); line-height: var(--text-small--line-height); }
-    .screen.inst > .missrow .vs { align-self: auto; }
+    .screen.inst > .missrow .pair { align-self: stretch; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .screen.inst > .missrow .mx b { font-size: clamp(2.5rem, 30cqi, 4.5rem); }
   }
   .platenote { margin: 0.75rem 0 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-muted); }
   .keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.875rem; }
@@ -282,7 +292,7 @@
   [data-band="mark"] { --b: var(--color-band-mark); }
   [data-band="near"] { --b: var(--color-band-near); }
   [data-band="wide"] { --b: var(--color-band-wide); }
-  .tnote { font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); margin: 0.625rem 0 0; }
+  .tnote { font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); margin: 0.625rem 0 0; max-width: 42em; }
 
   /* Corrections and method */
   .corr { background: var(--color-surface-raised); border: 1px solid var(--color-divider); border-radius: 0.75rem; padding: 1rem 1.125rem; }

@@ -1,6 +1,7 @@
 // One stock across every stored weekend: what the stock page shows. Pure: weekend documents in, plain data out.
 // Every figure here is Offbell's own measurement, computed from the stored readings and grades.
 import { COVERAGE, NAMES, POOL_CREATED, TICKERS, type PoolRef, type Ticker } from './coverage';
+import { readable } from './format';
 import { median, type Band } from './maths';
 import type { RefusalReason, WeekendDoc } from './types';
 
@@ -50,7 +51,7 @@ export function stockView(docs: WeekendDoc[], ticker: Ticker): StockView {
     if (!r) continue;
     const g = doc.grades?.find((x) => x.ticker === ticker) ?? null;
     const base: WeekBase = { monday: doc.monday, capture: doc.capture, depthUsd: r.depthUsd, fridayMissBps: g?.fridayMissBps ?? null };
-    if (r.status === 'refused') weeks.push({ ...base, kind: 'refused', reason: r.refusal!.reason, detail: r.refusal!.detail });
+    if (r.status === 'refused') weeks.push({ ...base, kind: 'refused', reason: r.refusal!.reason, detail: readable(r.refusal!.detail) });
     else if (g?.missBps != null && g.closer != null && g.band != null) weeks.push({ ...base, kind: 'graded', missBps: g.missBps, closer: g.closer, band: g.band });
     else weeks.push({ ...base, kind: 'pending', impliedBps: r.impliedBps! });
   }
