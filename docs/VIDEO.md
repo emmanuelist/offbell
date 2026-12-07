@@ -1,9 +1,24 @@
 # Video
 
-**Built 2026-12-07:** the YouTube cut is rendered at 2:40.6 (1920×1080, H.264, −14.0 LUFS) from real captures of the live site taken that evening, with a synthesised narrator and an ffmpeg-synthesised score (bell motif, nothing licensed). The sources are in `internal/film/` (gitignored). Differences from the plan below:
+**Built 2026-12-07 (v3, the cut to submit):** rendered at 2:23 (1920×1080, H.264, −14.0 LUFS, −1.6 dBTP) from real captures of the live site taken that evening, with a synthesised narrator and an ffmpeg-synthesised score (bell motif, nothing licensed). The sources are in `internal/film/` (gitignored). Two review passes reshaped it: v1 (2:40) was scored 6.5/10, and v2 7.5/10 by a cold judge working from stills only. v3 applies four of that judge's five fixes. The order is now answer first:
+
+| Beat | What the screen shows |
+|---|---|
+| Hook | Friday close, Sunday on Solana, Monday open, for TSLA |
+| Answer | Sunday missed the 7 Dec open by 1,192 bps, Friday by 1,080; Friday nearer for 4 of 5 |
+| Who | Trading xStocks on a Sunday: TSLA's median Sunday miss, 123 bps over 37 weekends (/stock/tsla) |
+| Thesis | The homepage headline |
+| 01 · CoinGecko API | The capture flow, the plate's three endpoints, and README check 1 against CoinGecko's onchain API (GeckoTerminal) |
+| 02 · Before the bell | The devnet memo at 22:14:46 UTC, the browser check passing, a one-cent tamper failing |
+| Refused | AAPL in August: too quiet to read, refused on screen, never counted |
+| 03 · The record | 89 of 186 graded weekends Sunday nearer, against 97 for Friday; 7 Dec the only live one |
+| Feed, end | /weekends.json, then offbell.vercel.app |
+
+Captions sit in a docked band below the page, so they never cover it. Differences from the plan below:
 - Solana Explorer blocks automated browsers ("Vercel Security Checkpoint"), so the memo beat shows README check 3 run in a real terminal: the memo read from devnet RPC at 2026-12-06T22:14:46Z.
 - The end card shows only offbell.vercel.app, with no repository link.
-- Beats run to their narration lengths, so the timings below are the plan, not the cut.
+- The trade-size (Jupiter) beat, the gap bar and the opening match cut were dropped for length; size stays on the site.
+- The shot list below is the original 2:50 plan, kept for the record. The table above is the cut.
 - The X cut is not built yet.
 
 Written 2026-12-07 from a judge-style review of the live site (subagent "Motion Creative Director"), checked against E-018 and the live pages the same day. Limit: 3 minutes, judged from the submission. Recorded from the weekend to 7 Dec (D-018).
