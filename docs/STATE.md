@@ -34,7 +34,7 @@ _Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
 ## Deployed
 | What | Network or environment | Address / URL | Last checked |
 |---|---|---|---|
-| Source (private) | GitHub | https://github.com/emmanuelist/offbell | 2026-12-04 |
+| Source (public since 7 Dec, D-019) | GitHub | https://github.com/emmanuelist/offbell · CI green at the typecheck fix (route types generated first) | 2026-12-07 |
 | App + job routes | Vercel production (pushes to main deploy) | https://offbell.vercel.app · `/api/jobs/{capture,grade,backfill}` (POST, bearer) · deployment dpl_AKBFAityeCoDPNmy1gzXWM2pB9En | 2026-12-04 |
 | Schedules | Vercel production | `sunday-capture`, `monday-grade` (D-010) | 2026-12-03 |
 | Weekend store | Upstash Redis via Vercel Marketplace, free (D-014) | resource `offbell` (iad1), 65 weekends under `weekends:`; the old Blob store `offbell-weekends` is paused and unused | 2026-12-04 |
@@ -53,4 +53,3 @@ _Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
 - C-2…C-10 the README: re-verified 2026-12-07 on the live weekend, worded to stay true through judging (dated counts, no test count)
 
 ## Open questions
-- Repo goes public around 13–14 Dec, before submitting (D-005)
