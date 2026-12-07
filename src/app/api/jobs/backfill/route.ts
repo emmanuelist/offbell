@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const mondays = mondaysBetween(from, to).filter((m) => m <= latestMonday(new Date()) && Date.parse(`${m}T16:00:00Z`) < Date.now());
   if (mondays.length > 26) return Response.json({ error: 'at most 26 weekends per call' }, { status: 400 });
   const results = await backfillWeekends(mondays, weekendStore);
-  revalidateTag('weekends', 'max');
+  revalidateTag('weekends', { expire: 0 });
   console.log(JSON.stringify({ job: 'backfill', from, to, results }));
   return Response.json({ job: 'backfill', from, to, results });
 }

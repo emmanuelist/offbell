@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     readings: 'doc' in out ? out.doc.readings.map((r) => ({ ticker: r.ticker, status: r.status, price: r.price ?? null, refusal: r.refusal?.reason ?? null })) : [],
     error: 'error' in out ? out.error : null,
   };
-  if ('doc' in out) revalidateTag('weekends', 'max');
+  if ('doc' in out) revalidateTag('weekends', { expire: 0 });
   console.log(JSON.stringify(summary));
   return Response.json(summary, { status: out.status === 'stored-without-proof' ? 500 : 200 });
 }
