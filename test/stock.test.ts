@@ -5,7 +5,7 @@ import { COVERAGE } from '../src/lib/coverage';
 import { fmtDate, mondayIso } from '../src/lib/format';
 import { grade } from '../src/lib/maths';
 import { takeReading } from '../src/lib/reading';
-import { calendar, chartScale, stockSummary, stockView, tickerFromSlug } from '../src/lib/stock';
+import { calendar, chartScale, sortWeeks, stockSummary, stockView, tickerFromSlug } from '../src/lib/stock';
 import type { OhlcvBody, TradesBody, WeekendDoc } from '../src/lib/types';
 import { fixture } from './load';
 
@@ -54,6 +54,19 @@ describe('stockView', () => {
     expect(s).toContain('on 2 of 3 graded weekends, 2 Nov 2026 to 23 Nov 2026');
     expect(s).toMatch(/median miss was \d+ bps/);
     expect(s).not.toMatch(/predict|accurate/i);
+  });
+  it('sorts the table by date, by either miss, or by who was nearer, with the ungraded weekend always last', () => {
+    const order = (k: Parameters<typeof sortWeeks>[1], flip = false) => sortWeeks(v.weeks, k, flip).map((w) => w.monday);
+    expect(order('date')).toEqual(['2026-11-30', '2026-11-23', '2026-11-09', '2026-11-02']);
+    expect(order('date', true)).toEqual(['2026-11-02', '2026-11-09', '2026-11-23', '2026-11-30']);
+    const graded = v.weeks.filter((w) => w.kind === 'graded');
+    const bySize = (f: (w: (typeof graded)[number]) => number) => [...graded].sort((a, b) => f(a) - f(b)).map((w) => w.monday);
+    expect(order('sun')).toEqual([...bySize((w) => Math.abs(w.missBps)), '2026-11-30']);
+    expect(order('sun', true)).toEqual([...bySize((w) => Math.abs(w.missBps)).reverse(), '2026-11-30']);
+    expect(order('fri')).toEqual([...bySize((w) => Math.abs(w.fridayMissBps!)), '2026-11-30']);
+    const nearer = sortWeeks(v.weeks, 'nearer', false).map((w) => (w.kind === 'graded' ? w.closer : null));
+    expect(nearer).toEqual([true, true, false, null]);
+    expect(sortWeeks(v.weeks, 'nearer', true).map((w) => (w.kind === 'graded' ? w.closer : null))).toEqual([false, true, true, null]);
   });
   it('the calendar leaves a gap where no weekend was read', () => {
     const c = calendar(v.weeks);

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { fmtShortDate, fmtUtc } from '@/lib/format';
 import { Logo } from './logo';
 
-export function SiteNav() {
+export function SiteNav({ current }: { current?: 'method' } = {}) {
   return (
     <>
     <a className="skip" href="#main">Skip to content</a>
@@ -12,7 +12,7 @@ export function SiteNav() {
       <Link className="brand" href="/" aria-label="Offbell, home"><Logo /></Link>
       <ul>
         <li><Link href="/#record">Record</Link></li>
-        <li><Link href="/method">Method</Link></li>
+        <li><Link href="/method" aria-current={current === 'method' ? 'page' : undefined}>Method</Link></li>
       </ul>
     </nav>
     </>
@@ -39,7 +39,7 @@ export function SiteFoot({ readAt, jupiter = false }: { readAt: string; jupiter?
         )}
       </p>
       <p>
-        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and corrections are <Link href="/method#sources"><b>Offbell&rsquo;s own measurement</b></Link>, not CoinGecko&rsquo;s. Weekend store read{' '}
+        Readings, misses, bands, counts{jupiter ? ', buying costs' : ''} and refusals are <Link href="/method#sources"><b>Offbell&rsquo;s own measurement</b></Link>, not CoinGecko&rsquo;s. Weekend store read{' '}
         {fmtShortDate(readAt)}, {fmtUtc(readAt)}.
       </p>
     </footer>

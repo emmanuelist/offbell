@@ -1,6 +1,7 @@
 // One weekend on the instrument: the hourly Solana trace from Friday's close to Monday's open (or to now),
 // the Sunday reading in amber, and the red gap to Monday's open. Drawn at a fixed width per variant so
 // labels stay legible; the CSS shows the variant that fits the container (chart-widths.ts).
+import { MINUS } from '@/lib/format';
 import type { Trace } from '@/lib/view';
 import { CHART_WIDTHS, chartClass } from './chart-widths';
 
@@ -18,6 +19,9 @@ export interface TraceInput {
 
 const dayShort = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' });
 const dayLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' });
+// The scale: a round step that puts two to four lines across the drawing, so two weekends' swings can be compared.
+const STEPS = [25, 50, 100, 200, 250, 500, 1000, 2000];
+const pctLabel = (b: number) => `${b > 0 ? '+' : MINUS}${String(+(Math.abs(b) / 100).toFixed(2))}%`;
 
 function Variant({ W, H, small, d, className }: { W: number; H: number; small: boolean; d: TraceInput; className: string }) {
   const t0 = Date.parse(d.friCloseAt) / 1000;
@@ -40,6 +44,9 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
   const xe = W - pr;
   const taken = d.impliedBps != null && Date.parse(d.nowIso) >= Date.parse(d.readingAt);
   const fs = 12;
+  const step = STEPS.find((s) => (hi - lo) / s <= 4) ?? STEPS.at(-1)!;
+  const ticks: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) if (v !== 0 && Y(v) > pt + 14) ticks.push(v);
   // FRI and OPEN share the right edge. When Monday's open lands near Friday's close (a small move, the good outcome),
   // push the two labels apart around their midpoint so neither covers the other.
   const yFri = Y(0), yOpen = d.actualBps != null ? Y(d.actualBps) : null;
@@ -59,6 +66,9 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
           </text>
         </g>
       ))}
+      {ticks.map((v) => (
+        <line key={v} x1={pl} x2={xe} y1={Y(v)} y2={Y(v)} stroke="var(--color-screen-grid)" strokeOpacity={0.8} />
+      ))}
       <line x1={pl} x2={xe} y1={Y(0)} y2={Y(0)} stroke="var(--color-glow-dim)" strokeOpacity={0.5} />
       <text x={xe + 8} y={friLabelY} fontSize={fs} fill="var(--color-glow-dim)">FRI</text>
       {pts.length > 1 && (
@@ -67,6 +77,10 @@ function Variant({ W, H, small, d, className }: { W: number; H: number; small: b
           {after.length > 1 && <path className="late" d={path(after)} fill="none" stroke="var(--color-glow-dim)" strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="4 4" />}
         </>
       )}
+      {/* The scale's labels sit over the trace, so the line never cuts through one */}
+      {ticks.map((v) => (
+        <text key={v} x={pl + 2} y={Y(v) - 4} fontSize={fs} fill="var(--color-glow-dim)" stroke="var(--color-screen)" strokeWidth={4} paintOrder="stroke">{pctLabel(v)}</text>
+      ))}
       {taken && (
         <>
           <line x1={X(tr)} x2={X(tr)} y1={pt} y2={H - pb} stroke="var(--color-reading)" strokeOpacity={0.7} />

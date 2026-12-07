@@ -3,7 +3,7 @@
 // Sunday's reading and Monday's open as readouts; the trace between them; Sunday's miss beside Friday's; five keys to
 // change stock; and a plate saying where every number came from.
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { DISPLAY_ORDER } from '@/lib/coverage';
 import {
   bps, compactUsd, readable, devnetTx, direction, fmtDate, fmtDayMonth, fmtNy, fmtShortDate, fmtUtc, geckoPool, int, mondayIso, pctFromBps, shortAddr, solscanTx, usd,
@@ -53,7 +53,10 @@ function Misses({ sunBps, friBps }: { sunBps: number; friBps: number }) {
 }
 
 export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string }) {
-  const { ticker, moved, setTicker } = useTicker();
+  const { ticker, moved, setTicker, back, setBack } = useTicker();
+  // The trace draws once. Its drawings swap by container width, and a newly shown one would replay the draw on a
+  // resize or a rotation, so the motion stops for good once the first draw ends.
+  const [drawn, setDrawn] = useState(false);
   const now = useNow(renderedAt);
   const row = f.rows.find((r) => r.ticker === ticker) ?? f.rows[0];
   const r = row.reading;
@@ -65,7 +68,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
 
   return (
     <section className="device" id="instrument" aria-label="Weekend instrument">
-      <div className="screen inst" data-moved={moved || undefined}>
+      <div className="screen inst" data-moved={moved || drawn || undefined}>
         <div className="sbar">
           <span>
             {f.graded ? '' : 'This weekend · '}{fmtDayMonth(f.friCloseAt)} → {fmtDayMonth(f.monOpenAt)} · closed {closedHours.toFixed(1)} h
@@ -82,14 +85,14 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           <div className="r fri">
             <RuleLink to="friday-close" className="lbl">Friday close</RuleLink>
             <b><DotNum>{usd(r.friClose.price)}</DotNum></b>
-            <small>{fmtNy(f.friCloseAt)}{early ? ' (early close)' : ''}</small>
+            <small>{fmtNy(f.friCloseAt)}{early ? ' (early close)' : ''} · the baseline</small>
           </div>
           <div className="r sun">
             <RuleLink to="sunday-reading" className="lbl">Sunday reading</RuleLink>
             {taken ? (
               <>
                 <b><DotNum>{pctFromBps(r.impliedBps!)}</DotNum></b>
-                <small>{usd(r.price!)} · Sun {fmtUtc(f.readingAt)}</small>
+                <small>vs Friday&rsquo;s close · {usd(r.price!)} · Sun {fmtUtc(f.readingAt)}</small>
               </>
             ) : (
               <>
@@ -103,7 +106,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
             {g ? (
               <>
                 <b><DotNum>{pctFromBps(g.actualBps)}</DotNum></b>
-                <small>{usd(g.monOpen.price)} · {fmtNy(f.monOpenAt)}</small>
+                <small>vs Friday&rsquo;s close · {usd(g.monOpen.price)} · {fmtNy(f.monOpenAt)}</small>
               </>
             ) : (
               <>
@@ -114,7 +117,7 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           </div>
         </div>
 
-        <div className="trace">
+        <div className="trace" onAnimationEnd={() => setDrawn(true)}>
           <TraceSvg
             trace={row.trace}
             friClose={r.friClose.price}
@@ -132,9 +135,11 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           {g && g.missBps != null ? (
             <>
               <Misses sunBps={g.missBps} friBps={g.fridayMissBps} />
-              <p>
-                Sunday {direction(g.missBps)}, {bps(g.missBps)} ({pctFromBps(g.missBps)}); the grey bar beside the red one is Friday&rsquo;s miss. After the reading the trace dims: it
-                shows what traded later, which the reading couldn&rsquo;t know.
+              <p className="tleg">
+                <span>Sunday {direction(g.missBps)}, {pctFromBps(g.missBps)}</span>
+                <span><i className="lg-miss" aria-hidden="true" />Sunday&rsquo;s miss</span>
+                <span><i className="lg-fri" aria-hidden="true" />Friday&rsquo;s</span>
+                <span><i className="lg-late" aria-hidden="true" />Traded after the reading</span>
               </p>
             </>
           ) : !taken ? (
@@ -159,6 +164,22 @@ export function Instrument({ f, renderedAt }: { f: Featured; renderedAt: string 
           </button>
         ))}
       </div>
+      {back && (
+        <button
+          type="button"
+          className="btn ghost backto"
+          onClick={() => {
+            const row = document.getElementById(back);
+            setBack(null);
+            if (!row) return;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            row.focus({ preventScroll: true });
+          }}
+        >
+          Back to all five{' '}<span aria-hidden="true">↓</span>
+        </button>
+      )}
 
       <dl className="plate">
         <div>

@@ -14,7 +14,7 @@ import { loadPoolNow, loadWeekends } from '@/lib/page-data';
 import { MIN_DEPTH_USD } from '@/lib/reading';
 import site from '@/lib/site.json';
 import { stockSlug, stockSummary, stockView, tickerFromSlug } from '@/lib/stock';
-import { REASON_TEXT } from '@/lib/view';
+import { REASON_RULE, REASON_TEXT } from '@/lib/view';
 
 const day = (monday: string) => fmtDate(mondayIso(monday));
 
@@ -191,7 +191,7 @@ async function Stock({ params }: { params: PageProps<'/stock/[ticker]'>['params'
             {reasons.length ? (
               reasons.map((r) => <p key={r}>{REASON_TEXT[r]}</p>)
             ) : (
-              <p>No {t} reading has been refused yet. {REASON_TEXT.stale} {REASON_TEXT.thin}</p>
+              <p>No {t} reading has been refused yet. {REASON_RULE.stale} {REASON_RULE.thin} {REASON_RULE.unavailable}</p>
             )}
           </div>
         </section>

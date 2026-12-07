@@ -47,7 +47,7 @@ export default async function Home() {
   const year = latest ? new Date(mondayIso(latest.monday)).getUTCFullYear() : new Date(readAt).getUTCFullYear();
 
   return (
-    <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'}>
+    <TickerProvider initial={f?.rows[0]?.ticker ?? 'TSLA'} available={f?.rows.map((r) => r.ticker) ?? []}>
       <div className="wrap">
         <SiteNav />
 
@@ -102,55 +102,43 @@ export default async function Home() {
           )}
 
           <section className="block" aria-labelledby="cx" id="method">
-            <div className="corr">
+            <div className="bhead">
               <h2 id="cx">Refused weekends</h2>
+              <p>No reading was printed for these, and none counts in the record (<RuleLink to="refusals">the refusal rule</RuleLink>).</p>
+            </div>
+            <div className="corr">
               {refusals.length ? (
-                <>
-                  <p>No reading was printed for these weekends, and none of them counts in the record (<RuleLink to="refusals">the refusal rule</RuleLink>).</p>
-                  {(['stale', 'thin', 'unavailable'] as const).map((reason) => {
-                    const rs = refusals.filter((r) => r.reason === reason);
-                    if (!rs.length) return null;
-                    return (
-                      <p key={reason}>
-                        {REASON_TEXT[reason]}{' '}
-                        {DISPLAY_ORDER.filter((t) => rs.some((r) => r.t === t)).map((t, i) => (
-                          <Fragment key={t}>
-                            {i ? '; ' : ''}
-                            <b>{t}</b>{' '}
-                            {rs.filter((r) => r.t === t).map((r, j) => (
-                              <Fragment key={r.monday}>
-                                {j ? ', ' : ''}
-                                <Link href={`/weekend/${r.monday}`}>{fmtDateIn(mondayIso(r.monday), year)}</Link>
-                              </Fragment>
-                            ))}
-                          </Fragment>
-                        ))}
-                        .
-                      </p>
-                    );
-                  })}
-                </>
+                (['stale', 'thin', 'unavailable'] as const).map((reason) => {
+                  const rs = refusals.filter((r) => r.reason === reason);
+                  if (!rs.length) return null;
+                  return (
+                    <p key={reason}>
+                      {REASON_TEXT[reason]}{' '}
+                      {DISPLAY_ORDER.filter((t) => rs.some((r) => r.t === t)).map((t, i) => (
+                        <Fragment key={t}>
+                          {i ? '; ' : ''}
+                          <b>{t}</b>{' '}
+                          {rs.filter((r) => r.t === t).map((r, j) => (
+                            <Fragment key={r.monday}>
+                              {j ? ', ' : ''}
+                              <Link href={`/weekend/${r.monday}`}>{fmtDateIn(mondayIso(r.monday), year)}</Link>
+                            </Fragment>
+                          ))}
+                        </Fragment>
+                      ))}
+                      .
+                    </p>
+                  );
+                })
               ) : (
                 <p>No reading has been refused yet.</p>
               )}
               <p>Weekends with a US market holiday on the Friday or the Monday are skipped, not refused.</p>
             </div>
-            <div className="method">
-              <h2>How each reading is made</h2>
-              <ol>
-                <li><span><b>Friday&rsquo;s close</b>The official close, the baseline for every percentage.</span></li>
-                <li>
-                  <span>
-                    <b>Sunday&rsquo;s reading, 22:00 UTC</b>What the xStock last traded at on Solana in the hour to 22:00 UTC, from its deepest pool,
-                    before US futures reopen. Refused if the pool is too quiet or too thin. Live readings are fingerprinted on Solana devnet before Monday.
-                  </span>
-                </li>
-                <li><span><b>Monday&rsquo;s open</b>The official open at 9:30 New York. The miss is the gap between the two, in basis points.</span></li>
-              </ol>
-              <p className="mfull">
-                <Link href="/method">The whole method</Link>: the reading rule, the maths, refusals, sources and their limits, with a worked example.
-              </p>
-            </div>
+            <p className="mline">
+              Friday&rsquo;s close is the baseline. The miss is the gap from Sunday&rsquo;s price to Monday&rsquo;s open, in basis points: 100 bps is 1%.{' '}
+              <Link href="/method">The whole method</Link>: the reading rule, refusals, sources and their limits, with a worked example.
+            </p>
           </section>
         </div>
 

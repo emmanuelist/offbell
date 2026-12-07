@@ -112,3 +112,27 @@ export function chartScale(weeks: StockWeek[]): number {
   const p90 = s[Math.floor((s.length - 1) * 0.9)] * 1.2;
   return STEPS.find((x) => x >= p90) ?? STEPS.at(-1)!;
 }
+
+export type SortKey = 'date' | 'sun' | 'fri' | 'nearer';
+
+// The value a column sorts on; null sorts last whichever way the column runs.
+function value(w: StockWeek, k: SortKey): number | null {
+  if (k === 'date') return Date.parse(`${w.monday}T00:00:00Z`);
+  if (w.kind !== 'graded') return null;
+  if (k === 'sun') return Math.abs(w.missBps);
+  if (k === 'fri') return Math.abs(w.fridayMissBps!);
+  return (w.closer ? 0 : 1e6) + Math.abs(w.missBps);
+}
+
+/** The stock table's sorts: by date (newest first), by either miss's size (smallest first), or Sunday nearer first.
+ * flip reverses it. Refused and pending weekends sort last either way. */
+export function sortWeeks(weeks: StockWeek[], k: SortKey, flip: boolean): StockWeek[] {
+  const dir = (k === 'date' ? -1 : 1) * (flip ? -1 : 1);
+  return [...weeks].sort((a, b) => {
+    const x = value(a, k), y = value(b, k);
+    if (x == null || y == null) return x == null && y == null ? b.monday.localeCompare(a.monday) : x == null ? 1 : -1;
+    if (k === 'nearer' && flip) return (x >= 1e6 ? 0 : 1) - (y >= 1e6 ? 0 : 1) || (x % 1e6) - (y % 1e6);
+    return (x - y) * dir || b.monday.localeCompare(a.monday);
+  });
+}
+

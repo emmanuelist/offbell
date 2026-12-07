@@ -91,5 +91,12 @@ export const REASON_TEXT = {
   unavailable: 'A source failed when the reading was due.',
 } as const;
 
+/** The same reasons as rules, for a stock none of them has happened to yet. */
+export const REASON_RULE = {
+  stale: `A reading is refused when the pool has under $${MIN_CANDLE_VOLUME_USD} of trades in every hour of the eight before 22:00 UTC: too quiet to read.`,
+  thin: `It is refused when the pool holds under $${MIN_DEPTH_USD.toLocaleString('en-US')} of liquidity when read.`,
+  unavailable: 'It is refused when a source still fails after retries.',
+} as const;
+
 /** The same reasons in a few words, for a table cell. */
 export const REASON_SHORT = { stale: 'pool too quiet', thin: 'pool too thin', unavailable: 'source failed' } as const;

@@ -1,7 +1,8 @@
 // The record: every graded weekend per stock, placed by how far Sunday's price missed the open.
 // Server-rendered at fixed widths (chart-widths.ts) so labels never draw under 12 px; the CSS shows the one that fits.
-import { DISPLAY_ORDER, type Ticker } from '@/lib/coverage';
+import { DISPLAY_ORDER, NAMES, type Ticker } from '@/lib/coverage';
 import { bps, direction, fmtDate, int, MINUS, mondayIso } from '@/lib/format';
+import { stockSlug } from '@/lib/stock';
 import type { TickerRecord } from '@/lib/record';
 import { CHART_WIDTHS, chartClass } from './chart-widths';
 
@@ -17,7 +18,8 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
   // Dots keep the on-screen size they had at the old reference widths; only the labels grow.
   const ds = W / (narrow ? 340 : mode === 'm' ? 720 : 1140);
   return (
-    <svg className={className} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Every graded weekend's miss, by stock. Left of zero, Sunday read low; right, it read high.">
+    <div className={className}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Every graded weekend's miss, by stock. Left of zero, Sunday read low; right, it read high.">
       {[-500, -250, 0, 250, 500].map((v) => (
         <g key={v}>
           <line x1={x(v)} x2={x(v)} y1={top - 6} y2={H - 24} stroke="var(--color-glow)" strokeOpacity={v === 0 ? 0.5 : 0.12} strokeDasharray={v ? '2 4' : undefined} />
@@ -83,12 +85,12 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
                 body
               );
               // On the widest drawing, where the pointer is a mouse, each mark opens its weekend, with a wider target
-              // than the dot. Narrower drawings pack dots too close to tap one, so there they only carry the tooltip.
-              // Keyboard users reach the same pages from the stock pages' tables; the marks stay out of the tab order.
-              if (mode !== 'w') return <g key={g.monday}><title>{tip}</title>{mark}</g>;
+              // than the dot, and names it at once on hover (data-tip, tips.tsx). Narrower drawings pack dots too close
+              // to tap one: there the row links laid over the drawing take the tap. Keyboard users reach every weekend
+              // through those row links and the stock pages' tables; the marks stay out of the tab order.
+              if (mode !== 'w') return <g key={g.monday}>{mark}</g>;
               return (
-                <a key={g.monday} href={`/weekend/${g.monday}`} tabIndex={-1} className={last ? 'dot last' : 'dot'}>
-                  <title>{tip}</title>
+                <a key={g.monday} href={`/weekend/${g.monday}`} tabIndex={-1} className={last ? 'dot last' : 'dot'} data-tip={tip} aria-label={tip}>
                   <circle cx={cx} cy={cy + dy} r={Math.max(rad * 1.9, 7)} fill="transparent" />
                   {mark}
                 </a>
@@ -98,6 +100,20 @@ function Variant({ W, record, latest, mode, className }: { W: number; record: Re
         );
       })}
     </svg>
+    {/* One link per row, over the drawing: to the stock's page, where every weekend is listed. They take taps on the
+        narrower drawings and keyboard focus on all of them; on the widest they let the pointer through to the dots. */}
+    <ul className={`rlinks${mode === 'w' ? ' through' : ''}`}>
+      {rows.map((t, i) => {
+        const R = record[t];
+        const say = `${t}, ${NAMES[t]}: Sunday nearer the open on ${R.closer} of ${R.graded.length} graded weekends, median miss ${int(R.medianMissBps ?? 0)} bps. Every ${t} weekend`;
+        return (
+          <li key={t} style={{ top: `${((top + i * rowH) / H) * 100}%`, height: `${(rowH / H) * 100}%` }}>
+            <a href={`/stock/${stockSlug(t)}`} aria-label={say} data-tip={mode === 'w' ? undefined : `${say}: open the ${t} page.`} />
+          </li>
+        );
+      })}
+    </ul>
+    </div>
   );
 }
 

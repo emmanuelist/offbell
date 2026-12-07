@@ -71,7 +71,7 @@ async function Weekend({ params }: { params: PageProps<'/weekend/[monday]'>['par
   const sized = doc.readings.some((r) => r.size);
 
   return (
-    <TickerProvider initial={f.rows[0]?.ticker ?? 'TSLA'}>
+    <TickerProvider initial={f.rows[0]?.ticker ?? 'TSLA'} available={f.rows.map((r) => r.ticker)}>
       <main id="main">
         <header className="intro">
           <div>

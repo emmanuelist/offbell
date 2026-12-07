@@ -35,6 +35,10 @@ export function MissChart({ v }: { v: StockView }) {
   return (
     <figure className="mchart">
       <div className="mc-area">
+        {/* On a narrow screen the weekends keep a readable width and the strip scrolls, opening on the newest
+            (the scroller runs right to left; its content left to right). The scale stays put beside it. */}
+        <div className="mc-scroll" tabIndex={0} role="region" aria-label={`${v.ticker} chart, scrolls sideways on narrow screens`}>
+        <div className="mc-inner" style={grid}>
         <div className="mc-plot" style={grid} role="img" aria-label={label}>
           <span className="mc-g" style={{ top: '25%' }} />
           <span className="mc-g" style={{ top: '75%' }} />
@@ -56,6 +60,16 @@ export function MissChart({ v }: { v: StockView }) {
             );
           })}
         </div>
+        <div className="mc-x" style={grid} aria-hidden="true">
+          {months.map((m) => (
+            <span key={m.i} className={m.q ? 'q' : undefined} style={{ gridColumn: `${m.i + 1} / span 1` }}>
+              {m.text}
+              {m.year && <span className="yr"> {m.year}</span>}
+            </span>
+          ))}
+        </div>
+        </div>
+        </div>
         <div className="mc-y" aria-hidden="true">
           <span style={{ top: '0%' }}>+{int(lim)}</span>
           <span style={{ top: '25%' }}>+{int(lim / 2)}</span>
@@ -64,14 +78,7 @@ export function MissChart({ v }: { v: StockView }) {
           <span style={{ top: '100%' }}>{MINUS}{int(lim)} bps</span>
         </div>
       </div>
-      <div className="mc-x" style={grid} aria-hidden="true">
-        {months.map((m) => (
-          <span key={m.i} className={m.q ? 'q' : undefined} style={{ gridColumn: `${m.i + 1} / span 1` }}>
-            {m.text}
-            {m.year && <span className="yr"> {m.year}</span>}
-          </span>
-        ))}
-      </div>
+      <p className="mc-hint">Newest on the right; swipe for earlier weekends.</p>
       <figcaption className="mc-key">
         <span><i className="k-sd" />Sunday&rsquo;s price, nearer the open than Friday&rsquo;s</span>
         <span><i className="k-sd hollow" />Sunday&rsquo;s price, Friday&rsquo;s nearer</span>

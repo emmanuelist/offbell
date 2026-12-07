@@ -181,7 +181,7 @@ export default async function MethodPage() {
           <p>
             So far {refusedTotal === 0 ? 'no reading has been refused' : `${refusedTotal} readings ${refusedTotal === 1 ? 'was' : 'were'} refused`}
             {refusedTotal > 0 && `: ${T.refused.stale} too quiet, ${T.refused.thin} too thin, ${T.refused.unavailable} for a failed source`}. The homepage lists
-            them under Corrections, and each stock&rsquo;s page shows them in place.
+            them under Refused weekends, and each stock&rsquo;s page shows them in place.
           </p>
         </>
       ),
@@ -408,7 +408,7 @@ export default async function MethodPage() {
 
   return (
     <div className="wrap">
-      <SiteNav />
+      <SiteNav current="method" />
       <main id="main">
       <header className="intro mhead">
         <div>

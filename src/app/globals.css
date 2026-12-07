@@ -7,7 +7,7 @@
  * three band colours grade a miss: on the mark, near, wide. Red never decorates.
  * D-015: amber also answers the record's question. Filled amber means Sunday's price was nearer the open than
  * Friday's close; hollow grey means Friday's close was. Bands are a ramp of the miss red (outline, tint, solid),
- * so red only ever grades a miss and no band borrows amber.
+ * so red only ever grades a miss and no band borrows amber. The ramp starts at ink: on the mark is no miss worth red.
  * Contrast: text and text-muted pass 4.5:1 on surface and surface-raised; glow and glow-dim pass
  * 4.5:1 on screen; miss-ink and reading-ink pass 4.5:1 on surface. Re-measure when a token changes.
  */
@@ -64,7 +64,7 @@
   --color-reading-ink: oklch(0.47 0.12 75); /* reading amber, printed on the casing: 4.9:1 on surface */
   --color-miss: oklch(0.65 0.21 30); /* the miss, on the screen */
   --color-miss-ink: oklch(0.49 0.2 30); /* the miss, printed on the casing: 4.9:1 on surface */
-  --color-band-mark: oklch(0.49 0.2 30); /* the miss ramp, step 1: an outline, 4.9:1 on surface */
+  --color-band-mark: oklch(0.2 0.01 95); /* the band ramp, step 1: an ink outline, so the best band carries no red */
   --color-pass-ink: oklch(0.45 0.12 150); /* a check that passed, printed on the casing */
   --color-band-near: oklch(0.85 0.075 30); /* step 2: a tint under ink text */
   --color-band-wide: oklch(0.55 0.2 30); /* step 3: solid, under white text */
@@ -133,6 +133,7 @@
   .nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .nav ul a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 0.5rem; font-weight: 600; font-size: var(--text-small); text-decoration: none; }
   .nav ul a:hover { background: oklch(0.2 0.01 95 / 0.06); }
+  .nav ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
   /* The page head. Phones: the claim and its verdict, then the instrument, then how it works and the week bar,
      so the miss lands on the first screen. Desktop: claim left, how it works right, the instrument below both. */
@@ -180,10 +181,10 @@
   .r b { display: block; font-size: var(--text-read); line-height: 1; margin-top: 0.375rem; }
   .r.sun b { color: var(--color-reading); }
   .r.sun b.refused { color: var(--color-glow); font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; }
-  .r.pending b { color: var(--color-glow-dim); }
+  .r.pending b { color: var(--color-glow-dim); font-weight: 900; }
   .r small { display: block; font-weight: 500; font-size: var(--text-label); line-height: 1.3; color: var(--color-glow-dim); margin-top: 0.25rem; }
   .r.fri { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
-  .r.fri b { font-size: 1.375rem; margin: 0; }
+  .r.fri b { font-size: 1.375rem; margin: 0; font-weight: 900; }
   .r.fri small { margin: 0; }
   @media (min-width: 48rem) {
     .reads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -194,7 +195,7 @@
   .trace { container-type: inline-size; }
   .trace svg, .swarm svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
   /* One drawing per range of container widths, each drawn at its range's narrowest width (chart-widths.ts) */
-  :is(.trace, .swarm) > svg { display: none; }
+  :is(.trace, .swarm) > :is(svg, div) { display: none; } /* as specific as .trace svg, and later, so it wins */
   @container (max-width: 319.98px) { :is(.trace, .swarm) > .v-0 { display: block; } }
   @container (min-width: 320px) and (max-width: 447.98px) { :is(.trace, .swarm) > .v-1 { display: block; } }
   @container (min-width: 448px) and (max-width: 575.98px) { :is(.trace, .swarm) > .v-2 { display: block; } }
@@ -401,8 +402,18 @@
   .sreads .of { font-weight: 600; font-size: 0.5em; color: var(--color-glow-dim); letter-spacing: 0; }
 
   .mchart { container-type: inline-size; margin: 0; }
-  .mc-area { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem; gap: 0.5rem; }
-  .mc-plot { position: relative; height: clamp(11rem, 8rem + 12vw, 16rem); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); border-block: 1px solid var(--color-screen-grid); }
+  .mc-area { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem; gap: 0.5rem; align-items: start; }
+  .mchart { --ph: clamp(11rem, 8rem + 12vw, 16rem); }
+  .mc-scroll { min-width: 0; overflow-x: auto; direction: rtl; scrollbar-width: thin; scrollbar-color: var(--color-screen-grid) transparent; }
+  .mc-scroll:focus-visible { outline-offset: 2px; }
+  .mc-inner { direction: ltr; }
+  .mc-y { height: var(--ph); }
+  .mc-hint { display: none; margin: 0.25rem 0 0; font-size: var(--text-small); color: var(--color-glow-dim); }
+  @container (max-width: 40rem) {
+    .mc-inner { width: max(100%, calc(var(--n) * 0.5rem)); }
+    .mc-hint { display: block; }
+  }
+  .mc-plot { position: relative; height: var(--ph); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); border-block: 1px solid var(--color-screen-grid); }
   .mc-g, .mc-zero { position: absolute; inset-inline: 0; height: 0; border-top: 1px dashed var(--color-screen-grid); pointer-events: none; }
   .mc-zero { top: 50%; border-top: 1px solid var(--color-glow-dim); opacity: 0.7; }
   .mc-col { position: relative; }
@@ -424,9 +435,9 @@
   .mc-y span { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; }
   .mc-y span:first-child { transform: none; }
   .mc-y span:last-child { transform: translateY(-100%); }
-  .mc-x { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); margin-right: 3.75rem; height: 1.5rem; padding-top: 0.375rem; font-size: var(--text-label); line-height: 1.2; color: var(--color-glow-dim); }
+  .mc-x { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gap); height: 1.5rem; padding-top: 0.375rem; font-size: var(--text-label); line-height: 1.2; color: var(--color-glow-dim); }
   .mc-x > span { white-space: nowrap; overflow: visible; border-left: 1px solid var(--color-screen-grid); padding-left: 0.25rem; }
-  @container (max-width: 40rem) { .mc-x > span:not(.q), .mc-x .yr { display: none; } }
+  @container (max-width: 40rem) { .mc-x .yr { display: none; } }
   .mc-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.875rem; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-glow-dim); }
   .mc-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
   .mc-key i { flex: none; display: inline-block; }
@@ -538,4 +549,55 @@
   .lost .lede a { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .lostlinks { margin: 0; font-weight: 600; }
   .lostlinks a { display: inline-block; padding-block: 0.625rem; }
+}
+
+/* Critique round 3: the trace legend, the way back to the table, the table key, the record's row links, the hint,
+ * the sortable stock table and the phone chart that scrolls */
+@layer components {
+  /* Under the misses: what each mark on the trace is, as a legend rather than a paragraph */
+  .tleg { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; }
+  .missrow p.tleg { max-width: none; }
+  .tleg span { display: inline-flex; align-items: center; gap: 0.4375rem; }
+  .tleg span:first-child { color: var(--color-glow); font-weight: 600; flex-basis: 100%; }
+  .tleg i { flex: none; display: inline-block; width: 0.3125rem; height: 0.875rem; border-radius: 0.25rem; }
+  .lg-miss { background: var(--color-miss); }
+  .lg-fri { background: var(--color-glow-dim); opacity: 0.6; }
+  .tleg .lg-late { width: 1rem; height: 0; border-radius: 0; border-top: 1.5px dashed var(--color-glow-dim); }
+  .backto { margin-top: 0.625rem; }
+
+  /* Above the five-stock table: the dot key, before the rows it explains */
+  .tkey { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0.5rem 0.5rem 0.25rem; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); }
+  .tkey span { display: inline-flex; align-items: center; }
+  .wtable { border-top: 0; }
+  .wtable .thead { border-top: 2px solid var(--color-text); }
+
+  /* The record's row links, laid over each drawing */
+  .swarm > div { position: relative; }
+  .rlinks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .rlinks li { position: absolute; inset-inline: 0; }
+  .rlinks a { display: block; height: 100%; border-radius: 0.375rem; }
+  .rlinks a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: -2px; }
+  @media (hover: hover) and (pointer: fine) { .rlinks:not(.through) a:hover { background: oklch(1 0 0 / 0.05); } }
+  .rlinks.through, .rlinks.through li { pointer-events: none; }
+  .rlinks.through a { pointer-events: none; }
+
+  /* The hint: one at a time, set like the screen, never in the way of the pointer */
+  .tip { position: fixed; top: 0; left: 0; z-index: 20; max-width: min(20rem, calc(100vw - 1rem)); padding: 0.5rem 0.625rem; border-radius: 0.5rem; background: var(--color-screen); color: var(--color-glow); font-size: var(--text-small); line-height: var(--text-small--line-height); box-shadow: 0 0.5rem 1.5rem -0.5rem oklch(0 0 0 / 0.5); pointer-events: none; opacity: 0; }
+  .tip[data-on] { opacity: 1; }
+  .tip span { display: block; margin-top: 0.25rem; color: var(--color-glow-dim); }
+  @media (prefers-reduced-motion: no-preference) { .tip[data-on] { transition: opacity 120ms var(--ease-out); } }
+}
+
+/* The stock table's column heads sort it; the current sort carries an arrow and is announced */
+@layer components {
+  .sortby { appearance: none; background: none; border: 0; padding: 0; margin-block: -0.75rem; min-height: 2.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.25rem; text-align: right; }
+  .shead .sortby:first-child { justify-content: flex-start; }
+  .sortby i { font-style: normal; display: inline-block; min-width: 0.625rem; color: var(--color-text); }
+  .sortby[aria-pressed="true"] { color: var(--color-text); }
+  @media (hover: hover) and (pointer: fine) { .sortby:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; } }
+  .sr { position: absolute; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+}
+@layer components {
+  .mline { margin: 1rem 0 0; max-width: 40em; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-muted); }
+  .mline a { color: var(--color-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 }

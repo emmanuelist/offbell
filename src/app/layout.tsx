@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Doto, Instrument_Sans } from "next/font/google";
 import site from "@/lib/site.json";
+import { Tips } from "@/components/tips";
 import "./globals.css";
 
 // Instrument Sans (OFL) for everything read as text, with its width axis for condensed labels.
@@ -35,7 +36,10 @@ export const viewport: Viewport = { themeColor: site.themeColor };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${instrument.variable} ${doto.variable}`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Tips />
+      </body>
     </html>
   );
 }
