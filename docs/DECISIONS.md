@@ -112,3 +112,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Alternatives:** Submit on 14 Dec with the 13 Dec weekend (one more live weekend, no slack on deadline day).
 **Consequences:** The 13 Dec weekend is captured and graded by the schedules with nobody watching; free tiers and the key must last to 15 Dec, checked before submitting. The live refusal (PLAN M2) stays unobserved and is stated as a limit.
 
+## D-020 · Nigeria is eligible · 2026-12-07 · accepted
+**Context:** Eligibility under CoinGecko's regional rules was the one open question that could disqualify the entry (PLAN M0).
+**Decision:** The user reports Nigeria is eligible, from asking in the builders Telegram, 2026-12-07. No written answer is saved in the repo.
+**Consequences:** Nothing blocks submitting.
+

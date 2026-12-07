@@ -3,8 +3,8 @@ _Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** submit today (D-019). In order: README reworded to stay true unattended and re-verified (C-1…C-10); free-tier, key and devnet balance checked to last to 15 Dec; video script in docs/VIDEO.md, then recorded from the 7 Dec weekend (D-018); benchmark; submission draft; repo public; preflight on a phone over cellular; submit
-**Blocked on:** nothing technical. Nigeria eligibility unanswered (user, Telegram) before pressing submit
+**Next action:** submit today (D-019). In order: free-tier, key and devnet balance checked to last to 15 Dec; video script in docs/VIDEO.md, then recorded from the 7 Dec weekend (D-018); benchmark; submission draft; repo public; preflight on a phone over cellular; submit
+**Blocked on:** nothing. Nigeria eligible (user-reported, D-020)
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |
@@ -46,12 +46,11 @@ _Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
 - A Monday in range with no stored weekend (a holiday) still answers 200 with the not-found page (CONTEXT). Unknown stocks and out-of-range dates answer 404 in production since f377976 (curl, 2026-12-07)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
-- Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
 - Not yet opened on a real phone over cellular (user)
 
 ## Claims
 - C-1 the thesis: verified 2026-12-04 (E-006), on recomputed history; re-check once live captures exist
-- C-2…C-10 the README: verified 2026-12-04 (E-014). **C-2, C-3, C-6, C-10 are stale since the 7 Dec grade** (186 graded, 66 weekends, one live): reword before submitting
+- C-2…C-10 the README: re-verified 2026-12-07 on the live weekend, worded to stay true through judging (dated counts, no test count)
 
 ## Open questions
 - Repo goes public around 13–14 Dec, before submitting (D-005)

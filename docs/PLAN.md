@@ -21,7 +21,7 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 - [x] `.env.example` with `COINGECKO_API_KEY=` and the gitignore exception — `git ls-files .env.example` lists it (d2f6c8d)
 - [x] Design direction: references in `internal/design/bar/`, three concepts, one chosen by screenshot — D-006 (2026-12-03)
 - [x] Analyst API key received — pro-api `/ping`, pool OHLCV and `/rwas/list` return 200 (docs/CONTEXT.md, 2026-12-03)
-- [ ] Nigeria eligibility asked in the builders Telegram — done when the answer is recorded in DECISIONS. Owner: the user.
+- [x] Nigeria eligibility asked in the builders Telegram — done when the answer is recorded in DECISIONS. Owner: the user. **Eligible, user-reported 2026-12-07 (D-020).**
 
 ### M1 · Walking skeleton
 - [x] `DATA_CONTRACTS.md`: the reading, the grade and the record as typed shapes, with source endpoint per field — done before any route returns data (2026-12-03, D-009)
@@ -50,7 +50,7 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 ### M3–M5
 - [ ] (placeholders)
 - [x] M4: README proof section — How the CoinGecko API is used, How Solana is used, 3 screenshots, `.env.example`, four read-only checks a judge can run, limits; every factual sentence has a verified claims row (C-2…C-10, E-014, 2026-12-04)
-- [ ] M4: README re-checked after the 6 Dec capture and 7 Dec grade — C-10 expires: update Limits, the proof-check sentence, the counts, and add a live weekend to the checks. Done when every claims row is re-verified that day
+- [x] M4: README re-checked after the 6 Dec capture and 7 Dec grade — C-10 expires: update Limits, the proof-check sentence, the counts, and add a live weekend to the checks. Done when every claims row is re-verified that day **Done 2026-12-07: counts dated, checks moved to the live weekend, C-2…C-10 re-verified.**
 - [ ] M4: video recorded from the weekend to 7 Dec (D-016) — done when the grade and the browser proof check on 7 Dec are verified, the script is in docs/VIDEO.md, the cut is under the limit, and every claim in it has a verified row
 - [ ] M4: demo video embedded in the README once recorded
 - [x] M3: critique P1 + P2 fixes (19, user's scope 2026-12-04) — done when each is in production and the audit shows no FAIL on home, weekend, stock and method (E-016, 2026-12-04)

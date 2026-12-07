@@ -6,7 +6,7 @@
 
 [Live app](https://offbell.vercel.app) · [Method](https://offbell.vercel.app/method) · [Public feed](https://offbell.vercel.app/weekends.json) · [Verify it yourself](#verify-without-trusting-this-readme) · [Run it](#run-it)
 
-![The Offbell homepage: the record's verdict under the headline, and the weekend to 30 Nov 2026 on the instrument: Friday's close, Sunday's reading on Solana, Monday's open, and Sunday's miss beside Friday's](docs/images/home-desktop.png)
+![The Offbell homepage on 7 Dec 2026: the record's verdict under the headline, and the first live weekend on the instrument. TSLA closed at $410.65 on Friday, read +1.01% on Solana on Sunday, and opened −9.75% on Monday: Sunday missed by 1,192 bps, Friday by 1,080](docs/images/home-desktop.png)
 
 The US stock market closes at 4 pm New York on Friday and opens again at 9:30 on Monday. Tokenised
 versions of five US stocks and ETFs (xStocks: TSLA, NVDA, QQQ, SPY, AAPL) trade on Solana all
@@ -16,9 +16,11 @@ fact. Offbell reads each stock once, at Sunday 22:00 UTC, from one named pool. I
 reading on Solana devnet before the market opens, then grades it against the official open and
 keeps every result, refused weekends included.
 
-The record is measured, not promised. Across 181 graded weekends (14 Jul 2025 to 30 Nov 2026),
-Sunday's price was nearer Monday's open than Friday's close on 88 of them (49%). The site shows
-how far each Sunday price missed, with its sample size and dates. It does not forecast anything.
+The record is measured, not promised. As of 7 Dec 2026, across 186 graded weekends (14 Jul 2025
+to 7 Dec 2026), Sunday's price was nearer Monday's open than Friday's close on 89 of them (48%).
+A new weekend is added every Monday, so the [live page](https://offbell.vercel.app) carries the
+current count. The site shows how far each Sunday price missed, with its sample size and dates.
+It does not forecast anything.
 
 Built for the Long Tail hackathon (CoinGecko API × Superteam), Analytics, Data & Media track.
 
@@ -29,56 +31,66 @@ Finance's daily bars for Friday's close and Monday's open. There is no sample da
 
 | What | Where |
 |---|---|
-| The latest weekend on the instrument, all five stocks, and the record of 181 graded weekends | [offbell.vercel.app](https://offbell.vercel.app) |
-| A permanent page for every stored weekend (65), each with its own link preview | e.g. [/weekend/2026-11-30](https://offbell.vercel.app/weekend/2026-11-30) |
+| The latest weekend on the instrument, all five stocks, and the record of every graded weekend | [offbell.vercel.app](https://offbell.vercel.app) |
+| A permanent page for every stored weekend, each with its own link preview | e.g. [/weekend/2026-12-07](https://offbell.vercel.app/weekend/2026-12-07), the first captured live |
 | A page per stock: every weekend, graded or refused, and the pool's depth read live from CoinGecko | e.g. [/stock/aapl](https://offbell.vercel.app/stock/aapl) |
 | The method: 13 rules, with a worked example recomputed from the latest graded weekend | [/method](https://offbell.vercel.app/method) |
 | Every stored weekend as JSON, with credits and the fingerprint recipe, CORS open | [/weekends.json](https://offbell.vercel.app/weekends.json) · `/weekend/{monday}/data.json` |
-| A real devnet memo of a reading's fingerprint, recomputed independently | [devnet transaction](https://explorer.solana.com/tx/65nzYy9TExYCJimhLCZRakAWBS86XW1sgDFTLpXiuxTpKqT1xzxHcLqzvWHjp8DTGo1iKhhCWHKHsQrxrBDktyP4?cluster=devnet) (rehearsal, raw response saved in [docs/evidence](docs/evidence/E-005-devnet-memo-tx.json)) |
+| The weekend to 7 Dec, fingerprinted on Solana devnet at 22:14 UTC on Sunday, before Monday's open | [devnet transaction](https://explorer.solana.com/tx/4QtoCgadwWkwAxnqcVKGYBywHPjxw762Ed8htDYx1kkCfZ11LCrquPQ9a1eoSt4o3uWXGReLm9wFiqgvTi6FNvEY?cluster=devnet) (raw response and the weekend as stored, saved in [docs/evidence](docs/evidence/E-018-memo-tx.json)) |
 | Lint, typecheck, tests, build and a secrets scan of the whole history, on every push | [CI](https://github.com/emmanuelist/offbell/actions/workflows/ci.yml) |
 
 <p>
   <img src="docs/images/home-phone.png" width="260" alt="The homepage on a phone">
-  <img src="docs/images/stock-aapl.png" width="560" alt="The AAPL page: Sunday nearer than Friday on 25 of 58 graded weekends, every weekend charted">
+  <img src="docs/images/stock-aapl.png" width="560" alt="The AAPL page on 7 Dec 2026: Sunday nearer than Friday on 26 of 59 graded weekends, every weekend charted">
 </p>
 
 ### Verify without trusting this README
 
 No wallet, no keys. Each check reads public data.
 
-**1. Sunday's price is CoinGecko's candle, unchanged.** Offbell's TSLA reading for the weekend of
-30 Nov, then the same hour from GeckoTerminal, CoinGecko's public onchain API:
+All four use the weekend to 7 Dec 2026, the first one captured live.
+
+**1. Sunday's price is CoinGecko's candle, unchanged.** Offbell's TSLA reading, then the same hour
+from GeckoTerminal, CoinGecko's public onchain API:
 
 ```bash
-curl -s https://offbell.vercel.app/weekend/2026-11-30/data.json \
+curl -s https://offbell.vercel.app/weekend/2026-12-07/data.json \
   | jq '.weekend.readings[] | select(.ticker=="TSLA") | .price'
-curl -s "https://api.geckoterminal.com/api/v2/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF/ohlcv/hour?aggregate=1&currency=usd&limit=1&before_timestamp=1795989599" \
+curl -s "https://api.geckoterminal.com/api/v2/networks/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF/ohlcv/hour?aggregate=1&currency=usd&limit=1&before_timestamp=1796594399" \
   | jq '.data.attributes.ohlcv_list[0][4]'
-# both print 403.7671274228333
+# both print 414.7912429746557
 ```
 
 **2. The fingerprint recomputes without Offbell's code.** An 11-line script hashes the public JSON
 and compares it with the stored fingerprint:
 
 ```bash
-node scripts/recompute-fingerprint.mjs https://offbell.vercel.app/weekend/2026-11-30/data.json
-# 2026-11-30 MATCH b0156505b96bf9bf
+node scripts/recompute-fingerprint.mjs https://offbell.vercel.app/weekend/2026-12-07/data.json
+# 2026-12-07 MATCH abeadc343f6efb7a
 ```
 
-**3. The feed holds every weekend.**
+**3. That fingerprint was on Solana before Monday's open.** Read the memo straight from the public
+devnet RPC:
 
 ```bash
-curl -s https://offbell.vercel.app/weekends.json | jq '{count, first, last}'
-# { "count": 65, "first": "2025-07-14", "last": "2026-11-30" }
+curl -s https://api.devnet.solana.com -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["4QtoCgadwWkwAxnqcVKGYBywHPjxw762Ed8htDYx1kkCfZ11LCrquPQ9a1eoSt4o3uWXGReLm9wFiqgvTi6FNvEY",{"encoding":"jsonParsed","maxSupportedTransactionVersion":0}]}' \
+  | jq '{at: (.result.blockTime|todate), memo: [.result.transaction.message.instructions[] | select(.program=="spl-memo") | .parsed][0]}'
+# { "at": "2026-12-06T22:14:46Z",
+#   "memo": "offbell:v1:2026-12-07:abeadc343f6efb7abb665ce5c2e6fd7337e1cf62240eea2a94f1a23fef6ae8fc" }
 ```
+
+The weekend page runs the same check in your browser, with a button that changes one price by a
+cent and shows the check failing.
 
 **4. The tests run from a clean clone with no configuration.**
 
 ```bash
 git clone https://github.com/emmanuelist/offbell && cd offbell
 npm ci
-npm test        # 116 tests on captured real responses, no keys
+npm test        # tests run on captured real responses, no keys
 ```
+
+The full feed of every stored weekend is at [/weekends.json](https://offbell.vercel.app/weekends.json).
 
 ## How the CoinGecko API is used
 
@@ -115,9 +127,8 @@ own figures (misses, bands, closer counts, refusals) are labelled as Offbell's.
   `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs`. On the weekend page, a proof check reads that memo
   straight from the public devnet RPC and recomputes the fingerprint in the browser. It runs four
   checks: the weekend, the fingerprint, the signer, and whether the memo landed before Monday's open.
-  A tamper button shows a one-cent change failing. The check appears on weekends that have a memo,
-  so in production it starts with the first live capture on 6 Dec 2026. Until then it is shown
-  working on a rehearsal memo (the devnet transaction linked above), and in `test/verify.test.ts`.
+  A tamper button shows a one-cent change failing. The check appears on every weekend captured
+  live, starting with the weekend to 7 Dec 2026, where all four checks pass.
 
 Offbell never sends a mainnet transaction and never asks for a wallet.
 
@@ -159,11 +170,15 @@ read. It never falls back to sample data.
 
 ## Limits
 
-- **The history is recomputed.** As of 4 Dec 2026, all 65 stored weekends were worked out after
-  the fact from CoinGecko candles, with the same rule. Nothing was published before those opens.
-  The first live capture, fingerprinted before the open, is scheduled for Sunday 6 Dec 2026, 22:05 UTC.
-- **Sunday is not usually closer.** It beat Friday's close on 49% of graded weekends. Samples are
-  small: NVDA and QQQ start in May 2026, when their pools were created.
+- **Most of the history is recomputed.** The weekend to 7 Dec 2026 was the first captured live and
+  fingerprinted before the open. Every earlier weekend was worked out after the fact from CoinGecko
+  candles, with the same rule, and nothing was published before those opens. Each page says which
+  kind a weekend is.
+- **Sunday is not usually closer.** As of 7 Dec 2026 it beat Friday's close on 48% of graded
+  weekends. Samples are small: NVDA and QQQ start in May 2026, when their pools were created.
+- **A live refusal hasn't happened yet.** The stale rule refuses readings in the recomputed history,
+  and both the stale and the thin rule are tested on captured responses, but as of 7 Dec 2026 no live
+  Sunday capture has refused a stock.
 - **One pool, hourly.** Each stock is read from one pool at an hourly close, and one candle can hold
   a single trade. The thin-pool check needs live depth, so recomputed weekends were never checked for it.
 - **Reference prices come from an unofficial interface.** Friday closes and Monday opens come from
@@ -173,7 +188,8 @@ read. It never falls back to sample data.
 - **Quotes are a moment.** Jupiter's v1 quote interface is no longer maintained, and a quote is not a fill.
 - **Friday close to Monday open only.** Weekends with a market holiday on the Friday or the Monday are
   skipped, and overnight sessions aren't read.
-- No security audit. Unknown weekend and stock URLs show the not-found page with status 200.
+- No security audit. Unknown stocks and out-of-range dates answer 404; a Monday in range with no
+  stored weekend (a market holiday) shows the not-found page with status 200.
 
 ## Credits
 
