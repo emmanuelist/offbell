@@ -3,7 +3,7 @@ _Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** M3 remaining critique findings are the user's call (list in PLAN; E-017). Sun 6 Dec: run preflight (`POST /api/jobs/preflight`) around 21:30 UTC, then after 22:20 UTC check `weekends:2026-12-07` has a live reading and a memo (later slots 22:35/23:05/23:35 retry). Mon 7 Dec after 16:30 UTC: check the grade, the proof check pass, then re-check the README (C-10 expires)
+**Next action:** Mon 7 Dec after 16:30 UTC: check `weekends:2026-12-07` is graded and that the first visit shows it (cache now expires at once, 0e24fab); run the proof check on it; then re-check the README (C-10 expires) and record E-018 for the first live capture (taken 22:14 UTC 6 Dec, memo 22:14:46 UTC, all five with size). M3 critique findings all done (f377976)
 **Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
 
 ## Works (verified this session)
@@ -43,7 +43,7 @@ _Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
 - No production weekend has a devnet memo yet, so the proof check button appears first on the 6 Dec weekend; its full pass (memo before the open) is unverified until then
 - Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
 - The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
-- Some unknown weekend and stock URLs answer HTTP 200 with the not-found page and noindex (soft 404, CONTEXT): `/weekend/2020-01-06`, `/stock/xyz`; `/weekend/1999-01-04` and `/nope` answer 404 (E-016)
+- A Monday in range with no stored weekend (a holiday) still answers 200 with the not-found page (CONTEXT). Unknown stocks and out-of-range dates answer 404 in production since f377976 (curl, 2026-12-07)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
 - Nigeria eligibility under CoinGecko's regional rules: unverified (user to ask in Telegram)
