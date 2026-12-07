@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings=0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "gate": "npm run lint && npm run typecheck && npm test && npm run build",
     "test:live": "LIVE=1 vitest run test/live"
