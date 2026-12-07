@@ -117,3 +117,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Decision:** The user reports Nigeria is eligible, from asking in the builders Telegram, 2026-12-07. No written answer is saved in the repo.
 **Consequences:** Nothing blocks submitting.
 
+## D-021 · The film is answer first, and CoinGecko comes before the proof · 2026-12-07 · accepted
+**Context:** Two reviews of the first cut (2:40) scored it 6.5/10: captions covered the payoffs, the answer came late and nobody was named as the user. A cold judge scored the re-cut 7.5 and asked for CoinGecko before the Solana proof, a stated takeaway and uncovered payoffs.
+**Decision:** The submitted film (2:23) runs hook, the 7 Dec answer, who it is for (TSLA's median miss), thesis, the CoinGecko flow, the devnet proof and tamper, a refusal, the record with its takeaway (89 to 97), the feed and the end card. Captions sit in a band below the page. The Jupiter size beat, the gap bar and the opening match cut were dropped for length; size stays on the site. The end card credits CoinGecko, Jupiter and Yahoo only; no voice credit, no repository link (the user's call).
+**Consequences:** The X post uses a 57 s cut of the same film. About 55 s still go to proof and 25 s to what the data tells a trader, which the judge named as the remaining weakness.
+

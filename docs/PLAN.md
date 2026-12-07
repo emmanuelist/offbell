@@ -51,8 +51,8 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 - [ ] (placeholders)
 - [x] M4: README proof section — How the CoinGecko API is used, How Solana is used, 3 screenshots, `.env.example`, four read-only checks a judge can run, limits; every factual sentence has a verified claims row (C-2…C-10, E-014, 2026-12-04)
 - [x] M4: README re-checked after the 6 Dec capture and 7 Dec grade — C-10 expires: update Limits, the proof-check sentence, the counts, and add a live weekend to the checks. Done when every claims row is re-verified that day **Done 2026-12-07: counts dated, checks moved to the live weekend, C-2…C-10 re-verified.**
-- [ ] M4: video recorded from the weekend to 7 Dec (D-016) — done when the grade and the browser proof check on 7 Dec are verified, the script is in docs/VIDEO.md, the cut is under the limit, and every claim in it has a verified row
-- [ ] M4: demo video embedded in the README once recorded
+- [x] M4: video recorded from the weekend to 7 Dec (D-016) — done when the grade and the browser proof check on 7 Dec are verified, the script is in docs/VIDEO.md, the cut is under the limit, and every claim in it has a verified row **Done 2026-12-07: 2:23 cut (D-021), https://youtu.be/1Iho-q6y5-M, E-019.**
+- [x] M4: demo video embedded in the README once recorded (590a34f)
 - [x] M3: critique P1 + P2 fixes (19, user's scope 2026-12-04) — done when each is in production and the audit shows no FAIL on home, weekend, stock and method (E-016, 2026-12-04)
 - [x] M3: colour carries the verdict (D-015): amber = Sunday nearer, bands a ramp of the miss red; 2026-12-05
 - [x] M3: motion pass (Emil review-animations, 2026-12-05): trace reveal in order (draw 1.1 s, then later trace and miss), no motion on stock switch or the skip link, strong ease-out on key press, hover tints only with a hovering pointer

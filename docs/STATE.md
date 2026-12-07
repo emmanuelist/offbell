@@ -1,14 +1,15 @@
 # State
-_Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
+_Last verified: 2026-12-07 23:10 UTC (this commit)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** submit today (D-019). In order: free-tier, key and devnet balance checked to last to 15 Dec; video script in docs/VIDEO.md, then recorded from the 7 Dec weekend (D-018); benchmark; submission draft; repo public; preflight on a phone over cellular; submit
+**Next action:** none required: submitted 2026-12-07 (E-019, D-019). The schedules capture 13 Dec and grade 14 Dec unattended; nothing public needs an edit through judging (counts are dated). Winners announced 22 Dec
 **Blocked on:** nothing. Nigeria eligible (user-reported, D-020)
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |
 |---|---|---|
+| Submitted to Superteam Earn (Long Tail, Analytics track): repo public with CI green, demo film 2:23 unlisted on YouTube and in the README, X post with a 57 s cut | gh, oEmbed for the video and the post, link check unauthenticated, 2026-12-07 | E-019 |
 | First live weekend, untouched: scheduled capture Sun 6 Dec (all five, with size), devnet memo before the open, scheduled grade Mon 7 Dec 15:08 UTC, shown on first visit; browser proof check passes and a tampered copy fails; independent recompute MATCH; opens match Yahoo | production page, devnet tx, script, 2026-12-07 | E-018 |
 | Homepage on real data in production: D-006 instrument for the weekend to 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
 | M3 colour (D-015), motion pass, polish, critique re-run (27/40) and its fixes in production: twin misses on the instrument, amber only for Sunday wins, labels apart on small misses, phone week status, off-scale weekends checked against their pools | ui-audit at 3e9f523 home 0 FAIL 0 WARN; 390/1024/1440 screenshots, 2026-12-05 | E-017 |
