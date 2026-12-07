@@ -2,7 +2,7 @@
 _Last verified: 2026-12-07 23:10 UTC (this commit)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
-**Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
+**Milestone:** submitted 2026-12-07 (M4 done; M5 judging) · **Deadline:** 2026-12-15 23:59 UTC · winners 22 Dec
 **Next action:** none required: submitted 2026-12-07 (E-019, D-019). The schedules capture 13 Dec and grade 14 Dec unattended; nothing public needs an edit through judging (counts are dated). Winners announced 22 Dec
 **Blocked on:** nothing. Nigeria eligible (user-reported, D-020)
 
@@ -47,7 +47,8 @@ _Last verified: 2026-12-07 23:10 UTC (this commit)_
 - A Monday in range with no stored weekend (a holiday) still answers 200 with the not-found page (CONTEXT). Unknown stocks and out-of-range dates answer 404 in production since f377976 (curl, 2026-12-07)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
-- Not yet opened on a real phone over cellular (user)
+- A real-phone check over cellular was asked of the user before submitting; the result was not reported (unverified)
+- The film has no voice credit (user's choice, D-021); the ElevenLabs free tier normally asks for one
 
 ## Claims
 - C-1 the thesis: verified 2026-12-04 (E-006), on recomputed history; re-check once live captures exist
