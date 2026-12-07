@@ -9,7 +9,7 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 | M1 | Walking skeleton | 40% | The deployed page shows a live weekend reading for ≥4 tickers from real Coingecko pool data, with last-trade age and depth; the track-record table renders from real history; the signature component renders real data, chosen from three variants | 2026-12-08 13:11 UTC | |
 | M2 | Core claim | 65% | The thesis end to end: Sunday reading → Monday open → measured miss, per ticker, with n and date range; the refusal (stale or thin pool) shown live; Solana integration beyond reads (depth/price impact; devnet Blink or memo, D-pending) | 2026-12-11 15:41 UTC | |
 | M3 | UI pass | 75% | `impeccable critique` and `polish` findings fixed; motion pass done; `ui-audit.mjs` shows no FAIL lines on the deployed app; first screen scores 3 on benchmark's first-screen dimension | 2026-12-12 21:29 UTC | |
-| M4 | Proof surface | freeze | README proof section (How Coingecko API is used, How Solana is used, 2–4 screenshots, `.env.example`); every claim has a verified row; video recorded with a real Sunday reading from 13–14 Dec; benchmark run | 2026-12-13 23:59 UTC | |
+| M4 | Proof surface | freeze | README proof section (How Coingecko API is used, How Solana is used, 2–4 screenshots, `.env.example`); every claim has a verified row; video recorded from a real live weekend (D-016: the weekend to 7 Dec once graded and proof-checked; 13–14 Dec as the fallback); benchmark run | 2026-12-13 23:59 UTC | |
 | M5 | Submitted | deadline − buffer | Earn form submitted with the verbatim thesis; preflight passed from a phone on cellular | 2026-12-14 23:59 UTC | |
 
 ## Work items (sprint profile)
@@ -51,6 +51,7 @@ Alerts · all xStocks and other issuers · holidays and overnight sessions · po
 - [ ] (placeholders)
 - [x] M4: README proof section — How the CoinGecko API is used, How Solana is used, 3 screenshots, `.env.example`, four read-only checks a judge can run, limits; every factual sentence has a verified claims row (C-2…C-10, E-014, 2026-12-04)
 - [ ] M4: README re-checked after the 6 Dec capture and 7 Dec grade — C-10 expires: update Limits, the proof-check sentence, the counts, and add a live weekend to the checks. Done when every claims row is re-verified that day
+- [ ] M4: video recorded from the weekend to 7 Dec (D-016) — done when the grade and the browser proof check on 7 Dec are verified, the script is in docs/VIDEO.md, the cut is under the limit, and every claim in it has a verified row
 - [ ] M4: demo video embedded in the README once recorded
 - [x] M3: critique P1 + P2 fixes (19, user's scope 2026-12-04) — done when each is in production and the audit shows no FAIL on home, weekend, stock and method (E-016, 2026-12-04)
 - [x] M3: colour carries the verdict (D-015): amber = Sunday nearer, bands a ramp of the miss red; 2026-12-05
