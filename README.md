@@ -22,7 +22,8 @@ A new weekend is added every Monday, so the [live page](https://offbell.vercel.a
 current count. The site shows how far each Sunday price missed, with its sample size and dates.
 It does not forecast anything.
 
-Built for the Long Tail hackathon (CoinGecko API × Superteam), Analytics, Data & Media track.
+Built for the Long Tail hackathon (CoinGecko API × Superteam), Analytics, Data & Media track. It is a
+new project: the first commit is 3 Dec 2026, and everything in this repository was written from then on.
 
 ## Proof: nothing here is a mockup
 
