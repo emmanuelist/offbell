@@ -1,5 +1,11 @@
 # Video
 
+**Built 2026-12-07:** the YouTube cut is rendered at 2:40.6 (1920×1080, H.264, −14.0 LUFS) from real captures of the live site taken that evening, with a synthesised narrator and an ffmpeg-synthesised score (bell motif, nothing licensed). The sources are in `internal/film/` (gitignored). Differences from the plan below:
+- Solana Explorer blocks automated browsers ("Vercel Security Checkpoint"), so the memo beat shows README check 3 run in a real terminal: the memo read from devnet RPC at 2026-12-06T22:14:46Z.
+- The end card shows only offbell.vercel.app, with no repository link.
+- Beats run to their narration lengths, so the timings below are the plan, not the cut.
+- The X cut is not built yet.
+
 Written 2026-12-07 from a judge-style review of the live site (subagent "Motion Creative Director"), checked against E-018 and the live pages the same day. Limit: 3 minutes, judged from the submission. Recorded from the weekend to 7 Dec (D-018).
 
 Every figure below is in E-018 or on the live pages read 2026-12-07. Words that never appear: predicts, prediction, accurate, alpha, immutable, tamper-proof, only market open.
