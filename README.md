@@ -4,7 +4,9 @@
 
 [![ci](https://github.com/emmanuelist/offbell/actions/workflows/ci.yml/badge.svg)](https://github.com/emmanuelist/offbell/actions/workflows/ci.yml)
 
-[Live app](https://offbell.vercel.app) · [Method](https://offbell.vercel.app/method) · [Public feed](https://offbell.vercel.app/weekends.json) · [Verify it yourself](#verify-without-trusting-this-readme) · [Run it](#run-it)
+[Live app](https://offbell.vercel.app) · [Demo video (2:23)](https://youtu.be/1Iho-q6y5-M) · [Method](https://offbell.vercel.app/method) · [Public feed](https://offbell.vercel.app/weekends.json) · [Verify it yourself](#verify-without-trusting-this-readme) · [Run it](#run-it)
+
+[![Demo video, 2:23: on 7 Dec 2026 TSLA's Sunday price missed Monday's open by 1,192 bps and Friday's close by 1,080](docs/images/video-thumbnail.png)](https://youtu.be/1Iho-q6y5-M)
 
 ![The Offbell homepage on 7 Dec 2026: the record's verdict under the headline, and the first live weekend on the instrument. TSLA closed at $410.65 on Friday, read +1.01% on Solana on Sunday, and opened −9.75% on Monday: Sunday missed by 1,192 bps, Friday by 1,080](docs/images/home-desktop.png)
 
