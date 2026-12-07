@@ -1,14 +1,15 @@
 # State
-_Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
+_Last verified: 2026-12-07 19:20 UTC at d84e2ab (this commit follows it)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** M1 · Walking skeleton (checkpoint 2026-12-08 13:11 UTC) · **Deadline:** 2026-12-15 23:59 UTC (internal submit 2026-12-14 23:59 UTC)
-**Next action:** Mon 7 Dec after 16:30 UTC: check `weekends:2026-12-07` is graded and that the first visit shows it (cache now expires at once, 0e24fab); run the proof check on it; then re-check the README (C-10 expires) and record E-018 for the first live capture (taken 22:14 UTC 6 Dec, memo 22:14:46 UTC, all five with size). M3 critique findings all done (f377976)
-**Blocked on:** nothing. The last two M1 items wait on the clock: Sun 6 Dec 22:05 UTC capture, Mon 7 Dec 15:00 UTC grade
+**Next action:** submit today (D-019). In order: README reworded to stay true unattended and re-verified (C-1…C-10); free-tier, key and devnet balance checked to last to 15 Dec; video script in docs/VIDEO.md, then recorded from the 7 Dec weekend (D-018); benchmark; submission draft; repo public; preflight on a phone over cellular; submit
+**Blocked on:** nothing technical. Nigeria eligibility unanswered (user, Telegram) before pressing submit
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |
 |---|---|---|
+| First live weekend, untouched: scheduled capture Sun 6 Dec (all five, with size), devnet memo before the open, scheduled grade Mon 7 Dec 15:08 UTC, shown on first visit; browser proof check passes and a tampered copy fails; independent recompute MATCH; opens match Yahoo | production page, devnet tx, script, 2026-12-07 | E-018 |
 | Homepage on real data in production: D-006 instrument for the weekend to 30 Nov, provenance plate, all five stocks, corrections, method, record of 181 graded weekends (14 Jul 2025 → 30 Nov 2026), CoinGecko attribution | live HTML + ui-audit (52 PASS, 0 FAIL), 2026-12-04 | E-006 |
 | M3 colour (D-015), motion pass, polish, critique re-run (27/40) and its fixes in production: twin misses on the instrument, amber only for Sunday wins, labels apart on small misses, phone week status, off-scale weekends checked against their pools | ui-audit at 3e9f523 home 0 FAIL 0 WARN; 390/1024/1440 screenshots, 2026-12-05 | E-017 |
 | M3 critique P1 + P2 (19 fixes) in production: verdict under the H1, Friday's miss beside Sunday's with the verdict, miss inside the first phone screen, red only for misses, record dots link to weekends (widest drawing), stock links as an index, phone tables show band/reason, skip link + main on every page, new not-found page | ui-audit at 337e60f: home 49/0, weekend 51/0, method 50/0, NVDA 0 FAIL (PASS/FAIL); 375–1440 screenshots, 2026-12-04 | E-016 |
@@ -40,9 +41,8 @@ _Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
 | Memo signer | Solana devnet | `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs` (5 devnet SOL, faucet) | 2026-12-03 |
 
 ## Broken or unverified
-- No production weekend has a devnet memo yet, so the proof check button appears first on the 6 Dec weekend; its full pass (memo before the open) is unverified until then
-- Tradable size has never been taken on a real Sunday; small-buy costs can be negative (CONTEXT). The size row appears only on live captures
-- The jobs have never run on a real Sunday; first scheduled run Sun 6 Dec 22:05 UTC (+ up to 15 min jitter). Every weekend on the page is recomputed until then, and labelled so
+- Only one live weekend (7 Dec); the other 65 are recomputed, and labelled so. Small-buy costs can be negative (NVDA 7 Dec −37 bps at $1k; CONTEXT)
+- A refusal has never been seen on a live capture (PLAN M2); state it as a limit
 - A Monday in range with no stored weekend (a holiday) still answers 200 with the not-found page (CONTEXT). Unknown stocks and out-of-range dates answer 404 in production since f377976 (curl, 2026-12-07)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
 - Reference prices come from Yahoo's unofficial chart API: terms and rate limits unverified
@@ -51,7 +51,7 @@ _Last verified: 2026-12-05 21:40 UTC at 3e9f523 (this commit follows it)_
 
 ## Claims
 - C-1 the thesis: verified 2026-12-04 (E-006), on recomputed history; re-check once live captures exist
-- C-2…C-10 the README: verified 2026-12-04 (E-014). C-10 ("all 65 recomputed", proof check from 6 Dec) expires with the first live capture
+- C-2…C-10 the README: verified 2026-12-04 (E-014). **C-2, C-3, C-6, C-10 are stale since the 7 Dec grade** (186 graded, 66 weekends, one live): reword before submitting
 
 ## Open questions
 - Repo goes public around 13–14 Dec, before submitting (D-005)

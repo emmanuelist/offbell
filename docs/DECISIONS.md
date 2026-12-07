@@ -100,3 +100,15 @@ Append-only. To change a decision, add a new entry that supersedes it.
 **Context:** The critique re-run (F6) found the best band, on the mark, drawn with a red outline: red reads as failure, on the best result.
 **Decision:** On the mark is an ink outline; near stays a red tint and wide solid red. Applied by the user's "do the remaining critique findings" (2026-12-07), f377976.
 **Consequences:** Red appears only from the near band up, so it always means a miss worth noticing. The method page's band key follows the same token.
+
+## D-018 · D-016 accepted: the video comes from the weekend to 7 Dec · 2026-12-07 · accepted · makes D-016 accepted
+**Context:** D-016's two conditions are met: the 7 Dec weekend was graded by the schedule at 15:08:37 UTC, and its browser proof check passes in production, with a tampered copy failing (E-018).
+**Decision:** Record the video from the weekend to 7 Dec. The weekend is honest material, not a flattering one: Sunday's price was nearer the open for 1 of 5 stocks, on a Monday when TSLA opened −9.75%. The video shows it as it is.
+**Consequences:** The 13–14 Dec fallback in D-016 is dropped.
+
+## D-019 · Submit on 7 Dec; nobody returns on 13–14 Dec · 2026-12-07 · accepted · moves D-005's public-repo timing
+**Context:** The user will submit once the 7 Dec weekend is verified, not on the internal submit day (14 Dec), and won't come back before judging. Whether Superteam Earn lets an entry be edited after sending is unverified (FAQ read 2026-12-07; contact hello@superteamearn.com).
+**Decision:** Submit on 7 Dec. Everything public must stay true without edits through judging: no counts that the 13 Dec capture will change unless dated ("as of 7 Dec"), and links to live figures instead. The repo goes public on 7 Dec, before submitting, which moves D-005's timing (the user's call at the moment of publishing).
+**Alternatives:** Submit on 14 Dec with the 13 Dec weekend (one more live weekend, no slack on deadline day).
+**Consequences:** The 13 Dec weekend is captured and graded by the schedules with nobody watching; free tiers and the key must last to 15 Dec, checked before submitting. The live refusal (PLAN M2) stays unobserved and is stated as a limit.
+

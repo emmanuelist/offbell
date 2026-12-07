@@ -28,10 +28,10 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 - [x] Coingecko data layer (server-only, cached, 429-aware) for pool OHLCV, pool info and trades — done when unit tests pass on captured real responses, including 429 and empty-candle paths
   - 2026-12-03: `src/lib/{coingecko,reading,jobs,yahoo,store,proof}.ts`, 26 unit tests on captured responses (stale, empty, thin, 429, failed sources, failed memo) plus a live run of all five readings for 30 Nov.
   - 2026-12-04: render-time caching (`src/lib/page-data.ts`, `'use cache'` + `weekends` tag revalidated by the jobs); 42 tests (9555646)
-- [ ] Sunday capture job deployed (reading + provenance stored, durable) — done when the job runs in production before Sun 6 Dec 22:00 UTC and the 6 Dec reading is on the live page with its read time. **Critical: only two Sundays left (6 and 13 Dec)**
+- [x] Sunday capture job deployed (reading + provenance stored, durable) — done when the job runs in production before Sun 6 Dec 22:00 UTC and the 6 Dec reading is on the live page with its read time. **Critical: only two Sundays left (6 and 13 Dec)** **Done 2026-12-07 (E-018).**
   - 2026-12-03: job, schedules (D-010) and private Blob store built; devnet signer created
   - 2026-12-03: signer funded (5 devnet SOL via faucet.solana.com); first real memo verified end to end (E-005). Left: the scheduled run on Sun 6 Dec 22:05 UTC
-- [ ] Monday grading — done when Mon 7 Dec's open grades the 6 Dec reading on the live page
+- [x] Monday grading — done when Mon 7 Dec's open grades the 6 Dec reading on the live page **Done 2026-12-07 (E-018).**
 - [x] Homepage on real data per D-006, server-rendered last state, ≥4 tickers — done when the deployed page shows it at 375 and 1440 (E-006, 2026-12-04)
 - [x] Record from real history (≥20 weekends per ticker), refusals shown with reason — done when the record renders on the deployed page (E-006: 26–58 graded weekends per ticker via the backfill job, 2026-12-04)
 
@@ -39,10 +39,10 @@ Deadline source: https://superteam.fun/earn/hackathon/long-tail (track listing: 
 Alerts · all xStocks and other issuers · holidays and overnight sessions · pool confidence score · embeddable widget and paid API
 
 ### M2 · Core claim (D-012)
-- [ ] Tradable size at capture: Jupiter quotes for buying $1k, $10k, $100k at the Sunday reading, stored in the fingerprinted reading and shown on the instrument — done when the 6 Dec live capture carries them and the page shows them. **Ships before Sun 6 Dec 22:05 UTC**. Built and deployed 2026-12-04 (6678902); live quotes for all five stocks verified by `npm run test:live` 2026-12-04. Waiting only on the 6 Dec capture
+- [x] Tradable size at capture: Jupiter quotes for buying $1k, $10k, $100k at the Sunday reading, stored in the fingerprinted reading and shown on the instrument — done when the 6 Dec live capture carries them and the page shows them. **Ships before Sun 6 Dec 22:05 UTC**. Built and deployed 2026-12-04 (6678902); live quotes for all five stocks verified by `npm run test:live` 2026-12-04. Waiting only on the 6 Dec capture **Done 2026-12-07 (E-018).**
 - [ ] Refusal shown live — done when a live capture refuses a stock (stale or thin) and the page shows REFUSED with the reason (observed, not staged)
 - [x] Weekend page `/weekend/[monday]`, permanent, all five stocks, share card per weekend — done when every stored weekend has a 200 page and its own preview image. Done 2026-12-04 (66e3011, E-007: 65 of 65)
-- [ ] Proof check on the weekend page: recompute the fingerprint in the browser and compare with the devnet memo — done when the 6 Dec weekend verifies, and a tampered copy fails, in a test. Built 2026-12-04: four checks in the browser, `/weekend/{monday}/data.json`, tamper button; tampered copies fail in `test/verify.test.ts` on a real rehearsal memo. Waiting only on the 6 Dec memo to verify end to end
+- [x] Proof check on the weekend page: recompute the fingerprint in the browser and compare with the devnet memo — done when the 6 Dec weekend verifies, and a tampered copy fails, in a test. Built 2026-12-04: four checks in the browser, `/weekend/{monday}/data.json`, tamper button; tampered copies fail in `test/verify.test.ts` on a real rehearsal memo. Waiting only on the 6 Dec memo to verify end to end **Done 2026-12-07 (E-018).**
 - [x] Stock page `/stock/[ticker]`: every graded and refused weekend, the miss over time, pool and depth — done for all five at 375 and 1440 (E-010)
 - [x] Method page: the reading rule, maths, refusals, sources and their limits — done when every number on the homepage links to its rule (E-011)
 - [x] Public JSON feed of all weekends with CoinGecko attribution — done when it validates against DATA_CONTRACTS.md shapes in a test (E-012)
