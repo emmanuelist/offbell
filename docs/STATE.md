@@ -1,9 +1,9 @@
 # State
-_Last verified: 2026-12-07 23:10 UTC (this commit)_
+_Last verified: 2026-12-14 16:00 UTC (this commit)_
 
 **Thesis:** Solana's weekend price for US stocks, and how far it has missed Monday's open.
 **Milestone:** submitted 2026-12-07 (M4 done; M5 judging) · **Deadline:** 2026-12-15 23:59 UTC · winners 22 Dec
-**Next action:** none required: submitted 2026-12-07 (E-019, D-019). The schedules capture 13 Dec and grade 14 Dec unattended; nothing public needs an edit through judging (counts are dated). Winners announced 22 Dec
+**Next action:** none required: submitted 2026-12-07 (E-019, D-019). The second live weekend (14 Dec) captured and graded unattended (E-020); nothing public needs an edit through judging (counts are dated). Winners announced 22 Dec
 **Blocked on:** nothing. Nigeria eligible (user-reported, D-020)
 
 ## Works (verified this session)
@@ -42,7 +42,7 @@ _Last verified: 2026-12-07 23:10 UTC (this commit)_
 | Memo signer | Solana devnet | `H1B8unYdAiE4umhQzWJ4uR5gB3j6xGBauiE1D375DBs` (5 devnet SOL, faucet) | 2026-12-03 |
 
 ## Broken or unverified
-- Only one live weekend (7 Dec); the other 65 are recomputed, and labelled so. Small-buy costs can be negative (NVDA 7 Dec −37 bps at $1k; CONTEXT)
+- Two live weekends (7 and 14 Dec); the earlier ones are recomputed, and labelled so. Small-buy costs can be negative (NVDA 7 Dec −37 bps at $1k; CONTEXT)
 - A refusal has never been seen on a live capture (PLAN M2); state it as a limit
 - A Monday in range with no stored weekend (a holiday) still answers 200 with the not-found page (CONTEXT). Unknown stocks and out-of-range dates answer 404 in production since f377976 (curl, 2026-12-07)
 - Audit WARNs (timing only): the instrument, and the stock chart, appear ~2.1–3.7 s after navigation on a cold, unthrottled load, largest paint up to 3.7 s; once 5.8 s straight after a deploy (E-011, E-013)
